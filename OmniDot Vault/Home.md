@@ -19,6 +19,8 @@ One app that joins the ideas behind **Grok Bot** (a team of specialist bots) and
 - [[2026-12-04 Session 6]] — Product review, specialist editing and confirmed deletion, goal handoff and saved model preferences.
 - [[2026-12-05 Session 7]] — Concurrent specialist saves, damaged data, desktop cancellation and keyboard navigation.
 
+- [[2026-12-05 Session 8]] — Windows x64 release v1.0.5.
+
 ## Links
 - Repo: https://github.com/Filhao2019/Omni-Dot
 - Figma: https://www.figma.com/design/2Po6CdkkowoLi7hJcsSd8U
