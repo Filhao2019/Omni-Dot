@@ -29,15 +29,15 @@ const PROVIDERS = [
     methods: ['api_key', 'subscription'],
     apiKeyPlaceholder: 'sk-ant-...',
     apiKeyDocsUrl: 'https://console.anthropic.com/settings/keys',
-    defaultModel: 'claude-sonnet-4-5',
+    defaultModel: 'claude-sonnet-5-5',
     defaultBaseUrl: 'https://api.anthropic.com',
     webUrl: 'https://claude.ai',
     webHostMatches: ['claude.ai'],
     sessionCookieNames: ['sessionKey', '__Secure-next-auth.session-token'],
     models: [
-      { id: 'opus', name: 'Claude Opus 5.5', apiModel: 'claude-opus-4-5' },
-      { id: 'sonnet', name: 'Claude Sonnet 5.5', apiModel: 'claude-sonnet-4-5' },
-      { id: 'haiku', name: 'Claude Haiku 5.5', apiModel: 'claude-haiku-4-5' },
+      { id: 'opus', name: 'Claude Opus 5.5', apiModel: 'claude-opus-5-5' },
+      { id: 'sonnet', name: 'Claude Sonnet 5.5', apiModel: 'claude-sonnet-5-5' },
+      { id: 'haiku', name: 'Claude Haiku 5.5', apiModel: 'claude-haiku-5-5' },
     ],
   },
   {
@@ -122,6 +122,9 @@ const PROVIDERS = [
   },
 ]
 
+const VERIFY_TIMEOUT_MS = 15_000
+const CHAT_TIMEOUT_MS = 120_000
+
 const PROVIDER_BY_ID = Object.fromEntries(PROVIDERS.map(p => [p.id, p]))
 
 function findProviderForModel(modelName) {
@@ -150,7 +153,6 @@ function normalizeBaseUrl(raw, fallback) {
   return parsed.origin + parsed.pathname.replace(/\/+$/, '')
 }
 
-// Validate a base URL specifically for local Ollama or custom OpenAI-compatible endpoints.
 function sanitizeModelId(raw, fallback) {
   const value = String(raw || '').trim()
   if (!value) return fallback
@@ -160,9 +162,8 @@ function sanitizeModelId(raw, fallback) {
 
 /**
  * Create a credential store backed by a JSON file in userData.
- * Uses Electron's safeStorage when available; falls back to base64 encoding only when
- * safeStorage is unavailable (e.g., headless Linux CI without a keyring) and flags
- * `encryptionAvailable: false` so the UI is honest about it.
+ * API keys are encrypted with Electron's safeStorage; without it (e.g. Linux with no keyring)
+ * saving a key fails and `encryptionAvailable: false` tells the UI why.
  */
 function createCredentialStore(filePath, safeStorage) {
   const canEncrypt = () => {
@@ -186,24 +187,14 @@ function createCredentialStore(filePath, safeStorage) {
 
   function encryptSecret(plain) {
     if (!plain) return null
-    if (canEncrypt()) {
-      return { enc: 'safeStorage', data: safeStorage.encryptString(plain).toString('base64') }
-    }
-    return { enc: 'plain-b64', data: Buffer.from(plain, 'utf8').toString('base64') }
+    // Base64 is not encryption: refuse rather than leave a usable key on disk.
+    if (!canEncrypt()) throw new Error('This computer has no secure key storage (OS keychain), so OmniDot will not save an API key.')
+    return { enc: 'safeStorage', data: safeStorage.encryptString(plain).toString('base64') }
   }
 
   function decryptSecret(blob) {
-    if (!blob || typeof blob !== 'object' || !blob.data) return ''
-    try {
-      if (blob.enc === 'safeStorage') {
-        if (!canEncrypt()) return ''
-        return safeStorage.decryptString(Buffer.from(blob.data, 'base64'))
-      }
-      if (blob.enc === 'plain-b64') {
-        return Buffer.from(blob.data, 'base64').toString('utf8')
-      }
-    } catch { return '' }
-    return ''
+    if (blob?.enc !== 'safeStorage' || !blob.data || !canEncrypt()) return ''
+    try { return safeStorage.decryptString(Buffer.from(blob.data, 'base64')) } catch { return '' }
   }
 
   function getEntry(providerId) {
@@ -435,7 +426,7 @@ async function callProviderApi({ providerId, apiKey, baseUrl, apiModel, systemPr
 
   if (providerId === 'google') {
     if (!apiKey) throw new Error('Google Gemini API key is missing.')
-    const endpoint = `${urlBase}/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`
+    const endpoint = `${urlBase}/v1beta/models/${encodeURIComponent(model)}:generateContent`
     const contents = cleanMsgs.map(m => ({
       role: m.role === 'assistant' ? 'model' : 'user',
       parts: [{ text: m.content }],
@@ -446,7 +437,8 @@ async function callProviderApi({ providerId, apiKey, baseUrl, apiModel, systemPr
     }
     const res = await fetchImpl(endpoint, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      // Header, not ?key=: keeps the key out of URLs that proxies and logs record.
+      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
       body: JSON.stringify(body),
       signal,
     })
@@ -484,63 +476,44 @@ async function callProviderApi({ providerId, apiKey, baseUrl, apiModel, systemPr
 }
 
 /**
- * Lightweight credential / connectivity check.
+ * Lightweight credential / connectivity check. Gives up after 15 s so the Save dialog never hangs.
  */
 async function verifyProviderApi({ providerId, apiKey, baseUrl, fetchImpl = fetch }) {
   const provider = PROVIDER_BY_ID[providerId]
   if (!provider) throw new Error(`Unknown provider: ${providerId}`)
   const urlBase = normalizeBaseUrl(baseUrl, provider.defaultBaseUrl)
+  const isLocal = providerId === 'local'
+  if (!isLocal && !apiKey) throw new Error('API key is required.')
 
-  if (providerId === 'anthropic') {
-    if (!apiKey) throw new Error('API key is required.')
-    const res = await fetchImpl(`${urlBase}/v1/models`, {
-      method: 'GET',
-      headers: { 'x-api-key': apiKey, 'anthropic-version': '2023-06-01' },
-    })
-    const text = await res.text()
-    if (!res.ok) throw new Error(extractApiError(res.status, text))
-    return { ok: true, detail: 'Anthropic API key verified.' }
+  const v1 = urlBase.endsWith('/v1') ? urlBase : `${urlBase}/v1`
+  const [url, headers] = {
+    anthropic: [`${urlBase}/v1/models`, { 'x-api-key': apiKey, 'anthropic-version': '2023-06-01' }],
+    openai: [`${v1}/models`, { Authorization: `Bearer ${apiKey}` }],
+    xai: [`${v1}/models`, { Authorization: `Bearer ${apiKey}` }],
+    deepseek: [`${v1}/models`, { Authorization: `Bearer ${apiKey}` }],
+    google: [`${urlBase}/v1beta/models`, { 'x-goog-api-key': apiKey }],
+    local: [`${urlBase}/api/tags`, {}],
+  }[providerId] || []
+  if (!url) throw new Error(`Unsupported provider: ${providerId}`)
+
+  let res
+  try {
+    res = await fetchImpl(url, { method: 'GET', headers, signal: AbortSignal.timeout(VERIFY_TIMEOUT_MS) })
+  } catch (err) {
+    if (err?.name === 'TimeoutError') throw new Error(`${provider.name} did not answer within ${VERIFY_TIMEOUT_MS / 1000} seconds.`)
+    throw new Error(isLocal ? `Could not reach Ollama at ${urlBase}. Make sure Ollama is running.` : `Could not reach ${provider.name} at ${urlBase}.`)
   }
+  const text = await res.text()
+  if (!res.ok) throw new Error(extractApiError(res.status, text))
+  if (!isLocal) return { ok: true, detail: `${provider.name} API key verified.` }
 
-  if (providerId === 'openai' || providerId === 'xai' || providerId === 'deepseek') {
-    if (!apiKey) throw new Error('API key is required.')
-    const endpoint = urlBase.endsWith('/v1') ? `${urlBase}/models` : `${urlBase}/v1/models`
-    const res = await fetchImpl(endpoint, {
-      method: 'GET',
-      headers: { Authorization: `Bearer ${apiKey}` },
-    })
-    const text = await res.text()
-    if (!res.ok) throw new Error(extractApiError(res.status, text))
-    return { ok: true, detail: `${provider.name} API key verified.` }
+  let models = []
+  try { models = (JSON.parse(text).models || []).map(m => m.name).filter(Boolean) } catch {}
+  return {
+    ok: true,
+    models,
+    detail: models.length ? `Connected to Ollama (${models.length} local model${models.length === 1 ? '' : 's'}).` : 'Connected to Ollama (no models pulled yet).',
   }
-
-  if (providerId === 'google') {
-    if (!apiKey) throw new Error('API key is required.')
-    const res = await fetchImpl(`${urlBase}/v1beta/models?key=${encodeURIComponent(apiKey)}`, { method: 'GET' })
-    const text = await res.text()
-    if (!res.ok) throw new Error(extractApiError(res.status, text))
-    return { ok: true, detail: 'Google Gemini API key verified.' }
-  }
-
-  if (providerId === 'local') {
-    let res
-    try {
-      res = await fetchImpl(`${urlBase}/api/tags`, { method: 'GET' })
-    } catch {
-      throw new Error(`Could not reach Ollama at ${urlBase}. Make sure Ollama is running.`)
-    }
-    const text = await res.text()
-    if (!res.ok) throw new Error(extractApiError(res.status, text))
-    let models = []
-    try { models = (JSON.parse(text).models || []).map(m => m.name).filter(Boolean) } catch {}
-    return {
-      ok: true,
-      models,
-      detail: models.length ? `Connected to Ollama (${models.length} local model${models.length === 1 ? '' : 's'}).` : 'Connected to Ollama (no models pulled yet).',
-    }
-  }
-
-  throw new Error(`Unsupported provider: ${providerId}`)
 }
 
 /**
@@ -688,14 +661,6 @@ function setupAiProviders(win) {
     return { opened: true, state: store.listPublicState() }
   })
 
-  handle('checkSubscription', async ({ providerId } = {}) => {
-    const provider = PROVIDER_BY_ID[providerId]
-    if (!provider) throw new Error(`Unknown provider: ${providerId}`)
-    const signedIn = await inspectSubscriptionCookies(provider)
-    store.setSubscriptionState(providerId, signedIn, signedIn ? `${provider.label} web session` : '')
-    return { signedIn, state: broadcast() }
-  })
-
   handle('disconnectSubscription', async ({ providerId } = {}) => {
     return disconnectSubscription(providerId)
   })
@@ -729,15 +694,18 @@ function setupAiProviders(win) {
         apiModel,
         systemPrompt,
         messages,
-        signal: controller.signal,
+        signal: AbortSignal.any([controller.signal, AbortSignal.timeout(CHAT_TIMEOUT_MS)]),
       })
-      store.recordTestResult(provider.id, true)
-      broadcast()
+      // A good reply clears an old error; skip the disk write and broadcast when there is none.
+      if (entry.lastError) {
+        store.recordTestResult(provider.id, true)
+        broadcast()
+      }
       return { ok: true, reply: result.reply, model: result.model, providerId: provider.id, providerName: provider.name }
     } catch (err) {
       if (controller.signal.aborted) throw new Error('Request stopped.')
-      const msg = err instanceof Error ? err.message : String(err)
-      throw new Error(msg)
+      if (err?.name === 'TimeoutError') throw new Error(`${provider.name} did not reply within ${CHAT_TIMEOUT_MS / 60_000} minutes.`)
+      throw err
     } finally {
       inflight.delete(controller)
     }

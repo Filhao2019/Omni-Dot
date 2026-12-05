@@ -11,9 +11,9 @@ export default function Connections() {
 
   return (
     <Page title="Connections" sub="Apps, channels and tools your Dots can use. Each one shows exactly what it can see and do."
-      actions={<Btn variant="primary" onClick={() => go('models')}><Plus size={16} /> Connect AI provider</Btn>}>
-      <AiProvidersSummary />
+      actions={<Btn variant="primary"><Plus size={16} /> Add connection</Btn>}>
       <ConnectYourAI />
+      <AiProvidersSummary />
       {groups.map(([kind, title]) => (
         <Section key={kind} title={title}>
           <div className="grid gap-3 sm:grid-cols-2">
@@ -57,32 +57,21 @@ const CLAUDE_CODE = `claude mcp add --transport http omnidot ${MCP_URL}`
 
 function AiProvidersSummary() {
   const { ai } = useApp()
-  const connected = ai.state.providers.filter(p => p.hasApiKey || p.hasLocal || p.hasSubscription)
+  const any = ai.state.providers.some(p => p.hasApiKey || p.hasLocal || p.hasSubscription)
   return (
-    <section className="mb-10 rounded-[32px] border border-line bg-side p-6 md:p-8">
-      <div className="flex flex-wrap items-start justify-between gap-4">
-        <div>
-          <h2 className="flex items-center gap-2 text-xl font-bold tracking-tight"><KeyRound size={20} /> AI providers</h2>
-          <p className="mt-1 text-muted max-w-xl">
-            Bring your own AI via API keys (direct chat in OmniDot) or sign in to your provider subscriptions (Claude, ChatGPT, Grok, Gemini, DeepSeek) plus local Ollama.
-          </p>
-        </div>
-        <Btn variant="primary" onClick={() => go('models')}>
-          {connected.length ? 'Manage AI providers' : 'Connect an AI provider'}
-        </Btn>
-      </div>
-      <div className="mt-4 flex flex-wrap gap-2">
+    <Section title="AI providers" action={<Btn size="sm" variant="outline" onClick={() => go('models')}><KeyRound size={13} /> {any ? 'Manage' : 'Connect'}</Btn>}>
+      <div className="flex flex-wrap gap-2">
         {ai.state.providers.map(p => {
           const live = p.hasApiKey || p.hasLocal
           return (
             <Chip key={p.id} tone={live ? 'good' : p.hasSubscription ? 'info' : 'plain'}>
               {p.hasSubscription && !live && <Globe size={11} />}
-              {p.label}: {live ? (p.id === 'local' ? 'Ollama ready' : 'API key') : p.hasSubscription ? 'Web session' : 'Off'}
+              {p.label}: {live ? (p.id === 'local' ? 'Ready' : 'API key') : p.hasSubscription ? 'Web session' : 'Off'}
             </Chip>
           )
         })}
       </div>
-    </section>
+    </Section>
   )
 }
 

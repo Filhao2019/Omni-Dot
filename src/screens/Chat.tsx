@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Plus, Mic, ArrowUp, ChevronsRight, ChevronsLeft, Check, Settings, ChevronDown, Clock, AudioLines } from 'lucide-react'
 import { THREADS, agent, ROUTINES, MODELS, type ProviderId } from '../data'
-import { formatIpcError, isModelReadyForChat, providerForModel, type ChatMessageParam } from '../ai'
+import { formatIpcError, isModelReadyForChat, type ChatMessageParam } from '../ai'
 import { useApp, go } from '../store'
 import { AgentDot, Btn, IconBtn } from '../ui'
 
@@ -25,12 +25,11 @@ export default function Chat({ route }: { route: string[] }) {
   const [msgs, setMsgs] = useState<Msg[]>(() => seed(thread.id, assistantName))
   const [typing, setTyping] = useState(false)
   const end = useRef<HTMLDivElement>(null)
+  const threadRef = useRef(thread.id)
+  threadRef.current = thread.id
 
-  useEffect(() => { setMsgs(seed(thread.id, assistantName)) }, [thread.id])
+  useEffect(() => { setMsgs(seed(thread.id, assistantName)); setTyping(false) }, [thread.id])
   useEffect(() => { end.current?.scrollIntoView({ block: 'end' }) }, [msgs, typing])
-
-  const activeProvider = providerForModel(model, ai.state)
-  const activeReady = isModelReadyForChat(model, ai.state)
 
   const send = async () => {
     const text = draft.trim()
@@ -69,58 +68,39 @@ export default function Chat({ route }: { route: string[] }) {
 
     const systemPrompt = `You are ${title}, the user's personal AI assistant inside OmniDot (${a.role}: ${a.blurb}). Keep answers helpful, concise, and clear.`
 
+    // A reply that lands after the user switched threads belongs to the old thread: drop it.
+    const sentIn = thread.id
+    const post = (msg: Omit<Msg, 'id'>) => { if (threadRef.current === sentIn) setMsgs(m => [...m, { id: Date.now() + 1, ...msg }]) }
+
     setTyping(true)
     try {
       const res = await ai.sendChat({ modelName: model, systemPrompt, messages: history })
-      setMsgs(m => [...m, {
-        id: Date.now() + 1,
-        from: 'bot',
-        body: <span className="whitespace-pre-wrap">{res.reply}</span>,
-        text: res.reply,
-        meta: `${res.providerName} · ${res.model}`,
-      }])
+      post({ from: 'bot', body: <span className="whitespace-pre-wrap">{res.reply}</span>, text: res.reply, meta: `${res.providerName} · ${res.model}` })
     } catch (err) {
       const raw = formatIpcError(err, 'Request failed.')
-      if (raw.includes('SUBSCRIPTION_WEB_ONLY:')) {
-        const [, provId = '', provLabel = 'your provider'] = raw.match(/SUBSCRIPTION_WEB_ONLY:([^:]+):(.+)/) ?? []
-        setMsgs(m => [...m, {
-          id: Date.now() + 1,
-          from: 'bot',
-          body: (
-            <div className="space-y-2.5">
-              <p>
-                {provLabel} is connected with a subscription web session. Web subscriptions run in {provLabel}’s own window — add an API key in Models for direct chat inside OmniDot, or open your {provLabel} window now.
-              </p>
-              <div className="flex flex-wrap gap-2">
-                {provId && (
-                  <Btn size="sm" variant="primary" onClick={() => { void ai.openSubscription(provId as ProviderId) }}>
-                    Open {provLabel}
-                  </Btn>
-                )}
-                <Btn size="sm" variant="outline" onClick={() => go('models')}>Connect API key</Btn>
-              </div>
+      const web = raw.match(/SUBSCRIPTION_WEB_ONLY:([^:]+):(.+)/)
+      const off = raw.match(/PROVIDER_NOT_CONNECTED:([^:]+):(.+)/)
+      if (web) {
+        const [, provId, label] = web
+        post({ from: 'bot', body: (
+          <div className="space-y-2.5">
+            <p>Your {label} subscription works in its own window. To chat with {label} here, add an API key.</p>
+            <div className="flex flex-wrap gap-2">
+              <Btn size="sm" variant="primary" onClick={() => go('models')}>Add API key</Btn>
+              <Btn size="sm" variant="outline" onClick={() => { void ai.openSubscription(provId as ProviderId) }}>Open {label}</Btn>
             </div>
-          ),
-        }])
-      } else if (raw.includes('PROVIDER_NOT_CONNECTED:')) {
-        const [, , provName = 'this provider'] = raw.match(/PROVIDER_NOT_CONNECTED:([^:]+):(.+)/) ?? []
-        setMsgs(m => [...m, {
-          id: Date.now() + 1,
-          from: 'bot',
-          body: (
-            <div className="space-y-2.5">
-              <p>
-                No {provName} connection yet for <b>{model}</b>. Connect an API key or sign in with your subscription in Models to start chatting.
-              </p>
-              <Btn size="sm" variant="primary" onClick={() => go('models')}>Connect {provName}</Btn>
-            </div>
-          ),
-        }])
-      } else {
-        setMsgs(m => [...m, { id: Date.now() + 1, from: 'system', body: raw }])
-      }
+          </div>
+        ) })
+      } else if (off) {
+        post({ from: 'bot', body: (
+          <div className="space-y-2.5">
+            <p><b>{model}</b> needs a {off[2]} API key before it can reply.</p>
+            <Btn size="sm" variant="primary" onClick={() => go('models')}>Connect {off[2]}</Btn>
+          </div>
+        ) })
+      } else post({ from: 'system', body: raw })
     } finally {
-      setTyping(false)
+      if (threadRef.current === sentIn) setTyping(false)
     }
   }
 
@@ -131,12 +111,7 @@ export default function Chat({ route }: { route: string[] }) {
           <AgentDot id={a.id} size={26} />
           <div className="min-w-0 flex-1">
             <h1 className="truncate font-semibold leading-tight">{title}</h1>
-            <p className="text-[12px] text-faint leading-tight">
-              {a.role} · {a.status}
-              {ai.state.desktop && activeProvider && (
-                <> · {activeReady ? `${activeProvider.name} connected` : activeProvider.hasSubscription ? `${activeProvider.label} web session` : `${activeProvider.name} not connected`}</>
-              )}
-            </p>
+            <p className="text-[12px] text-faint leading-tight">{a.role} · {a.status}</p>
           </div>
           <ModelPicker />
           <IconBtn label="Start voice" onClick={() => setVoice(true)}><AudioLines size={18} /></IconBtn>
@@ -192,7 +167,7 @@ function ModelPicker() {
       {open && (
         <ul role="listbox" aria-label="Model" className="absolute right-0 top-10 z-20 w-72 rounded-2xl border border-line bg-white p-1.5 shadow-[0_12px_40px_rgb(0_0_0/.14)]">
           <li className="px-2.5 py-1.5 text-[12px] text-muted">
-            {ai.state.desktop ? 'Switch model · green dot = connected' : 'Chat model preference · browser preview'}
+            {ai.state.desktop ? 'Chat model · green ones can reply' : 'Chat model preference · browser preview'}
           </li>
           {MODELS.map(m => {
             const p = ai.state.providers.find(x => x.id === m.providerId)
@@ -202,7 +177,7 @@ function ModelPicker() {
                 <button onClick={() => { if (setModel(m.name)) setOpen(false) }}
                   className="flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-left text-sm hover:bg-black/5 disabled:text-faint disabled:hover:bg-transparent cursor-pointer disabled:cursor-default">
                   <span className="flex items-center gap-2 min-w-0">
-                    {ai.state.desktop && <span className={`size-1.5 shrink-0 rounded-full ${live ? 'bg-mint' : p?.hasSubscription ? 'bg-cobalt' : 'bg-line'}`} aria-hidden />}
+                    {ai.state.desktop && <span className={`size-1.5 shrink-0 rounded-full ${live ? 'bg-mint' : 'bg-line'}`} aria-hidden />}
                     <span className="truncate"><span className="font-medium">{m.name}</span> <span className="text-faint">· {m.provider}</span></span>
                   </span>
                   {model === m.name && <Check size={15} className="shrink-0" />}
@@ -210,7 +185,7 @@ function ModelPicker() {
               </li>
             )
           })}
-          <li><button onClick={() => { setOpen(false); go('models') }} className="w-full rounded-lg px-2.5 py-2 text-left text-sm text-cobalt hover:bg-cobalt/5 cursor-pointer">Connect &amp; manage models…</button></li>
+          <li><button onClick={() => { setOpen(false); go('models') }} className="w-full rounded-lg px-2.5 py-2 text-left text-sm text-cobalt hover:bg-cobalt/5 cursor-pointer">Manage models…</button></li>
         </ul>
       )}
     </div>

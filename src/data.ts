@@ -97,9 +97,9 @@ export const EVENTS: Event[] = []
 export type Model = { id: string; name: string; provider: string; providerId: ProviderId; apiModel: string }
 export type ProviderId = 'anthropic' | 'openai' | 'xai' | 'google' | 'deepseek' | 'local'
 export const MODELS: Model[] = [
-  { id: 'opus', name: 'Claude Opus 5.5', provider: 'Anthropic', providerId: 'anthropic', apiModel: 'claude-opus-4-5' },
-  { id: 'sonnet', name: 'Claude Sonnet 5.5', provider: 'Anthropic', providerId: 'anthropic', apiModel: 'claude-sonnet-4-5' },
-  { id: 'haiku', name: 'Claude Haiku 5.5', provider: 'Anthropic', providerId: 'anthropic', apiModel: 'claude-haiku-4-5' },
+  { id: 'opus', name: 'Claude Opus 5.5', provider: 'Anthropic', providerId: 'anthropic', apiModel: 'claude-opus-5-5' },
+  { id: 'sonnet', name: 'Claude Sonnet 5.5', provider: 'Anthropic', providerId: 'anthropic', apiModel: 'claude-sonnet-5-5' },
+  { id: 'haiku', name: 'Claude Haiku 5.5', provider: 'Anthropic', providerId: 'anthropic', apiModel: 'claude-haiku-5-5' },
   { id: 'gpt', name: 'GPT (latest)', provider: 'OpenAI', providerId: 'openai', apiModel: 'gpt-4o' },
   { id: 'grok', name: 'Grok (latest)', provider: 'xAI', providerId: 'xai', apiModel: 'grok-3' },
   { id: 'gemini', name: 'Gemini (latest)', provider: 'Google', providerId: 'google', apiModel: 'gemini-2.5-flash' },

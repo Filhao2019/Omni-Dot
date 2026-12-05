@@ -21,7 +21,6 @@ contextBridge.exposeInMainWorld('omnidotAI', {
   testConnection: payload => ipcRenderer.invoke('ai:testConnection', payload),
   removeApiKey: payload => ipcRenderer.invoke('ai:removeApiKey', payload),
   openSubscription: payload => ipcRenderer.invoke('ai:openSubscription', payload),
-  checkSubscription: payload => ipcRenderer.invoke('ai:checkSubscription', payload),
   disconnectSubscription: payload => ipcRenderer.invoke('ai:disconnectSubscription', payload),
   chat: payload => ipcRenderer.invoke('ai:chat', payload),
   abortAll: () => ipcRenderer.invoke('ai:abortAll'),

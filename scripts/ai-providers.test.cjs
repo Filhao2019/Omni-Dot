@@ -84,7 +84,7 @@ test('callProviderApi formats requests and parses responses for every supported 
   const fakeFetch = async (url, init) => {
     seen.push({ url, init, body: init.body ? JSON.parse(init.body) : null })
     if (url.includes('anthropic.com')) {
-      return { ok: true, status: 200, text: async () => JSON.stringify({ model: 'claude-sonnet-4-5', content: [{ type: 'text', text: 'Hello from Claude' }] }) }
+      return { ok: true, status: 200, text: async () => JSON.stringify({ model: 'claude-sonnet-5-5', content: [{ type: 'text', text: 'Hello from Claude' }] }) }
     }
     if (url.includes('generativelanguage.googleapis.com')) {
       return { ok: true, status: 200, text: async () => JSON.stringify({ candidates: [{ content: { parts: [{ text: 'Hello from Gemini' }] } }] }) }
@@ -97,7 +97,7 @@ test('callProviderApi formats requests and parses responses for every supported 
 
   const msgs = [{ role: 'user', content: 'Hi' }]
 
-  const claude = await callProviderApi({ providerId: 'anthropic', apiKey: 'sk-ant-1', apiModel: 'claude-sonnet-4-5', systemPrompt: 'Sys', messages: msgs, fetchImpl: fakeFetch })
+  const claude = await callProviderApi({ providerId: 'anthropic', apiKey: 'sk-ant-1', apiModel: 'claude-sonnet-5-5', systemPrompt: 'Sys', messages: msgs, fetchImpl: fakeFetch })
   assert.equal(claude.reply, 'Hello from Claude')
   assert.equal(seen.at(-1).init.headers['x-api-key'], 'sk-ant-1')
 
@@ -109,7 +109,8 @@ test('callProviderApi formats requests and parses responses for every supported 
 
   const gem = await callProviderApi({ providerId: 'google', apiKey: 'AIza-1', messages: msgs, fetchImpl: fakeFetch })
   assert.equal(gem.reply, 'Hello from Gemini')
-  assert.match(seen.at(-1).url, /key=AIza-1/)
+  assert.equal(seen.at(-1).init.headers['x-goog-api-key'], 'AIza-1')
+  assert.doesNotMatch(seen.at(-1).url, /AIza-1/)
 
   const loc = await callProviderApi({ providerId: 'local', messages: msgs, fetchImpl: fakeFetch })
   assert.equal(loc.reply, 'Hello from Ollama')
@@ -139,4 +140,30 @@ test('verifyProviderApi handles success and surfaces friendly 401 errors', async
   const ollama = await verifyProviderApi({ providerId: 'local', fetchImpl: okFetch })
   assert.equal(ollama.ok, true)
   assert.deepEqual(ollama.models, ['llama3.2'])
+})
+
+test('credential store refuses to save an API key without OS encryption', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'omnidot-ai-test-'))
+  const filePath = path.join(dir, 'ai-providers.json')
+  try {
+    const store = createCredentialStore(filePath, { isEncryptionAvailable: () => false })
+    assert.throws(() => store.saveApiKey('openai', 'sk-plain-should-not-save'), /secure key storage/)
+    assert.ok(!fs.existsSync(filePath) || !fs.readFileSync(filePath, 'utf8').includes('sk-plain'))
+    // Ollama needs no key, so it still connects.
+    store.saveApiKey('local', '')
+    assert.equal(store.listPublicState().providers.find(p => p.id === 'local').hasLocal, true)
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true })
+  }
+})
+
+test('verifyProviderApi times out instead of hanging', async () => {
+  const hang = (_url, init) => new Promise((_, reject) => init.signal.addEventListener('abort', () => reject(init.signal.reason)))
+  const realTimeout = AbortSignal.timeout
+  AbortSignal.timeout = () => realTimeout.call(AbortSignal, 10)
+  try {
+    await assert.rejects(() => verifyProviderApi({ providerId: 'openai', apiKey: 'k', fetchImpl: hang }), /did not answer within/)
+  } finally {
+    AbortSignal.timeout = realTimeout
+  }
 })

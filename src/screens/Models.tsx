@@ -2,27 +2,14 @@ import { useEffect, useRef, useState } from 'react'
 import {
   Check, CircleAlert, ExternalLink, Globe, KeyRound, RefreshCw, ShieldCheck, Sparkles, Trash2, Unplug,
 } from 'lucide-react'
-import { MODELS, type ProviderId } from '../data'
+import { HUES, MODELS, type Hue, type ProviderId } from '../data'
 import { formatIpcError, type ProviderPublicState } from '../ai'
 import { useApp } from '../store'
 import { AgentDot, Btn, Chip, Page, Section } from '../ui'
 
-const PROVIDER_LETTER: Record<ProviderId, string> = {
-  anthropic: 'A',
-  openai: 'O',
-  xai: 'X',
-  google: 'G',
-  deepseek: 'D',
-  local: 'L',
-}
-
-const PROVIDER_COLOR: Record<ProviderId, string> = {
-  anthropic: '#FF8A1F',
-  openai: '#17181C',
-  xai: '#2A2C33',
-  google: '#2F6BFF',
-  deepseek: '#8B5CF6',
-  local: '#10C483',
+// Dot palette, like Connections cards; one hue per provider.
+const PROVIDER_HUE: Record<ProviderId, Hue> = {
+  anthropic: 'tangerine', openai: 'violet', xai: 'cherry', google: 'cobalt', deepseek: 'magenta', local: 'mint',
 }
 
 export default function Models() {
@@ -87,24 +74,26 @@ export default function Models() {
             return (
               <article
                 key={p.id}
-                className={`rounded-3xl border p-5 flex flex-col ${p.status === 'error' ? 'border-cherry/40 bg-cherry/3' : 'border-line'}`}
+                className={`rounded-3xl border p-5 ${p.status === 'error' ? 'border-cherry/40 bg-cherry/3' : 'border-line'}`}
               >
                 <div className="flex items-start gap-3">
                   <span
                     className="grid size-11 shrink-0 place-items-center rounded-2xl text-white text-lg font-bold"
-                    style={{ background: anyConnected ? PROVIDER_COLOR[p.id] : '#c9ccd3' }}
+                    style={{ background: anyConnected ? HUES[PROVIDER_HUE[p.id]] : '#c9ccd3' }}
                     aria-hidden
                   >
-                    {PROVIDER_LETTER[p.id]}
+                    {p.name[0].toUpperCase()}
                   </span>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center justify-between gap-2">
                       <h3 className="font-semibold">{p.label} <span className="font-normal text-muted text-sm">· {p.name}</span></h3>
                       {p.status === 'error'
                         ? <Chip tone="bad"><CircleAlert size={12} /> Needs attention</Chip>
-                        : anyConnected
+                        : apiConnected
                           ? <Chip tone="good"><Check size={12} /> Connected</Chip>
-                          : <Chip>Not connected</Chip>}
+                          : p.hasSubscription
+                            ? <Chip tone="info"><Globe size={12} /> Web session</Chip>
+                            : <Chip>Off</Chip>}
                     </div>
                     <p className="mt-0.5 text-[13px] text-muted">
                       {p.models.map(m => m.name).join(', ')}
@@ -114,23 +103,18 @@ export default function Models() {
 
                 <div className="mt-3 flex flex-wrap gap-1.5">
                   {apiConnected && (
-                    <Chip tone="info">
+                    <Chip>
                       <KeyRound size={11} />
                       {isLocal ? `Endpoint ${p.baseUrl}` : `API key ${p.keyPreview}`}
-                    </Chip>
-                  )}
-                  {p.hasSubscription && (
-                    <Chip tone="good">
-                      <Globe size={11} />
-                      {p.subscriptionAccount || 'Subscription signed in'}
                     </Chip>
                   )}
                   {p.modelOverride && <Chip>Model: {p.modelOverride}</Chip>}
                 </div>
 
                 {p.lastError && <p className="mt-3 text-[13px] text-cherry">{p.lastError}</p>}
+                {p.hasSubscription && !apiConnected && <p className="mt-3 text-[13px] text-muted">Signed in on {p.label}’s site. Add an API key to chat with it here.</p>}
 
-                <div className="mt-4 pt-3 border-t border-line flex flex-wrap gap-2">
+                <div className="mt-4 flex flex-wrap gap-2">
                   {isLocal ? (
                     <>
                       <Btn
@@ -188,10 +172,10 @@ export default function Models() {
                           disabled={!ai.state.desktop || isBusy}
                           onClick={() => runAction(p.id, async () => {
                             await ai.openSubscription(p.id)
-                            setNotice(`Opened ${p.label} sign-in window. Sign in there, then close it or click Check session.`)
+                            setNotice(`Sign in on the ${p.label} window. OmniDot sees it when you close that window.`)
                           })}
                         >
-                          <Globe size={13} /> {p.hasSubscription ? `Open ${p.label}` : 'Sign in (subscription)'}
+                          <Globe size={13} /> {p.hasSubscription ? `Open ${p.label}` : 'Sign in'}
                         </Btn>
                       )}
 
@@ -207,21 +191,6 @@ export default function Models() {
                           })}
                         >
                           <RefreshCw size={13} /> Test
-                        </Btn>
-                      )}
-
-                      {p.webUrl && !p.hasSubscription && (
-                        <Btn
-                          size="sm"
-                          variant="ghost"
-                          disabled={!ai.state.desktop || isBusy}
-                          onClick={() => runAction(p.id, async () => {
-                            const r = await ai.checkSubscription(p.id)
-                            if (r.signedIn) setNotice(`${p.label} subscription session detected.`)
-                            else setNotice(`No active ${p.label} sign-in detected yet.`)
-                          })}
-                        >
-                          Check session
                         </Btn>
                       )}
 
@@ -265,7 +234,7 @@ export default function Models() {
         <p className="mt-4 flex items-start gap-2 text-[13px] text-muted max-w-2xl">
           <ShieldCheck size={16} className="text-mint shrink-0 mt-0.5" />
           <span>
-            API keys power direct chat inside OmniDot and are stored locally{ai.state.desktop ? (ai.state.encryptionAvailable ? ' encrypted with your OS keychain' : ' on this device') : ''}.
+            API keys power chat inside OmniDot and are stored on this computer, encrypted with your OS keychain{ai.state.desktop && !ai.state.encryptionAvailable ? ' (not available here, so keys can’t be saved)' : ''}.
             Subscription sign-ins open the provider’s official website in an isolated window — OmniDot never asks for or stores your password.
           </span>
         </p>
