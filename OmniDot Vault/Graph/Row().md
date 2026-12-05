@@ -2,7 +2,7 @@
 source_file: "src/screens/Settings.tsx"
 type: "code"
 community: "Community 11"
-location: "L8"
+location: "L21"
 tags:
   - graphify/code
   - graphify/EXTRACTED

@@ -1,12 +1,12 @@
 ---
 source_file: "scripts/release-assets.cjs"
 type: "code"
-community: "Community 10"
+community: "Community 15"
 location: "L7"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_10
+  - community/Community_15
 ---
 
 # expectedAssets()
@@ -16,4 +16,4 @@ tags:
 - [[release-assets.cjs]] - `indirect_call` [INFERRED]
 - [[release.test.cjs]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_10
+#graphify/code #graphify/EXTRACTED #community/Community_15

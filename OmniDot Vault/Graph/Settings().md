@@ -2,7 +2,7 @@
 source_file: "src/screens/Settings.tsx"
 type: "code"
 community: "Community 11"
-location: "L19"
+location: "L32"
 tags:
   - graphify/code
   - graphify/EXTRACTED
@@ -18,6 +18,8 @@ tags:
 - [[DownloadProgress()]] - `calls` [EXTRACTED]
 - [[Page()]] - `calls` [EXTRACTED]
 - [[Row()]] - `calls` [EXTRACTED]
+- [[SavedSelect()]] - `calls` [EXTRACTED]
+- [[SavedToggle()]] - `calls` [EXTRACTED]
 - [[Section()]] - `calls` [EXTRACTED]
 - [[Settings.tsx]] - `contains` [EXTRACTED]
 - [[Toggle()]] - `calls` [EXTRACTED]

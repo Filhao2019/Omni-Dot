@@ -1,11 +1,11 @@
 ---
 type: community
-members: 50
+members: 48
 ---
 
 # Community 1
 
-**Members:** 50 nodes
+**Members:** 48 nodes
 
 ## Members
 - [[@tailwindcssvite]] - concept - package.json
@@ -36,7 +36,6 @@ members: 50
 - [[homepage]] - code - package.json
 - [[lucide-react@1.87.0]] - code - package.json
 - [[main]] - code - package.json
-- [[main.tsx]] - code - src/main.tsx
 - [[name_2]] - code - package.json
 - [[package.json]] - code - package.json
 - [[preload.cjs]] - code - electron/preload.cjs
@@ -46,7 +45,6 @@ members: 50
 - [[react-dom@19.3.1]] - code - package.json
 - [[react@19.3.1]] - code - package.json
 - [[scripts]] - code - package.json
-- [[src_index]] - concept
 - [[tailwindcss]] - concept - package.json
 - [[tailwindcss@4.3.5]] - code - package.json
 - [[testrelease]] - code - package.json
@@ -67,15 +65,14 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 7 edges to [[_COMMUNITY_Community 3]]
-- 3 edges to [[_COMMUNITY_Community 15]]
+- 5 edges to [[_COMMUNITY_Community 3]]
+- 4 edges to [[_COMMUNITY_Community 15]]
 - 1 edge to [[_COMMUNITY_Community 14]]
-- 1 edge to [[_COMMUNITY_Community 10]]
 - 1 edge to [[_COMMUNITY_Community 2]]
 
 ## Top bridge nodes
 - [[package.json]] - degree 26, connects to 3 communities
 - [[electron]] - degree 6, connects to 2 communities
-- [[main.tsx]] - degree 5, connects to 1 community
 - [[electron-updater]] - degree 3, connects to 1 community
+- [[react-dom]] - degree 3, connects to 1 community
 - [[lucide-react@1.87.0]] - degree 2, connects to 1 community

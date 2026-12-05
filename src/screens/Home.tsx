@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { ArrowUp, ShieldCheck, MessageCircleQuestion, Clock, FileText, Download, Gauge } from 'lucide-react'
-import { GOALS, TASKS, ROUTINES, PROJECTS, agent } from '../data'
+import { GOALS, TASKS, PROJECTS, agent, when } from '../data'
 import { useApp, go } from '../store'
 import { AgentDot, AgentStack, Btn, Dot, Progress, Section, StateBadge } from '../ui'
 
@@ -10,7 +10,7 @@ function greeting() {
 }
 
 export default function Home() {
-  const { approvals, assistantName, paused, setDraft, bots, usage } = useApp()
+  const { approvals, assistantName, paused, setDraft, bots, usage, routines } = useApp()
   const [goal, setGoal] = useState('')
   const running = TASKS.filter(t => t.state === 'running')
   const needsInput = TASKS.filter(t => t.state === 'input')
@@ -93,10 +93,10 @@ export default function Home() {
             </Section>
 
             <Section title="Scheduled">
-              {!ROUTINES.some(r => r.active) && <p className="text-sm text-muted">Nothing scheduled.</p>}
+              {!routines.some(r => r.active) && <p className="text-sm text-muted">Nothing scheduled.</p>}
               <ul className="space-y-3">
-                {ROUTINES.filter(r => r.active).map(r => (
-                  <li key={r.id} className="flex gap-3 text-sm"><Clock size={16} className="mt-0.5 text-mint" /><span><span className="block font-medium">{r.name}</span><span className="text-muted">{r.when}</span></span></li>
+                {routines.filter(r => r.active).map(r => (
+                  <li key={r.id} className="flex gap-3 text-sm"><Clock size={16} className="mt-0.5 text-mint" /><span><span className="block font-medium">{r.name}</span><span className="text-muted">{when(r)}</span></span></li>
                 ))}
               </ul>
             </Section>

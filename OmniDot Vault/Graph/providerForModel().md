@@ -1,12 +1,12 @@
 ---
 source_file: "src/ai.ts"
 type: "code"
-community: "Community 13"
+community: "Community 4"
 location: "L116"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_13
+  - community/Community_4
 ---
 
 # providerForModel()
@@ -15,4 +15,4 @@ tags:
 - [[ai.ts]] - `contains` [EXTRACTED]
 - [[isModelReadyForChat()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_13
+#graphify/code #graphify/EXTRACTED #community/Community_4

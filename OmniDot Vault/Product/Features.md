@@ -21,12 +21,13 @@ Source: research doc in project root. ✅ = UI built. Fresh installs start empty
 | Cloud computer, live view, redaction | Both | Cloud computer, Chat panel | ✅ UI |
 | Human takeover | Dots | Cloud computer | ✅ UI |
 | Teach by demonstration | Grok Bot | Cloud computer, Routines | ✅ UI (simulated recording) |
-| Routines: schedule, steps, test run, history | Both | Routines | ✅ UI |
+| Routines: schedule a bot (day, hour, minute, once or weekly), history | Both | Routines, Home, Chat details | ✅ Works in the desktop app (Session 15): the bot's reply lands in its chat. Runs only while OmniDot is open; missed runs run on next open. Steps and test runs removed |
 | Long-term memory with scope, source, confidence | Both | Memory, Chat note | ✅ UI |
 | Connected apps, scopes, health, disconnect | Both | Connections | ✅ UI |
 | Slack / Teams / Meetings channels | Grok Bot | Connections | ✅ UI |
 | MCP tools (output untrusted) | Spec | Connections | ✅ UI |
 | Optional local computer (off by default) | Dots | Cloud computer, Connections, Settings | ✅ UI |
+| Settings toggles and dropdowns saved | OmniDot | Settings | ✅ Saved on the device (Session 15); most are still not enforced (quiet hours, limits, notifications) |
 | Approvals: exact preview, action hash, expiry | Both | Approvals, Home | ✅ UI |
 | Rules (always ask before sending/buying/deleting) | Dots | Approvals | ✅ UI |
 | Stop all, with "already done" list | Dots | Sidebar, dialog | ✅ UI |

@@ -1,12 +1,12 @@
 ---
 source_file: "scripts/release-assets.cjs"
 type: "code"
-community: "Community 10"
+community: "Community 15"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_10
+  - community/Community_15
 ---
 
 # release-assets.cjs
@@ -14,10 +14,10 @@ tags:
 ## Connections
 - [[checkFolder()]] - `indirect_call` [INFERRED]
 - [[expectedAssets()]] - `indirect_call` [INFERRED]
-- [[fs]] - `contains` [EXTRACTED]
-- [[path]] - `contains` [EXTRACTED]
+- [[fs_4]] - `contains` [EXTRACTED]
+- [[path_5]] - `contains` [EXTRACTED]
 - [[ref_node_fs]] - `imports_from` [EXTRACTED]
 - [[ref_node_path]] - `imports_from` [EXTRACTED]
 - [[release.test.cjs]] - `imports_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_10
+#graphify/code #graphify/EXTRACTED #community/Community_15

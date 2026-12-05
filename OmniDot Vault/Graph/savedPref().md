@@ -12,9 +12,11 @@ tags:
 # savedPref()
 
 ## Connections
+- [[Settings.tsx]] - `imports` [EXTRACTED]
 - [[data.ts]] - `contains` [EXTRACTED]
 - [[savedModel()]] - `calls` [EXTRACTED]
 - [[store.ts]] - `imports` [EXTRACTED]
 - [[useAppState()]] - `calls` [EXTRACTED]
+- [[useSetting()]] - `calls` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_4

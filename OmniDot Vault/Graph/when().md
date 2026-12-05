@@ -1,21 +1,23 @@
 ---
 source_file: "src/data.ts"
 type: "code"
-community: "Community 3"
-location: "L73"
+community: "Community 4"
+location: "L88"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_3
+  - community/Community_4
 ---
 
-# ROUTINES
+# when()
 
 ## Connections
 - [[Chat.tsx]] - `imports` [EXTRACTED]
+- [[ContextPanel()]] - `calls` [EXTRACTED]
+- [[Home()]] - `calls` [EXTRACTED]
 - [[Home.tsx]] - `imports` [EXTRACTED]
+- [[Routines()]] - `calls` [EXTRACTED]
 - [[Routines.tsx]] - `imports` [EXTRACTED]
-- [[Shell.tsx]] - `imports` [EXTRACTED]
 - [[data.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_3
+#graphify/code #graphify/EXTRACTED #community/Community_4

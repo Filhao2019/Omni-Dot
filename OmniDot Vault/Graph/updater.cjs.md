@@ -14,11 +14,11 @@ tags:
 ## Connections
 - [[electron]] - `imports_from` [EXTRACTED]
 - [[explain()]] - `contains` [EXTRACTED]
-- [[fs_3]] - `contains` [EXTRACTED]
+- [[fs_2]] - `contains` [EXTRACTED]
 - [[macHasDeveloperId()]] - `contains` [EXTRACTED]
 - [[main.cjs]] - `imports_from` [EXTRACTED]
 - [[manualHint()]] - `indirect_call` [INFERRED]
-- [[path_4]] - `contains` [EXTRACTED]
+- [[path_3]] - `contains` [EXTRACTED]
 - [[prefsFile()]] - `contains` [EXTRACTED]
 - [[readAuto()]] - `contains` [EXTRACTED]
 - [[readPackageType()]] - `contains` [EXTRACTED]
