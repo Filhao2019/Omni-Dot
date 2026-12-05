@@ -1,0 +1,42 @@
+---
+source_file: "src/ui.tsx"
+type: "code"
+community: "Community 3"
+location: "L41"
+tags:
+  - graphify/code
+  - graphify/EXTRACTED
+  - community/Community_3
+---
+
+# Btn()
+
+## Connections
+- [[Approvals()]] - `calls` [EXTRACTED]
+- [[Approvals.tsx]] - `imports` [EXTRACTED]
+- [[Chat.tsx]] - `imports` [EXTRACTED]
+- [[Computer()]] - `calls` [EXTRACTED]
+- [[Computer.tsx]] - `imports` [EXTRACTED]
+- [[Connections()]] - `calls` [EXTRACTED]
+- [[Connections.tsx]] - `imports` [EXTRACTED]
+- [[Home()]] - `calls` [EXTRACTED]
+- [[Home.tsx]] - `imports` [EXTRACTED]
+- [[Memory()]] - `calls` [EXTRACTED]
+- [[Memory.tsx]] - `imports` [EXTRACTED]
+- [[Models()]] - `calls` [EXTRACTED]
+- [[Models.tsx]] - `imports` [EXTRACTED]
+- [[Projects()]] - `calls` [EXTRACTED]
+- [[Projects.tsx]] - `imports` [EXTRACTED]
+- [[Routines()]] - `calls` [EXTRACTED]
+- [[Routines.tsx]] - `imports` [EXTRACTED]
+- [[Shell.tsx]] - `imports` [EXTRACTED]
+- [[Sidebar()]] - `calls` [EXTRACTED]
+- [[StopAllDialog()]] - `calls` [EXTRACTED]
+- [[TaskCard()]] - `calls` [EXTRACTED]
+- [[Team()]] - `calls` [EXTRACTED]
+- [[Team.tsx]] - `imports` [EXTRACTED]
+- [[Welcome()]] - `calls` [EXTRACTED]
+- [[Welcome.tsx]] - `imports` [EXTRACTED]
+- [[ui.tsx]] - `contains` [EXTRACTED]
+
+#graphify/code #graphify/EXTRACTED #community/Community_3

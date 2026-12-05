@@ -1,0 +1,3 @@
+# keep the hand-written vault out of the code graph (its notes would clash with graph notes)
+OmniDot Vault/
+Image References/

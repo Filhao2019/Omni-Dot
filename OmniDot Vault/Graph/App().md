@@ -1,0 +1,27 @@
+---
+source_file: "src/App.tsx"
+type: "code"
+community: "Community 4"
+location: "L23"
+tags:
+  - graphify/code
+  - graphify/EXTRACTED
+  - community/Community_4
+---
+
+# App()
+
+## Connections
+- [[App.tsx]] - `contains` [EXTRACTED]
+- [[MobileBar()]] - `calls` [EXTRACTED]
+- [[PausedBanner()]] - `calls` [EXTRACTED]
+- [[Sidebar()]] - `calls` [EXTRACTED]
+- [[StopAllDialog()]] - `calls` [EXTRACTED]
+- [[VoiceBar()]] - `calls` [EXTRACTED]
+- [[Welcome()]] - `calls` [EXTRACTED]
+- [[go()]] - `calls` [EXTRACTED]
+- [[main.tsx]] - `imports` [EXTRACTED]
+- [[useAppState()]] - `calls` [EXTRACTED]
+- [[useRoute()]] - `calls` [EXTRACTED]
+
+#graphify/code #graphify/EXTRACTED #community/Community_4

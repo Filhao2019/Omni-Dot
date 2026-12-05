@@ -1,0 +1,58 @@
+---
+source_file: "src/data.ts"
+type: "code"
+community: "Community 0"
+location: "L1"
+tags:
+  - graphify/code
+  - graphify/EXTRACTED
+  - community/Community_0
+---
+
+# data.ts
+
+## Connections
+- [[AGENTS]] - `contains` [EXTRACTED]
+- [[APPROVALS]] - `contains` [EXTRACTED]
+- [[Activity.tsx]] - `imports_from` [EXTRACTED]
+- [[Agent]] - `contains` [EXTRACTED]
+- [[Approval]] - `contains` [EXTRACTED]
+- [[Approvals.tsx]] - `imports_from` [EXTRACTED]
+- [[CONNECTIONS]] - `contains` [EXTRACTED]
+- [[Chat.tsx]] - `imports_from` [EXTRACTED]
+- [[Connection]] - `contains` [EXTRACTED]
+- [[Connections.tsx]] - `imports_from` [EXTRACTED]
+- [[EVENTS]] - `contains` [EXTRACTED]
+- [[Event]] - `contains` [EXTRACTED]
+- [[GOALS]] - `contains` [EXTRACTED]
+- [[Goal]] - `contains` [EXTRACTED]
+- [[HUES]] - `contains` [EXTRACTED]
+- [[Home.tsx]] - `imports_from` [EXTRACTED]
+- [[Hue]] - `contains` [EXTRACTED]
+- [[MEMORIES]] - `contains` [EXTRACTED]
+- [[MODELS]] - `contains` [EXTRACTED]
+- [[Memory]] - `contains` [EXTRACTED]
+- [[Memory.tsx]] - `imports_from` [EXTRACTED]
+- [[Model]] - `contains` [EXTRACTED]
+- [[Models.tsx]] - `imports_from` [EXTRACTED]
+- [[PROJECTS]] - `contains` [EXTRACTED]
+- [[Projects.tsx]] - `imports_from` [EXTRACTED]
+- [[ROUTINES]] - `contains` [EXTRACTED]
+- [[Routine]] - `contains` [EXTRACTED]
+- [[Routines.tsx]] - `imports_from` [EXTRACTED]
+- [[STATE_LABEL]] - `contains` [EXTRACTED]
+- [[Settings.tsx]] - `imports_from` [EXTRACTED]
+- [[Shape]] - `contains` [EXTRACTED]
+- [[Shell.tsx]] - `imports_from` [EXTRACTED]
+- [[TASKS]] - `contains` [EXTRACTED]
+- [[THREADS]] - `contains` [EXTRACTED]
+- [[Task]] - `contains` [EXTRACTED]
+- [[TaskState]] - `contains` [EXTRACTED]
+- [[Team.tsx]] - `imports_from` [EXTRACTED]
+- [[Thread]] - `contains` [EXTRACTED]
+- [[Welcome.tsx]] - `imports_from` [EXTRACTED]
+- [[agent()]] - `contains` [EXTRACTED]
+- [[store.ts]] - `imports_from` [EXTRACTED]
+- [[ui.tsx]] - `imports_from` [EXTRACTED]
+
+#graphify/code #graphify/EXTRACTED #community/Community_0

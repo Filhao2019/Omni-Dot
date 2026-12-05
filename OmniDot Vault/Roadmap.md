@@ -1,0 +1,13 @@
+# Roadmap
+
+Follows research §11.
+
+- **Phase 0, UI:** ✅ all screens with preview data (Session 1).
+- **Phase 1, MVP:** real chat with one model provider (streaming), projects and tasks saved in a database, downloadable Markdown results, stop controls that really stop work. Tasks keep running after the browser closes.
+- **Phase 2, background:** job queue, restart recovery, schedules, notifications, budget limits, editable memory, exact-action approvals enforced in code.
+- **Phase 3, specialists:** research / code / review agents, scoped handoffs, activity tree.
+- **Phase 4, cloud browser and connections:** isolated browser, private sign-in, takeover, OAuth connectors.
+- **Phase 5, routines and teams:** authored routines, test runs, versions, shared Dots; then demonstration recording.
+- **Phase 6, expansion:** local companion, voice, Slack/Teams, meetings.
+
+Open questions: backend stack choice, which model provider first, hosting.

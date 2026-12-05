@@ -1,0 +1,26 @@
+---
+source_file: "src/ui.tsx"
+type: "code"
+community: "Community 3"
+location: "L127"
+tags:
+  - graphify/code
+  - graphify/EXTRACTED
+  - community/Community_3
+---
+
+# Empty()
+
+## Connections
+- [[Activity()]] - `calls` [EXTRACTED]
+- [[Activity.tsx]] - `imports` [EXTRACTED]
+- [[Approvals()]] - `calls` [EXTRACTED]
+- [[Approvals.tsx]] - `imports` [EXTRACTED]
+- [[Dot()]] - `calls` [EXTRACTED]
+- [[Memory()]] - `calls` [EXTRACTED]
+- [[Memory.tsx]] - `imports` [EXTRACTED]
+- [[Routines()]] - `calls` [EXTRACTED]
+- [[Routines.tsx]] - `imports` [EXTRACTED]
+- [[ui.tsx]] - `contains` [EXTRACTED]
+
+#graphify/code #graphify/EXTRACTED #community/Community_3

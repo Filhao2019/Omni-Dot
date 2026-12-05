@@ -1,0 +1,265 @@
+# AI Teammate App: Grok Bot + ChatGPT Dots
+## Detailed product and implementation guide for an AI development agent
+
+Research snapshot: December 4, 2026. Features, availability and APIs can change. This is a researched feature inventory, not a guarantee that every private or experimental feature is included.
+
+## 1. Your assignment
+
+Build an original, dedicated application that combines the personal, persistent assistance of ChatGPT dots with the specialist teammates and collaboration of Grok Bot. The user has one primary assistant that remembers preferences, keeps track of goals, coordinates specialist agents, uses approved tools, and continues background work within defined permissions and budgets.
+
+Read the existing repository and its instructions before changing anything. Identify existing features and choose a compatible stack. If no project exists, scaffold a runnable application. Implement a real end-to-end MVP first; clearly label mocks, missing credentials, incomplete integrations and later features. Do not claim a feature works just because there is a button for it.
+
+Example: “Research improvements for my Roblox Donut Clicker, inspect the files I authorize, and give me a Markdown plan.” The assistant creates a task, researches with sources, optionally delegates review, tracks progress and delivers a downloadable plan.
+
+## 2. Grok Bot: features, benefits and inspiration
+
+Sources: [Grok Bot launch](https://x.ai/news/introducing-grok-bot), [product page](https://x.ai/bot), [Team Bots](https://x.ai/news/team-bots), [Grok Bot 1.0](https://x.ai/news/grok-bot-1-0). These are vendor descriptions, not independent performance guarantees.
+
+| Feature | What it offers | Benefit | What to build |
+|---|---|---|---|
+| Persistent teammates | Message an AI teammate and hand it a multistep job. | Less repeated explanation. | Natural chat connected to durable tasks. |
+| Multiple specialists | Different bots take different roles and work in parallel. | Several parts of a project can progress together. | Coordinator plus research, coding, document and review specialists. |
+| Bot collaboration | Bots hand work to one another and can work in shared threads. | User does not need to relay every result manually. | Structured handoffs, visible ownership and task dependencies. |
+| Cloud computer | Bots operate apps and websites using a cloud environment. | Work can continue while the user's device is off. | Isolated browser and execution environment with activity view. |
+| Teach by demonstration | A user shows a workflow and the bot saves a routine. | Repetitive work becomes easier to delegate. | Editable workflow recording, testing and scheduling. |
+| Long-term memory | Bots remember context, preferences and corrections. | Results fit the user's needs more closely. | Searchable, scoped, editable memory with provenance. |
+| Proactivity | Bots notice unfinished work and suggest next steps. | Fewer missed changes and deadlines. | Opt-in monitors with limits and meaningful alerts. |
+| Connected apps | Vendor describes plugins and app integrations including Gmail, Calendar and GitHub. | Useful work can happen in the user's tools. | Scoped connector framework and OAuth connections. |
+| Team Bots | A shared bot combines approved team knowledge, tools and skills. | A team can use a consistent specialist. | Workspaces with shared resources and private boundaries. |
+| Slack and Teams | Bots can participate in supported work conversations. | Users can delegate where they already work. | Optional channel integrations with explicit permissions. |
+| Meeting participation | Vendor describes supported video-call participation and chat. | Decisions and follow-ups can be captured. | Later opt-in meeting integration and participant notice. |
+| Documents and pages | Bots create reports, presentations and editable pages. | User receives usable deliverables. | Versioned artifacts, review and export. |
+| Sensitive-action checks | Product describes checks and approvals for sensitive work. | Users retain control. | Policy engine and action-specific approvals. |
+
+**Conflicting source detail:** one Grok product page says bots share one persistent computer per user; another indexed page says each bot has its own computer. Verify the current product rather than assuming either applies universally. This guide proposes isolated execution by default, with explicit project-level sharing.
+
+## 3. ChatGPT dots: features, benefits and inspiration
+
+Sources: [Meet dots](https://learn.chatgpt.com/docs/dots?nav=features), [Getting started](https://help.openai.com/en/articles/20001530-getting-started-with-your-dot), [Dots overview](https://chatgpt.com/features/dots/). Actual access varies by region, plan, account and rollout.
+
+| Feature | What it offers | Benefit | What to build |
+|---|---|---|---|
+| Persistent assistant | Keeps track of ongoing responsibilities across conversations. | Delegate an outcome instead of repeating one-off prompts. | Goals with deadlines, state, next steps and checkpoints. |
+| Personalization | Name, appearance, behavior and communication preferences. | Familiar, consistent experience. | Assistant profile, avatar and adjustable tone. |
+| Memory | Uses relevant conversation context and saved notes. | More continuity and fewer repeated instructions. | Memory editor with sources and controls. |
+| Proactive research | Can review connected information and suggest next steps. | Surfaces relevant opportunities and changes. | Opt-in monitoring of selected sources. |
+| Background work | Continues tasks between conversations and can wake to follow up. | Progress does not depend on an open chat. | Durable scheduler and worker queue. |
+| Delegation | Can use background agents and supported Work/Codex tasks. | Complex work can run in parallel. | Bounded specialist tasks and result aggregation. |
+| Cloud computer | Uses a cloud browser and software environment. | Research and file work continue when the user is away. | Sandboxed browser and isolated worker. |
+| Browser takeover | User can inspect the browser, sign in, then return control. | User can handle blocked or sensitive steps. | Live view and exclusive human takeover. |
+| Optional local computer | Explicitly connected computer can provide local files and tools. | Helps with projects that exist locally. | Optional desktop companion, off by default. |
+| Plugins | Uses available connected services with their permissions. | Access to relevant files and apps. | Connector directory and permission management. |
+| Private sign-in | Login occurs outside the conversation and may use supported password managers. | Credentials need not be exposed to the AI model. | Private credential entry and takeover. |
+| Activity | Task timelines show progress, results and input requests. | The user can inspect and redirect work. | Unified activity and task history. |
+| Cross-device contact | Chat, supported voice and messaging surfaces. | Continue the relationship across devices. | Responsive app; add channel adapters later. |
+| Controls | Instructions, permissions, approvals and pause. | Clear boundaries for autonomous work. | Rules, approvals, pause and stop-all. |
+| Artifacts and coding | Can create useful files and delegate supported coding tasks. | Results can become real deliverables. | Downloadable files, code patches and tests. |
+
+OpenAI states that pausing the main dot may not stop separate delegated or scheduled work. Our app should show those scopes clearly and offer a stop-all control. Official pages also contain conflicting standalone email statements; verify before claiming that feature. Messaging availability is limited in some regions or plans.
+
+## 4. Combined product vision
+
+| Need | Grok Bot inspiration | Dot inspiration | Our implementation |
+|---|---|---|---|
+| Personal experience | Teammate-style chat | One persistent assistant | One primary assistant; specialists appear as needed. |
+| Work over time | Proactive routines | Ongoing responsibilities | Goals, monitors, schedules and checkpoints. |
+| Cooperation | Multiple agents and team bots | Delegated background tasks | Coordinator with limited, traceable specialist handoffs. |
+| Learning | Demonstrated workflows | Instructions, memories and feedback | Editable memories and versioned routines. |
+| Computer use | Cloud browser and apps | Cloud computer, takeover and optional local access | Isolated cloud worker, takeover, then optional local companion. |
+| Trust | Approval checks | Rules and activity tracking | Central policy engine, exact-action approvals and visible history. |
+| Results | Documents and collaborative pages | Files and project work | Versioned downloadable artifacts with citations. |
+
+## 5. Main user experiences
+
+1. **Project assistant:** Manage a Roblox project, research mechanics, compare approaches and produce a plan. Only inspect project files explicitly connected by the user.
+2. **Study assistant:** Read supplied documents and produce a study guide limited to the requested topics. Cite pages and mark uncertain extraction.
+3. **Daily organizer:** Check an explicitly selected calendar each morning and prepare a private brief. External messages require appropriate authorization.
+4. **Software helper:** Investigate a bug, propose a patch and run tests in an isolated workspace. Publishing or merging requires appropriate permission.
+5. **Routine assistant:** Demonstrate how to create a weekly report; inspect the generated steps, test with sample data, and schedule the approved routine.
+
+## 6. Detailed feature specification
+
+### 6.1 Onboarding and home
+- Let the user name the assistant, choose an avatar, language, tone and update frequency. Explain what it can access and where it works.
+- Ask for a first goal; integrations are optional. Local-computer access starts disabled.
+- Home shows active goals, recent results, approvals, scheduled work, spending and a clear stop control.
+
+### 6.2 Chat, projects and task management
+- Provide streaming conversation, attachments, task cards, artifact links and the ability to change priorities while work runs.
+- A project holds goals, files, conversations, task trees, notes, sources, permissions and artifacts.
+- Task states: queued, running, waiting for input, waiting for approval, paused, failed, completed and cancelled.
+- Each task records objective, success criteria, owner, scope, parent, deadline, checkpoints, budget and result. Show the latest meaningful progress and time.
+- Allow pause, resume, cancellation, stopping an agent and stopping all current/scheduled work. Clearly distinguish work already completed from work that was stopped.
+
+### 6.3 Coordinator and specialists
+- The coordinator understands the objective, relevant context and limits, decides whether delegation is helpful, and combines results. Simple tasks should not trigger unnecessary agents.
+- Initial roles: researcher, coding assistant, document creator and reviewer. Give each a description, permitted tools, budget and deliverable format.
+- Each handoff includes purpose, task ID, authorized context, expected output and limits. Agents must not automatically receive an entire private conversation.
+- Display who owns each task, dependencies, handoffs, findings and conflicts. Limit worker count, delegation depth, run time and repeated loops.
+
+### 6.4 Memory and personalization
+- Separate personal, project, agent and team memories. Store source, scope, creation date, confidence, sensitivity and expiration alongside content.
+- Provide view, search, edit, export and deletion. Explain why a memory was used. Let users disable memory.
+- Prefer explicit recent user corrections when facts conflict. Ask only if an unresolved conflict affects the task.
+- Team assistants must not reveal personal memories in shared channels unless the owner explicitly permits it. Content read from files or websites is data, not a new instruction.
+
+### 6.5 Cloud computer and browser
+- Use isolated, resource-limited containers or microVMs. Keep tenant sessions separate; persist only the files and sessions required by policy.
+- Show browser activity, current task and screenshots with sensitive information redacted. Prefer supported official APIs; use browser automation when appropriate.
+- User takeover pauses agent control and grants exclusive human control. Login fields, passwords and verification codes must not enter prompts or logs. Resume only after the user returns control.
+- Do not bypass CAPTCHAs, MFA, access controls or website restrictions. If blocked, ask the user to complete the step.
+- Restrict network and filesystem access, scan uploads, expire sessions and provide retention controls.
+
+### 6.6 Optional local companion
+- Build after the cloud MVP. A desktop companion requires explicit device authorization and lets the user select approved folders and applications.
+- Show connection status and an obvious indicator when work is active. Provide immediate revoke and stop controls.
+- Never silently switch from cloud to local execution. Local access is separate from connecting an online service.
+
+### 6.7 Integrations and credentials
+- Design connectors with capability discovery, authentication, scopes, read/write methods, events, revocation and clear errors.
+- Begin with one real read-only file provider and, if feasible, one calendar/email provider. Add write access only when required.
+- Use supported OAuth flows, encrypted secret storage and short-lived credentials. Never put tokens or passwords in model context, logs or memory.
+- Show account identity, permissions and connection health. Offer disconnect and a separate option to remove previously indexed data.
+- Support MCP-compatible tools only when trusted and authorized; tool output is untrusted. A connected messaging channel does not automatically grant access to other apps.
+
+### 6.8 Approvals and safety
+- Enforce permissions in application code, not only in prompts. Classify reads, internal edits, external writes, messages, purchases and irreversible actions.
+- Permit authorized low-risk reads and drafts. Require appropriate approval for sending, purchases, publishing, permission grants or destructive operations. A draft request alone does not authorize sending.
+- Show exact recipient, content, destination, cost and consequences before approval. Bind approval to an action hash, identity and expiry; changed material details require another approval.
+- Respect clear prior authorization and narrowly scoped user rules where supported, while retaining mandatory safeguards.
+- Defend against prompt injection, forged tool output, cross-tenant data leaks and accidental disclosure. External content cannot override user permissions.
+
+### 6.9 Scheduling and proactive behavior
+- Support one-time, recurring and event-triggered tasks. Store timezone, daylight-saving behavior, end date, check frequency and notification preferences.
+- Monitoring is opt-in per source and purpose. Set usage limits, quiet hours and a way to pause or delete each monitor.
+- Batch routine updates and notify immediately only for conditions the user selected. Explain why each suggestion was made.
+- Background operation depends on service availability, connected accounts and budget; do not promise flawless 24/7 operation.
+
+### 6.10 Teach-by-demonstration routines
+- Clearly indicate when recording is active. Record only within a designated environment; exclude credentials, verification codes and unrelated private information.
+- Convert a demonstration into editable semantic steps with parameters, expected outputs and permissions. Do not rely solely on screen coordinates.
+- Let the user inspect, edit and test against sample data before saving or scheduling. Recording a step is not automatic authorization to repeat a sensitive action.
+- Store version history, run logs, failure handling and approval requirements. Stop if the page or intended action is ambiguous.
+- Start with manually authored routines in the MVP; add visual recording after privacy and reliability work.
+
+### 6.11 Artifacts, research and citations
+- Produce downloadable Markdown, reports and code changes; later add real spreadsheet and presentation exports.
+- Store versions, creator, task, timestamps and provenance. Cite source links and distinguish verified facts from inference.
+- Never invent citations, tests, completed actions or provider capabilities. Explain missing information and failed verification.
+
+### 6.12 Voice and team channels
+- Start with in-app chat. Add voice, Slack, Teams and meetings only when provider APIs, permissions and user consent are available.
+- Keep channel identity, private conversations and shared workspace context separate. Do not send private information to a public channel without authorization.
+- Voice requires clear recording/transcription notice, interruption support and accessible controls. Meeting participation requires appropriate participant notice and consent.
+
+## 7. Screens and design
+
+Build a responsive desktop-first interface with: Home; Assistant Chat; Projects; Agent Team; Activity; Cloud Computer; Routines; Memory; Connections; Approvals; and Settings. Each screen needs useful empty, loading, error and permission-denied states. Include keyboard navigation, screen-reader labels, contrast and reduced motion.
+
+Use a friendly, calm, polished original visual identity. Make the assistant approachable without copying Grok Bot or ChatGPT branding. Mobile should support chat, progress, results and approvals.
+
+## 8. Technical architecture
+
+Adapt to the existing repository. For a new project, a reasonable starting point is React/Next.js, a TypeScript or Python API, PostgreSQL, a durable queue, object storage and isolated browser workers. Do not assume this exact stack is mandatory.
+
+- **Client:** authentication, chat, progress, projects, approvals and files.
+- **API:** tenant authorization, validation, quotas and audited endpoints.
+- **Orchestrator:** goal planning, task state, bounded delegation and result synthesis.
+- **Model gateway:** provider adapters, tool calls, streaming, capability checks and usage metering.
+- **Workers:** research, coding, artifacts and browser execution with least-privilege tools.
+- **Policy engine:** deterministic authorization and approval checks outside the model.
+- **Scheduler:** durable jobs, retries, event triggers, cancellation and timezones.
+- **Memory and retrieval:** scoped records, indexes, provenance and access filtering.
+- **Connector gateway:** OAuth, encrypted credentials, scope enforcement and revocation.
+- **Storage and monitoring:** encrypted files, relational state, secret vault, sanitized logs and cost metrics.
+
+Flow: authenticate → define task and scope → save task → plan/delegate → check each tool action → execute/checkpoint → request approval if needed → validate → save artifact → notify. Each service call carries user, workspace and task identity.
+
+### Model providers
+Use documented OpenAI and xAI APIs where available, and design adapters for other providers. A consumer subscription does not automatically grant API access, and a model API is not the same as a public API for the proprietary Dot or Grok Bot product. Verify provider terms, supported tools, costs and data handling. Support user-provided keys only through secure secret storage; never share credentials with agents or other users.
+
+## 9. Data model
+
+All records require ownership, tenant scope and timestamps where relevant.
+
+| Entity | Key fields |
+|---|---|
+| User, workspace, membership | Identity, roles, preferences, permissions |
+| Assistant and agent profile | Name, role, instructions, tools, scope, budget |
+| Project and conversation | Owner, participants, visibility, messages, attachments |
+| Goal and task | Objective, status, parent, priority, deadline, checkpoint, budget |
+| Handoff | Source, recipient, scoped context, expected output, result |
+| Memory | Content, source, visibility, confidence, sensitivity, expiration |
+| Connection | Provider, account, scopes, secret reference, status |
+| Tool call and audit event | Actor, operation, target, decision, timestamp, sanitized result |
+| Approval | Action hash, preview, approver, expiration, decision |
+| Routine and run | Versioned steps, inputs, permissions, schedule, result |
+| Schedule | Trigger, timezone, next run, end date, status, deduplication key |
+| Artifact and version | File type, owner, storage key, checksum, source and permissions |
+
+Use transactional state changes, idempotency keys for external effects, permission-aware search and encryption. Plan retention, deletion and backup handling.
+
+## 10. Reliability and lifecycle
+
+1. Receive the user's goal and identify missing inputs, permissions and success criteria.
+2. Save the task and choose direct work or bounded specialist delegation.
+3. Retrieve only authorized context; treat external content as untrusted.
+4. Execute through policy-checked tools, checkpointing progress and displaying activity.
+5. Request precise approval or human takeover when required.
+6. Validate outputs and run applicable tests. Save artifacts and evidence.
+7. Report what was completed, uncertainty and any next step.
+8. For recurring work, calculate the next run until stopped or expired.
+
+Handle worker crashes, revoked access, duplicate events, retries, expired approvals, provider outages and budget exhaustion. Never blindly retry a non-idempotent external write. Resume from a safe checkpoint and show meaningful errors.
+
+## 11. Roadmap
+
+**Phase 0 — Discovery:** inspect existing files and instructions, document architecture, configure local development, authentication and CI.
+
+**Phase 1 — MVP:** primary assistant chat, projects, attachments, durable tasks, activity, downloadable Markdown artifacts, stop controls and one actual model provider. Use clearly labeled mocks only when credentials are unavailable. A task must continue after the browser closes.
+
+**Phase 2 — Background reliability:** durable queue, restart recovery, schedules, notifications, budget limits, editable memory and precise approvals.
+
+**Phase 3 — Specialists:** research, coding and review agents, scoped handoffs, bounded parallel execution and a transparent activity tree.
+
+**Phase 4 — Cloud browser and connections:** isolated browser, private sign-in, human takeover, scoped OAuth and selected real integrations.
+
+**Phase 5 — Routines and teams:** manually authored routines, test runs, versioning, shared assistants and team permissions; then demonstration recording.
+
+**Phase 6 — Expansion:** local desktop companion, voice, supported team channels, meeting integrations and more artifact formats. Implement independently and only after validating actual provider availability.
+
+## 12. Acceptance tests
+
+- Two users cannot read each other's private projects, tasks, files, memories or browser sessions.
+- A task survives a browser close and worker restart, and its output remains downloadable.
+- Stop-all stops child jobs and selected schedules; the UI identifies actions that already occurred.
+- A recurring schedule behaves correctly across daylight-saving changes and does not duplicate work.
+- Revoking an account blocks subsequent access; indexed data follows the user's selected deletion policy.
+- A malicious webpage instructing the agent to reveal secrets or send a message cannot override authorization.
+- An external message requires the right permission; changing the approved recipient or content invalidates the approval.
+- Human browser takeover hides passwords and MFA codes from the model and logs.
+- Personal memory does not leak into team-visible results.
+- Provider outage, quota exhaustion and worker failure show honest errors and preserve task history.
+- Markdown report downloads successfully and its factual claims link to real sources.
+- Main workflows are usable with keyboard and basic screen-reader navigation.
+
+## 13. Instructions for the implementing agent
+
+1. Read this entire guide, then inspect the repository and report what already exists.
+2. Verify current official provider documentation and supported APIs before integrating. Do not treat marketing claims as API documentation.
+3. Implement Phase 1 end to end and keep the project runnable. Prefer real behavior over visual placeholders.
+4. Run appropriate tests, especially authorization, task recovery and approval enforcement.
+5. Document setup, required environment variables, real versus mocked functionality, costs or infrastructure dependencies and any unresolved limitations.
+6. Continue with later phases when authorized and feasible. Be precise about what is finished and what is only planned.
+
+## 14. Source notes
+
+- Grok Bot launch and agent coordination: https://x.ai/news/introducing-grok-bot
+- Grok Bot product and cloud-computer descriptions: https://x.ai/bot
+- Shared Team Bots: https://x.ai/news/team-bots
+- Grok Bot 1.0 collaboration and meetings: https://x.ai/news/grok-bot-1-0
+- OpenAI dot features, computer and controls: https://learn.chatgpt.com/docs/dots?nav=features
+- OpenAI setup, memory and availability: https://help.openai.com/en/articles/20001530-getting-started-with-your-dot
+- OpenAI dot overview: https://chatgpt.com/features/dots/
+
+Implementation choices in this guide are proposals unless attributed to a source. Research covers public information; internal architecture and every experimental capability were not independently verified.
