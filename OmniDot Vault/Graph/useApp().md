@@ -1,12 +1,12 @@
 ---
 source_file: "src/store.ts"
 type: "code"
-community: "Community 4"
-location: "L16"
+community: "Community 13"
+location: "L22"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_4
+  - community/Community_13
 ---
 
 # useApp()
@@ -17,6 +17,7 @@ tags:
 - [[Chat()]] - `calls` [EXTRACTED]
 - [[Chat.tsx]] - `imports` [EXTRACTED]
 - [[ContextPanel()]] - `calls` [EXTRACTED]
+- [[DeleteBotDialog()]] - `calls` [EXTRACTED]
 - [[Home()]] - `calls` [EXTRACTED]
 - [[Home.tsx]] - `imports` [EXTRACTED]
 - [[MobileBar()]] - `calls` [EXTRACTED]
@@ -36,4 +37,4 @@ tags:
 - [[Welcome.tsx]] - `imports` [EXTRACTED]
 - [[store.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_4
+#graphify/code #graphify/EXTRACTED #community/Community_13

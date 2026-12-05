@@ -21,12 +21,26 @@ export const JOB_SIZES: Record<JobSize, { label: string; examples: string; model
   heavy: { label: 'Heavy', examples: 'Coding, planning, long multi-step work', model: 'Claude Opus 5.5' },
 }
 
-// A fresh install has only the main assistant, and nothing is running. Bots the user creates are saved locally.
-export const AGENTS: Agent[] = [
-  { id: 'omni', name: 'Omni', role: 'Coordinator', shape: 'orb', hue: 'cobalt', model: 'Claude Opus 5.5', tools: ['Plan', 'Delegate', 'Memory', 'Approvals'], budget: '$4.00 / day', status: 'idle', blurb: 'Your main Dot. Owns goals, splits work, and brings results back to you.' },
-  ...(JSON.parse(localStorage.getItem('omnidot.bots') ?? '[]') as Agent[]),
-]
-export const agent = (id: string) => AGENTS.find(a => a.id === id) ?? AGENTS[0]
+function readProfiles() {
+  const raw = localStorage.getItem('omnidot.bots')
+  try {
+    const profiles: unknown = JSON.parse(raw ?? '[]')
+    const ids = new Set(['omni'])
+    if (!Array.isArray(profiles) || !profiles.every(a => {
+      if (!a || !['id', 'name', 'role', 'model', 'budget', 'blurb'].every(k => typeof a[k] === 'string')
+        || !a.id || ids.has(a.id) || !Object.hasOwn(HUES, a.hue)
+        || !['orb', 'squircle', 'flower', 'pebble', 'clover', 'capsule'].includes(a.shape)
+        || !['working', 'idle', 'paused'].includes(a.status)
+        || !Array.isArray(a.tools) || !a.tools.every((tool: unknown) => typeof tool === 'string')) return false
+      ids.add(a.id)
+      return true
+    })) throw new Error()
+    return { raw, profiles: profiles as Agent[], error: '' }
+  } catch {
+    return { raw, profiles: [], error: 'Saved specialist profiles could not be loaded. Changes are blocked to preserve the original data. Restore a valid copy and reload.' }
+  }
+}
+export const savedProfiles = readProfiles()
 
 export type Thread = { id: string; title: string; agentId: string; group: string; time: string; preview: string; unread?: boolean }
 
@@ -80,18 +94,30 @@ export const APPROVALS: Approval[] = []
 export type Event = { id: string; agentId: string; text: string; target?: string; decision: 'allowed' | 'approved' | 'blocked' | 'asked' | 'done'; time: string; task: string }
 export const EVENTS: Event[] = []
 
-export type Model = { id: string; name: string; provider: string; caps: string[]; ctx: string; status: 'connected' | 'key' | 'local' }
+export type Model = { id: string; name: string; provider: string }
 export const MODELS: Model[] = [
-  { id: 'opus', name: 'Claude Opus 5.5', provider: 'Anthropic', caps: ['Tools', 'Vision', 'Computer use'], ctx: '1M', status: 'connected' },
-  { id: 'sonnet', name: 'Claude Sonnet 5.5', provider: 'Anthropic', caps: ['Tools', 'Vision', 'Computer use'], ctx: '1M', status: 'connected' },
-  { id: 'haiku', name: 'Claude Haiku 5.5', provider: 'Anthropic', caps: ['Tools', 'Vision'], ctx: '—', status: 'connected' },
-  { id: 'gpt', name: 'GPT (latest)', provider: 'OpenAI', caps: ['Tools', 'Vision', 'Voice'], ctx: '—', status: 'key' },
-  { id: 'grok', name: 'Grok (latest)', provider: 'xAI', caps: ['Tools', 'Vision', 'Live search'], ctx: '—', status: 'key' },
-  { id: 'gemini', name: 'Gemini (latest)', provider: 'Google', caps: ['Tools', 'Vision', 'Voice'], ctx: '—', status: 'key' },
-  { id: 'mistral', name: 'Mistral (latest)', provider: 'Mistral', caps: ['Tools'], ctx: '—', status: 'key' },
-  { id: 'deepseek', name: 'DeepSeek (latest)', provider: 'DeepSeek', caps: ['Tools'], ctx: '—', status: 'key' },
-  { id: 'llama', name: 'Llama via Ollama', provider: 'Local', caps: ['Offline'], ctx: '—', status: 'local' },
+  { id: 'opus', name: 'Claude Opus 5.5', provider: 'Anthropic' },
+  { id: 'sonnet', name: 'Claude Sonnet 5.5', provider: 'Anthropic' },
+  { id: 'haiku', name: 'Claude Haiku 5.5', provider: 'Anthropic' },
+  { id: 'gpt', name: 'GPT (latest)', provider: 'OpenAI' },
+  { id: 'grok', name: 'Grok (latest)', provider: 'xAI' },
+  { id: 'gemini', name: 'Gemini (latest)', provider: 'Google' },
+  { id: 'mistral', name: 'Mistral (latest)', provider: 'Mistral' },
+  { id: 'deepseek', name: 'DeepSeek (latest)', provider: 'DeepSeek' },
+  { id: 'llama', name: 'Llama via Ollama', provider: 'Local' },
 ]
+
+export function savedModel(key: string) {
+  const name = localStorage.getItem(key)
+  return MODELS.find(m => m.name === name)?.name ?? JOB_SIZES.heavy.model
+}
+
+// A fresh install has only the main assistant, and nothing is running. Bots the user creates are saved locally.
+export const AGENTS: Agent[] = [
+  { id: 'omni', name: 'Omni', role: 'Coordinator', shape: 'orb', hue: 'cobalt', model: savedModel('omnidot.omniModel'), tools: ['Plan', 'Delegate', 'Memory', 'Approvals'], budget: '$4.00 / day', status: 'idle', blurb: 'Your main Dot. Owns goals, splits work, and brings results back to you.' },
+  ...savedProfiles.profiles,
+]
+export const agent = (id: string) => AGENTS.find(a => a.id === id) ?? AGENTS[0]
 
 export const PROJECTS = [
   { id: 'donut', name: 'Donut Clicker', hue: 'tangerine' as Hue, files: 42, tasks: 5, artifacts: ['Improvement plan v3.md', 'Mechanics research.md', 'Rebirth patch.diff'], access: ['GitHub: donut-studio/donut-clicker (read)', 'Files: /Roblox/DonutClicker (read)'] },

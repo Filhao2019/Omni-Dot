@@ -1,12 +1,12 @@
 ---
 source_file: "src/store.ts"
 type: "code"
-community: "Community 4"
-location: "L108"
+community: "Community 13"
+location: "L228"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_4
+  - community/Community_13
 ---
 
 # go()
@@ -25,4 +25,4 @@ tags:
 - [[Welcome.tsx]] - `imports` [EXTRACTED]
 - [[store.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_4
+#graphify/code #graphify/EXTRACTED #community/Community_13

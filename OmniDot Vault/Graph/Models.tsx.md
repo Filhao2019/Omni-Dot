@@ -14,8 +14,6 @@ tags:
 ## Connections
 - [[AgentDot()]] - `imports` [EXTRACTED]
 - [[App.tsx]] - `imports_from` [EXTRACTED]
-- [[Btn()]] - `imports` [EXTRACTED]
-- [[Chip()]] - `imports` [EXTRACTED]
 - [[MODELS]] - `imports` [EXTRACTED]
 - [[Models()]] - `contains` [EXTRACTED]
 - [[Page()]] - `imports` [EXTRACTED]

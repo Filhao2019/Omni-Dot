@@ -1,17 +1,22 @@
 ---
-source_file: "package.json"
+source_file: ".github/workflows/release.yml"
 type: "code"
-community: "Community 1"
-location: "L8"
+community: "Community 0"
+location: "L21"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_1
+  - community/Community_0
 ---
 
 # build
 
 ## Connections
-- [[scripts]] - `contains` [EXTRACTED]
+- [[jobs]] - `contains` [EXTRACTED]
+- [[name]] - `contains` [EXTRACTED]
+- [[runs-on]] - `contains` [EXTRACTED]
+- [[steps]] - `contains` [EXTRACTED]
+- [[strategy]] - `contains` [EXTRACTED]
+- [[timeout-minutes]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_1
+#graphify/code #graphify/EXTRACTED #community/Community_0

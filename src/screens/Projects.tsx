@@ -1,12 +1,13 @@
 import { useState } from 'react'
 import { Plus, FileText, Download, Lock, Pause, Play, X, FolderOpen, CornerDownRight } from 'lucide-react'
 import { PROJECTS, TASKS, agent, HUES, type TaskState } from '../data'
-import { AgentDot, Btn, Chip, IconBtn, Page, Progress, Section, StateBadge } from '../ui'
+import { AgentDot, Btn, Chip, Empty, IconBtn, Page, Progress, Section, StateBadge } from '../ui'
 
 export default function Projects() {
-  const [id, setId] = useState(PROJECTS[0].id)
-  const p = PROJECTS.find(x => x.id === id)!
+  const [id, setId] = useState(PROJECTS[0]?.id)
+  const p = PROJECTS.find(x => x.id === id)
   const [states, setStates] = useState<Record<string, TaskState>>(() => Object.fromEntries(TASKS.map(t => [t.id, t.state])))
+  if (!p) return <Page title="Projects" sub="Projects keep related work together."><Empty title="No projects yet">Your project files, tasks and results will appear here.</Empty></Page>
   const tasks = p.id === 'donut' ? TASKS.filter(t => t.id === 't1' || t.parent === 't1') : p.id === 'bio' ? TASKS.filter(t => t.id === 't7') : TASKS.filter(t => ['t6', 't8'].includes(t.id))
   const set = (tid: string, s: TaskState) => setStates(m => ({ ...m, [tid]: s }))
 

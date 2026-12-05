@@ -1,0 +1,172 @@
+# Builds OmniDot for Windows, macOS and Linux on their own runners.
+# - Pull requests and manual runs: build every platform, check the full file set, keep it as workflow artifacts (no release).
+# - A pushed tag v<version>: the same builds, then one GitHub release with every file, published only if all builds pass
+#   and scripts/release-assets.cjs finds every required file.
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
+
+jobs:
+  build:
+    name: Build ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false  # show every platform's result; the release job still needs all of them
+      matrix:
+        include:
+          - { name: Windows x64, os: windows-latest, args: --win --x64 }
+          - { name: macOS x64 + arm64, os: macos-latest, args: --mac --x64 --arm64 }
+          - { name: Linux x64, os: ubuntu-24.04, args: --linux --x64 }
+          - { name: Linux arm64, os: ubuntu-24.04-arm, args: --linux --arm64 }
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Tag matches package.json version
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: bash
+        run: |
+          want="v$(node -p "require('./package.json').version")"
+          [ "$want" = "$GITHUB_REF_NAME" ] || { echo "::error::Tag $GITHUB_REF_NAME does not match package.json version ($want)"; exit 1; }
+
+      - run: npm run build
+
+      - run: npm run test:release
+
+      - name: Install rpm tooling and a virtual display
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y rpm xvfb
+
+      - name: Package
+        shell: bash
+        env:
+          CSC_FOR_PULL_REQUEST: true  # PR builds sign (or ad-hoc sign) exactly like tag builds, so PRs test that path
+          # Optional signing secrets. Without them the build still succeeds, unsigned, with a warning.
+          WIN_CSC_LINK: ${{ secrets.WIN_CSC_LINK }}
+          WIN_CSC_KEY_PASSWORD: ${{ secrets.WIN_CSC_KEY_PASSWORD }}
+          MAC_CSC_LINK: ${{ secrets.MAC_CSC_LINK }}
+          MAC_CSC_KEY_PASSWORD: ${{ secrets.MAC_CSC_KEY_PASSWORD }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_APP_SPECIFIC_PASSWORD: ${{ secrets.APPLE_APP_SPECIFIC_PASSWORD }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          extra=()
+          case "$RUNNER_OS" in
+            Windows)
+              if [ -n "$WIN_CSC_LINK" ]; then export CSC_LINK="$WIN_CSC_LINK" CSC_KEY_PASSWORD="$WIN_CSC_KEY_PASSWORD"
+              else echo "::warning::No WIN_CSC_LINK secret: the Windows installer is unsigned (SmartScreen warns on first run)."; fi ;;
+            macOS)
+              if [ -n "$MAC_CSC_LINK" ]; then
+                export CSC_LINK="$MAC_CSC_LINK" CSC_KEY_PASSWORD="$MAC_CSC_KEY_PASSWORD"
+                [ -n "$APPLE_ID" ] || echo "::warning::No APPLE_ID secret: the macOS app is signed but not notarized."
+              else
+                # Ad-hoc signature so Apple Silicon runs it; no hardened runtime because nothing is notarized.
+                echo "::warning::No MAC_CSC_LINK secret: macOS builds are ad-hoc signed, not notarized, and cannot update themselves."
+                extra+=(-c.mac.identity=- -c.mac.hardenedRuntime=false)
+              fi ;;
+          esac
+          npx electron-builder ${{ matrix.args }} --publish never -c.directories.output=release "${extra[@]}"
+          ls -la release
+
+      # Launch the packaged app (native arch) and query its MCP server; macOS also checks the signature the updater relies on.
+      - name: Smoke test the packaged app
+        shell: bash
+        run: |
+          case "$RUNNER_OS" in
+            Windows) node scripts/smoke-packaged.cjs release/win-unpacked/OmniDot.exe ;;
+            macOS)
+              app=release/mac-arm64/OmniDot.app
+              codesign --verify --deep --strict "$app"
+              codesign -dv "$app" 2>&1 | grep -E '^(Signature|TeamIdentifier)='
+              node scripts/smoke-packaged.cjs "$app/Contents/MacOS/OmniDot" ;;
+            Linux)
+              # Ubuntu 24.04 blocks the unprivileged user namespaces Chromium's sandbox uses; allow them as a desktop would.
+              sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+              dir=$(ls -d release/linux-*unpacked)
+              xvfb-run -a node scripts/smoke-packaged.cjs "$dir/omnidot"
+              # The real downloads: AppImage as a user runs it, .deb installed through apt (dependencies, /usr/bin link).
+              sudo apt-get install -y libfuse2t64
+              chmod +x release/*.AppImage
+              xvfb-run -a node scripts/smoke-packaged.cjs "$(ls release/*.AppImage)"
+              sudo apt-get install -y "./$(ls release/*.deb)"
+              xvfb-run -a node scripts/smoke-packaged.cjs "$(readlink -f /usr/bin/omnidot)"
+              # .rpm: dependencies resolve and it installs on Fedora.
+              docker run --rm -v "$PWD/release:/r:ro" fedora:latest sh -c 'dnf install -y /r/*.rpm && rpm -q omnidot && test -x /opt/OmniDot/omnidot' ;;
+          esac
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: omnidot-${{ matrix.os }}
+          if-no-files-found: error
+          retention-days: 14
+          path: |
+            release/*.exe
+            release/*.dmg
+            release/*.zip
+            release/*.AppImage
+            release/*.deb
+            release/*.rpm
+            release/*.blockmap
+            release/latest*.yml
+
+  release:
+    name: Check assets and publish
+    needs: build  # runs only when every platform built
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/download-artifact@v8
+        with:
+          path: assets
+          merge-multiple: true
+
+      # Every run, so pull requests catch a missing or misnamed file before anything is tagged.
+      - name: Check every platform's files are present
+        run: node scripts/release-assets.cjs assets "$(node -p "require('./package.json').version")"
+
+      - name: Publish
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="$GITHUB_REF_NAME"
+          git fetch --force origin "refs/tags/$tag:refs/tags/$tag"
+          {
+            git tag -l --format='%(contents)' "$tag"
+            echo
+            echo '## Downloads'
+            echo '- **Windows x64:** `OmniDot-Setup-*.exe` (unsigned unless noted)'
+            echo '- **macOS:** `OmniDot-*-mac-arm64.dmg` (Apple Silicon) or `OmniDot-*-mac-x64.dmg` (Intel)'
+            echo '- **Linux:** `.AppImage` (any distribution), `.deb` (Debian, Ubuntu, Mint), `.rpm` (Fedora, RHEL, openSUSE); x86_64/amd64 or arm64/aarch64'
+            echo
+            echo 'Install steps and known limitations: https://github.com/${{ github.repository }}#install'
+            echo
+            echo '## SHA-256'
+            echo '```'
+            (cd assets && sha256sum -- *)
+            echo '```'
+          } > notes.md
+          # Draft first so a failed upload never leaves a public, half-filled release that the in-app updater could see.
+          gh release create "$tag" assets/* --draft --verify-tag --title "OmniDot $tag" --notes-file notes.md
+          gh release edit "$tag" --draft=false --latest

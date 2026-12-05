@@ -14,8 +14,6 @@ tags:
 ## Connections
 - [[AgentDot()]] - `calls` [EXTRACTED]
 - [[App.tsx]] - `indirect_call` [INFERRED]
-- [[Btn()]] - `calls` [EXTRACTED]
-- [[Chip()]] - `calls` [EXTRACTED]
 - [[Models.tsx]] - `contains` [EXTRACTED]
 - [[Page()]] - `calls` [EXTRACTED]
 - [[Section()]] - `calls` [EXTRACTED]

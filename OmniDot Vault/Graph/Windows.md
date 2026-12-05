@@ -2,16 +2,16 @@
 source_file: "README.md"
 type: "document"
 community: "Community 5"
-location: "L9"
+location: "L20"
 tags:
   - graphify/document
   - graphify/EXTRACTED
   - community/Community_5
 ---
 
-# Install on Windows
+# Windows
 
 ## Connections
-- [[Omni-Dot]] - `contains` [EXTRACTED]
+- [[Install]] - `contains` [EXTRACTED]
 
 #graphify/document #graphify/EXTRACTED #community/Community_5

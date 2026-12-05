@@ -1,12 +1,12 @@
 ---
 source_file: "src/data.ts"
 type: "code"
-community: "Community 0"
+community: "Community 4"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_0
+  - community/Community_4
 ---
 
 # data.ts
@@ -16,6 +16,7 @@ tags:
 - [[APPROVALS]] - `contains` [EXTRACTED]
 - [[Activity.tsx]] - `imports_from` [EXTRACTED]
 - [[Agent]] - `contains` [EXTRACTED]
+- [[App.tsx]] - `imports_from` [EXTRACTED]
 - [[Approval]] - `contains` [EXTRACTED]
 - [[Approvals.tsx]] - `imports_from` [EXTRACTED]
 - [[CONNECTIONS]] - `contains` [EXTRACTED]
@@ -54,7 +55,10 @@ tags:
 - [[Thread]] - `contains` [EXTRACTED]
 - [[Welcome.tsx]] - `imports_from` [EXTRACTED]
 - [[agent()]] - `contains` [EXTRACTED]
+- [[readProfiles()]] - `contains` [EXTRACTED]
+- [[savedModel()]] - `contains` [EXTRACTED]
+- [[savedProfiles]] - `contains` [EXTRACTED]
 - [[store.ts]] - `imports_from` [EXTRACTED]
 - [[ui.tsx]] - `imports_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_0
+#graphify/code #graphify/EXTRACTED #community/Community_4

@@ -1,47 +1,48 @@
 ---
 type: community
-members: 34
+members: 35
 ---
 
 # Community 4
 
-**Members:** 34 nodes
+**Members:** 35 nodes
 
 ## Members
-- [[AGENTS]] - code - src/data.ts
-- [[App()]] - code - src/App.tsx
-- [[App.tsx]] - code - src/App.tsx
-- [[Chat()]] - code - src/screens/Chat.tsx
-- [[Chat.tsx]] - code - src/screens/Chat.tsx
-- [[ContextPanel()]] - code - src/screens/Chat.tsx
-- [[Dot()]] - code - src/ui.tsx
+- [[APPROVALS]] - code - src/data.ts
+- [[AppCtx]] - code - src/store.ts
+- [[AppState]] - code - src/store.ts
+- [[Approval]] - code - src/data.ts
+- [[CONNECTIONS]] - code - src/data.ts
+- [[Connection]] - code - src/data.ts
+- [[EVENTS]] - code - src/data.ts
+- [[Event]] - code - src/data.ts
 - [[FLOAT]] - code - src/screens/Welcome.tsx
-- [[IconBtn()]] - code - src/ui.tsx
-- [[Logo()]] - code - src/ui.tsx
-- [[MiniBrowser()]] - code - src/screens/Chat.tsx
-- [[MobileBar()]] - code - src/Shell.tsx
-- [[ModelPicker()]] - code - src/screens/Chat.tsx
-- [[Msg]] - code - src/screens/Chat.tsx
-- [[NAV]] - code - src/Shell.tsx
-- [[PausedBanner()]] - code - src/Shell.tsx
-- [[ROUTINES]] - code - src/data.ts
-- [[SCREENS]] - code - src/App.tsx
+- [[Goal]] - code - src/data.ts
+- [[Hue]] - code - src/data.ts
+- [[JOB_SIZES]] - code - src/data.ts
+- [[JobSize]] - code - src/data.ts
+- [[MEMORIES]] - code - src/data.ts
+- [[MODELS]] - code - src/data.ts
+- [[Memory]] - code - src/data.ts
+- [[Model]] - code - src/data.ts
+- [[NewBot]] - code - src/store.ts
+- [[Routine]] - code - src/data.ts
 - [[SHAPES_1]] - code - src/screens/Welcome.tsx
-- [[Shell.tsx]] - code - src/Shell.tsx
-- [[Sidebar()]] - code - src/Shell.tsx
-- [[StopAllDialog()]] - code - src/Shell.tsx
-- [[THREADS]] - code - src/data.ts
-- [[UserMenu()]] - code - src/Shell.tsx
-- [[VoiceBar()]] - code - src/Shell.tsx
-- [[Welcome()]] - code - src/screens/Welcome.tsx
+- [[STATE_LABEL]] - code - src/data.ts
+- [[Shape]] - code - src/data.ts
+- [[TEMPLATES]] - code - src/screens/Team.tsx
+- [[Task]] - code - src/data.ts
+- [[Team.tsx]] - code - src/screens/Team.tsx
+- [[Thread]] - code - src/data.ts
 - [[Welcome.tsx]] - code - src/screens/Welcome.tsx
-- [[go()]] - code - src/store.ts
-- [[main.tsx]] - code - src/main.tsx
-- [[seed()]] - code - src/screens/Chat.tsx
-- [[src_index]] - concept
-- [[useApp()]] - code - src/store.ts
+- [[data.ts]] - code - src/data.ts
+- [[readProfiles()]] - code - src/data.ts
+- [[savePreference()]] - code - src/store.ts
+- [[savedModel()]] - code - src/data.ts
+- [[savedProfiles]] - code - src/data.ts
+- [[store.ts]] - code - src/store.ts
 - [[useAppState()]] - code - src/store.ts
-- [[useRoute()]] - code - src/store.ts
+- [[withProfileLock()]] - code - src/store.ts
 
 ## Live Query (requires Dataview plugin)
 
@@ -51,14 +52,13 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 63 edges to [[_COMMUNITY_Community 3]]
-- 27 edges to [[_COMMUNITY_Community 0]]
-- 8 edges to [[_COMMUNITY_Community 7]]
-- 1 edge to [[_COMMUNITY_Community 5]]
+- 49 edges to [[_COMMUNITY_Community 3]]
+- 27 edges to [[_COMMUNITY_Community 13]]
+- 4 edges to [[_COMMUNITY_Community 11]]
 
 ## Top bridge nodes
-- [[App.tsx]] - degree 41, connects to 3 communities
-- [[Shell.tsx]] - degree 24, connects to 3 communities
-- [[Chat.tsx]] - degree 21, connects to 3 communities
-- [[Welcome.tsx]] - degree 17, connects to 3 communities
-- [[Dot()]] - degree 14, connects to 3 communities
+- [[data.ts]] - degree 48, connects to 3 communities
+- [[store.ts]] - degree 32, connects to 3 communities
+- [[Team.tsx]] - degree 24, connects to 2 communities
+- [[Welcome.tsx]] - degree 17, connects to 2 communities
+- [[Hue]] - degree 6, connects to 2 communities

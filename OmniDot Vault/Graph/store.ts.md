@@ -1,12 +1,12 @@
 ---
 source_file: "src/store.ts"
 type: "code"
-community: "Community 0"
+community: "Community 4"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_0
+  - community/Community_4
 ---
 
 # store.ts
@@ -37,8 +37,12 @@ tags:
 - [[data.ts]] - `imports_from` [EXTRACTED]
 - [[go()]] - `contains` [EXTRACTED]
 - [[react]] - `imports_from` [EXTRACTED]
+- [[savePreference()]] - `contains` [EXTRACTED]
+- [[savedModel()]] - `imports` [EXTRACTED]
+- [[savedProfiles]] - `imports` [EXTRACTED]
 - [[useApp()]] - `contains` [EXTRACTED]
 - [[useAppState()]] - `contains` [EXTRACTED]
 - [[useRoute()]] - `contains` [EXTRACTED]
+- [[withProfileLock()]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_0
+#graphify/code #graphify/EXTRACTED #community/Community_4

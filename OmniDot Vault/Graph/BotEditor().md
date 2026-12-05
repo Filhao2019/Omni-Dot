@@ -2,14 +2,14 @@
 source_file: "src/screens/Team.tsx"
 type: "code"
 community: "Community 3"
-location: "L91"
+location: "L101"
 tags:
   - graphify/code
   - graphify/EXTRACTED
   - community/Community_3
 ---
 
-# CreateBot()
+# BotEditor()
 
 ## Connections
 - [[Btn()]] - `calls` [EXTRACTED]

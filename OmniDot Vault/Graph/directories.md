@@ -2,7 +2,7 @@
 source_file: "package.json"
 type: "code"
 community: "Community 2"
-location: "L36"
+location: "L42"
 tags:
   - graphify/code
   - graphify/EXTRACTED
@@ -12,7 +12,7 @@ tags:
 # directories
 
 ## Connections
-- [[build_1]] - `contains` [EXTRACTED]
+- [[build_2]] - `contains` [EXTRACTED]
 - [[output]] - `contains` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_2

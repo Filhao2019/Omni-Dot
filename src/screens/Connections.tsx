@@ -72,7 +72,7 @@ function ConnectYourAI() {
       <p className="mt-1 text-muted max-w-xl">Paste this into any AI that supports MCP (Claude, Cursor and others). It has everything the AI needs: it won’t have to search the app.</p>
       <Row label="Paste to your AI" text={PROMPT} />
       <Row label="Or, in Claude Code, run" text={CLAUDE_CODE} />
-      <p className="mt-3 text-[13px] text-muted">{desktop ? 'Works while OmniDot is open. Only apps on this computer can connect.' : 'Needs the OmniDot desktop app open on this computer.'} Your AI can see your bots, create bots, change a bot’s model and stop all work.</p>
+      <p className="mt-3 text-[13px] text-muted">{desktop ? 'Works while OmniDot is open. Only apps on this computer can connect.' : 'Needs the OmniDot desktop app open on this computer.'} Your AI can list and create bots, change their models, request specialist deletion and stop all work. You confirm deletions in OmniDot.</p>
     </section>
   )
 }

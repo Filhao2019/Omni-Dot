@@ -1,12 +1,12 @@
 ---
 source_file: "src/data.ts"
 type: "code"
-community: "Community 0"
-location: "L38"
+community: "Community 4"
+location: "L52"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_0
+  - community/Community_4
 ---
 
 # STATE_LABEL
@@ -15,4 +15,4 @@ tags:
 - [[data.ts]] - `contains` [EXTRACTED]
 - [[ui.tsx]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_0
+#graphify/code #graphify/EXTRACTED #community/Community_4

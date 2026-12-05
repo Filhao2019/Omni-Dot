@@ -1,12 +1,12 @@
 ---
 source_file: "src/screens/Settings.tsx"
 type: "code"
-community: "Community 0"
-location: "L7"
+community: "Community 11"
+location: "L8"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_0
+  - community/Community_11
 ---
 
 # TONES
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[Settings.tsx]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_0
+#graphify/code #graphify/EXTRACTED #community/Community_11

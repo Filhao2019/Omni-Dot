@@ -22,6 +22,7 @@ tags:
 - [[Computer()]] - `calls` [EXTRACTED]
 - [[Computer.tsx]] - `imports` [EXTRACTED]
 - [[ContextPanel()]] - `calls` [EXTRACTED]
+- [[DeleteBotDialog()]] - `calls` [EXTRACTED]
 - [[Dot()]] - `calls` [EXTRACTED]
 - [[Home()]] - `calls` [EXTRACTED]
 - [[Home.tsx]] - `imports` [EXTRACTED]

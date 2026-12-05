@@ -1,12 +1,12 @@
 ---
 source_file: "src/App.tsx"
 type: "code"
-community: "Community 4"
+community: "Community 13"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_4
+  - community/Community_13
 ---
 
 # App.tsx
@@ -24,6 +24,7 @@ tags:
 - [[Computer.tsx]] - `imports_from` [EXTRACTED]
 - [[Connections()]] - `indirect_call` [INFERRED]
 - [[Connections.tsx]] - `imports_from` [EXTRACTED]
+- [[DeleteBotDialog()]] - `imports` [EXTRACTED]
 - [[Home()]] - `indirect_call` [INFERRED]
 - [[Home.tsx]] - `imports_from` [EXTRACTED]
 - [[Memory()]] - `indirect_call` [INFERRED]
@@ -44,14 +45,18 @@ tags:
 - [[StopAllDialog()]] - `imports` [EXTRACTED]
 - [[Team()]] - `indirect_call` [INFERRED]
 - [[Team.tsx]] - `imports_from` [EXTRACTED]
+- [[UpdateBanner()]] - `imports` [EXTRACTED]
+- [[Updates.tsx]] - `imports_from` [EXTRACTED]
 - [[VoiceBar()]] - `imports` [EXTRACTED]
 - [[Welcome()]] - `imports` [EXTRACTED]
 - [[Welcome.tsx]] - `imports_from` [EXTRACTED]
+- [[data.ts]] - `imports_from` [EXTRACTED]
 - [[go()]] - `imports` [EXTRACTED]
 - [[main.tsx]] - `imports_from` [EXTRACTED]
 - [[react]] - `imports_from` [EXTRACTED]
+- [[savedProfiles]] - `imports` [EXTRACTED]
 - [[store.ts]] - `imports_from` [EXTRACTED]
 - [[useAppState()]] - `imports` [EXTRACTED]
 - [[useRoute()]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_4
+#graphify/code #graphify/EXTRACTED #community/Community_13

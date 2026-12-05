@@ -1,12 +1,12 @@
 ---
 source_file: "src/screens/Chat.tsx"
 type: "code"
-community: "Community 4"
+community: "Community 13"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_4
+  - community/Community_13
 ---
 
 # Chat.tsx
@@ -34,4 +34,4 @@ tags:
 - [[ui.tsx]] - `imports_from` [EXTRACTED]
 - [[useApp()]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_4
+#graphify/code #graphify/EXTRACTED #community/Community_13

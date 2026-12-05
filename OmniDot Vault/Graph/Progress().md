@@ -12,10 +12,12 @@ tags:
 # Progress()
 
 ## Connections
+- [[DownloadProgress()]] - `calls` [EXTRACTED]
 - [[Home()]] - `calls` [EXTRACTED]
 - [[Home.tsx]] - `imports` [EXTRACTED]
 - [[Projects()]] - `calls` [EXTRACTED]
 - [[Projects.tsx]] - `imports` [EXTRACTED]
+- [[Updates.tsx]] - `imports` [EXTRACTED]
 - [[ui.tsx]] - `contains` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_3

@@ -16,6 +16,12 @@ One app that joins the ideas behind **Grok Bot** (a team of specialist bots) and
 - [[2026-12-04 Session 3]]: v1.0.0 release on GitHub
 - [[2026-12-04 Session 4]]: Defender/SmartScreen block diagnosed, v1.0.1 release
 - [[2026-12-04 Session 5]]: fresh start with no bots working, Create bot with model by job size, Connect your AI (local MCP server)
+- [[2026-12-04 Session 6]] — Product review, specialist editing and confirmed deletion, goal handoff and saved model preferences.
+- [[2026-12-05 Session 7]] — Concurrent specialist saves, damaged data, desktop cancellation and keyboard navigation.
+
+- [[2026-12-05 Session 8]] — Windows x64 release v1.0.5.
+- [[2026-12-05 Session 9]] — In-app updater: launch checks, New Update banner, Settings → Updates, automatic install on exit.
+- [[2026-12-05 Session 10]] — macOS and Linux builds, CI release pipeline for all platforms, v1.0.6 released.
 
 ## Links
 - Repo: https://github.com/Filhao2019/Omni-Dot

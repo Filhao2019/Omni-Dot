@@ -1,12 +1,12 @@
 ---
 source_file: "package.json"
 type: "concept"
-community: "Community 7"
-location: "L16"
+community: "Community 3"
+location: "L20"
 tags:
   - graphify/concept
   - graphify/EXTRACTED
-  - community/Community_7
+  - community/Community_3
 ---
 
 # react
@@ -26,6 +26,7 @@ tags:
 - [[Settings.tsx]] - `imports_from` [EXTRACTED]
 - [[Shell.tsx]] - `imports_from` [EXTRACTED]
 - [[Team.tsx]] - `imports_from` [EXTRACTED]
+- [[Updates.tsx]] - `imports_from` [EXTRACTED]
 - [[Welcome.tsx]] - `imports_from` [EXTRACTED]
 - [[main.tsx]] - `imports_from` [EXTRACTED]
 - [[package.json]] - `imports` [EXTRACTED]
@@ -33,4 +34,4 @@ tags:
 - [[store.ts]] - `imports_from` [EXTRACTED]
 - [[ui.tsx]] - `imports_from` [EXTRACTED]
 
-#graphify/concept #graphify/EXTRACTED #community/Community_7
+#graphify/concept #graphify/EXTRACTED #community/Community_3

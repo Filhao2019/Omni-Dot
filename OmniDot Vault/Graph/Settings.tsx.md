@@ -1,19 +1,21 @@
 ---
 source_file: "src/screens/Settings.tsx"
 type: "code"
-community: "Community 0"
+community: "Community 11"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_0
+  - community/Community_11
 ---
 
 # Settings.tsx
 
 ## Connections
 - [[App.tsx]] - `imports_from` [EXTRACTED]
+- [[Btn()]] - `imports` [EXTRACTED]
 - [[Dot()]] - `imports` [EXTRACTED]
+- [[DownloadProgress()]] - `imports` [EXTRACTED]
 - [[HUES]] - `imports` [EXTRACTED]
 - [[Hue]] - `imports` [EXTRACTED]
 - [[Page()]] - `imports` [EXTRACTED]
@@ -24,10 +26,15 @@ tags:
 - [[Shape]] - `imports` [EXTRACTED]
 - [[TONES]] - `contains` [EXTRACTED]
 - [[Toggle()]] - `imports` [EXTRACTED]
+- [[UpdateActions()]] - `imports` [EXTRACTED]
+- [[Updates.tsx]] - `imports_from` [EXTRACTED]
 - [[data.ts]] - `imports_from` [EXTRACTED]
 - [[react]] - `imports_from` [EXTRACTED]
 - [[store.ts]] - `imports_from` [EXTRACTED]
 - [[ui.tsx]] - `imports_from` [EXTRACTED]
+- [[updateLine()]] - `imports` [EXTRACTED]
+- [[updates]] - `imports` [EXTRACTED]
 - [[useApp()]] - `imports` [EXTRACTED]
+- [[useUpdates()]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_0
+#graphify/code #graphify/EXTRACTED #community/Community_11

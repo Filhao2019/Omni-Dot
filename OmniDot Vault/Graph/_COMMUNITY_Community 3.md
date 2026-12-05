@@ -1,19 +1,21 @@
 ---
 type: community
-members: 43
+members: 49
 ---
 
 # Community 3
 
-**Members:** 43 nodes
+**Members:** 49 nodes
 
 ## Members
 - [[Activity()]] - code - src/screens/Activity.tsx
+- [[Activity.tsx]] - code - src/screens/Activity.tsx
 - [[Agent]] - code - src/data.ts
 - [[AgentDot()]] - code - src/ui.tsx
 - [[AgentStack()]] - code - src/ui.tsx
 - [[Approvals()]] - code - src/screens/Approvals.tsx
 - [[Approvals.tsx]] - code - src/screens/Approvals.tsx
+- [[BotEditor()]] - code - src/screens/Team.tsx
 - [[Btn()]] - code - src/ui.tsx
 - [[BtnProps]] - code - src/ui.tsx
 - [[Chip()]] - code - src/ui.tsx
@@ -22,13 +24,16 @@ members: 43
 - [[ConnectYourAI()]] - code - src/screens/Connections.tsx
 - [[Connections()]] - code - src/screens/Connections.tsx
 - [[Connections.tsx]] - code - src/screens/Connections.tsx
-- [[CreateBot()]] - code - src/screens/Team.tsx
+- [[DECISION]] - code - src/screens/Activity.tsx
+- [[Dot()]] - code - src/ui.tsx
 - [[Empty()]] - code - src/ui.tsx
+- [[FILTERS]] - code - src/screens/Activity.tsx
 - [[GOALS]] - code - src/data.ts
 - [[HUES]] - code - src/data.ts
 - [[Home()]] - code - src/screens/Home.tsx
 - [[Home.tsx]] - code - src/screens/Home.tsx
 - [[Memory()]] - code - src/screens/Memory.tsx
+- [[Memory.tsx]] - code - src/screens/Memory.tsx
 - [[Models()]] - code - src/screens/Models.tsx
 - [[Models.tsx]] - code - src/screens/Models.tsx
 - [[PROJECTS]] - code - src/data.ts
@@ -39,10 +44,10 @@ members: 43
 - [[RULES]] - code - src/screens/Approvals.tsx
 - [[Routines()]] - code - src/screens/Routines.tsx
 - [[Routines.tsx]] - code - src/screens/Routines.tsx
+- [[SCOPES]] - code - src/screens/Memory.tsx
 - [[STATE_STYLE]] - code - src/ui.tsx
-- [[STEPS]] - code - src/screens/Computer.tsx
+- [[STEPS_2]] - code - src/screens/Computer.tsx
 - [[Section()]] - code - src/ui.tsx
-- [[Settings()]] - code - src/screens/Settings.tsx
 - [[StateBadge()]] - code - src/ui.tsx
 - [[TaskState]] - code - src/data.ts
 - [[Team()]] - code - src/screens/Team.tsx
@@ -50,6 +55,7 @@ members: 43
 - [[agent()]] - code - src/data.ts
 - [[greeting()]] - code - src/screens/Home.tsx
 - [[lucide-react]] - concept - package.json
+- [[react]] - concept - package.json
 - [[ui.tsx]] - code - src/ui.tsx
 
 ## Live Query (requires Dataview plugin)
@@ -60,14 +66,15 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 63 edges to [[_COMMUNITY_Community 4]]
-- 53 edges to [[_COMMUNITY_Community 0]]
-- 17 edges to [[_COMMUNITY_Community 7]]
-- 1 edge to [[_COMMUNITY_Community 1]]
+- 65 edges to [[_COMMUNITY_Community 13]]
+- 49 edges to [[_COMMUNITY_Community 4]]
+- 19 edges to [[_COMMUNITY_Community 11]]
+- 4 edges to [[_COMMUNITY_Community 1]]
+- 1 edge to [[_COMMUNITY_Community 5]]
 
 ## Top bridge nodes
-- [[lucide-react]] - degree 15, connects to 4 communities
-- [[ui.tsx]] - degree 38, connects to 3 communities
-- [[Btn()]] - degree 26, connects to 3 communities
-- [[Home.tsx]] - degree 23, connects to 3 communities
-- [[Projects.tsx]] - degree 20, connects to 3 communities
+- [[react]] - degree 21, connects to 4 communities
+- [[Dot()]] - degree 14, connects to 4 communities
+- [[ui.tsx]] - degree 39, connects to 3 communities
+- [[Btn()]] - degree 29, connects to 3 communities
+- [[lucide-react]] - degree 15, connects to 3 communities

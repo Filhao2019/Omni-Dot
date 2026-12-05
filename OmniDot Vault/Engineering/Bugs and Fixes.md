@@ -27,3 +27,56 @@
 ## 2026-12-04 · MCP tool errors came back as "Script failed to execute"
 - **Cause:** Electron's `executeJavaScript` hides the message of an error thrown in the page.
 - **Fix:** the injected call catches the error in the page and returns `{ error }`; the server sends it as an `isError` tool result.
+
+## 2026-12-04 · First goal disappeared
+- **Bug.** Home and Welcome opened Chat with an empty composer after a user entered a goal.
+- **Cause.** The goal lived in the screen that navigation unmounted.
+- **Fix.** Both entry points pass the trimmed text to the shared draft. The user can revise it and press Send.
+- **Guard.** Exercise both entry points, check the exact text in Chat and verify Send clears the draft.
+
+## 2026-12-04 · Specialist controls disagreed across screens
+- **Bug.** Leaving Team reset Pause. A saved profile could only be removed by changing app data.
+- **Cause.** Pause used a screen-local map. The shared store only supported creation and model changes.
+- **Fix.** Team edits and pauses the saved specialist. Both UI and MCP deletion use one confirmation dialog. A stale window detects a changed stored list before saving.
+- **Guard.** Reload a paused specialist, compare its ID and status with MCP, then test cancellation and confirmed deletion. The route smoke script checks protected and missing input. A stale-tab check verified that pausing a deleted profile leaves storage intact.
+
+## 2026-12-04 · Model setup implied a live connection
+- **Bug.** A discarded key made a provider appear ready. Changing Omni’s model also reset on reload.
+- **Cause.** Provider readiness was screen state, and the existing bot storage excludes the coordinator.
+- **Fix.** Models describes a preview catalog and saves chat and coordinator preferences separately. Chat explains its placeholder reply.
+- **Guard.** Set different models for chat, Omni and a specialist, reload and verify each selection.
+
+## 2026-12-04 · Projects assumed sample data
+- **Bug.** Removing the preview projects could prevent the screen from rendering.
+- **Cause.** Selection read the first ID unconditionally and looked up details without checking for a match.
+- **Fix.** Projects renders an empty state before reading project-specific data.
+- **Guard.** Verified the route with its in-memory project list emptied in a disposable browser profile.
+
+## 2026-12-05 · Specialist writes and storage failures
+
+- Two tabs could both acknowledge a create after reading the same list and retain only one bot. The store now serializes the comparison and write. A stale tab reports a conflict. An open Team editor also rejects a save if MCP changed the profile underneath it.
+- Invalid JSON, a non-array list or a malformed entry could blank the app. Startup validates the complete list, explains the failure and preserves the original bytes. Missing data still starts with Omni alone.
+- Writing the assistant name on mount could crash a full profile before the user reached Team. Name, onboarding and chat preference writes now report failure and preserve the prior state. Unknown chat and coordinator preferences fall back to the default. An older specialist model remains visible and survives an unrelated edit.
+- Reading bot storage inside a ref initializer repeated the read on every app render. The initial snapshot now comes from the same read that loads the profiles. Typing twenty characters in Chat went from forty profile reads to zero in development Strict Mode at both widths.
+- **Guards.** The browser checks overlap two real tabs, edit while a model change lands, inject failed writes, load malformed records, compare Team, Models and tool output, and count reads during typing.
+
+## 2026-12-05 · Canceled requests and keyboard navigation
+
+- A disconnected MCP client left an actionable deletion dialog and blocked later requests. The main process now withdraws its own pending request. Curl checks cover Escape, overlap, disconnect, disconnect while a confirmed write waits, and successful deletion.
+- The skip link replaced the hash route with `#main`. It now focuses the main landmark on the current route. A native mobile menu dialog keeps background page controls out of the tab order and returns focus to More on Escape. Team focuses Create bot after React removes a confirmed deletion dialog.
+- **Guards.** The production-browser checks use Tab, Enter and Escape, verify the hash and active element, and check focus after both canceled and confirmed deletion.
+
+## 2026-12-05 · Update tests read the wrong profile
+
+- **Symptom.** After an in-app update, the test specialist seemed gone and the assistant had a different name.
+- **Cause.** Packaged test builds kept the internal name `omnidot`, so they shared the real `%APPDATA%\OmniDot` profile. Programs started from the Claude desktop app also see a private, virtualized copy of `%APPDATA%` (MSIX). The NSIS installer relaunches the app through Explorer, outside that copy. So the test and the relaunched app read two different profiles. The product was fine: the same name keeps the same profile across versions.
+- **Fix.** Test builds set `extraMetadata.name` and `productName` to their own name, and every launch and install goes through Explorer. Real-state checks read the registry and folders from outside the container. The real profile was checked and left unchanged. The `.updaterId` file the test run created there was removed.
+- **Guard.** The Session 9 test steps are in [[2026-12-05 Session 9]]. Never run update tests with the real `appId` or name.
+
+
+## 2026-12-05 · Cross-platform release pitfalls (Session 10)
+- **macOS icon too small.** `electron/icon.png` was 256×256; electron-builder needs ≥512 px for the `.icns`. **Fix:** re-rendered `public/favicon.svg` at 1024 px with Electron offscreen rendering. **Guard:** `npm run test:release` fails below 512 px.
+- **PR builds skipped macOS signing.** electron-builder skips all code signing on pull-request builds ("Current build is a part of pull request"), so the ad-hoc signature that tag builds apply was never exercised before a release. **Fix:** `CSC_FOR_PULL_REQUEST: true` in the workflow. **Guard:** the macOS smoke step runs `codesign --verify --deep --strict` and prints `Signature=adhoc`.
+- **Self-update can't work on unsigned macOS, .deb or .rpm.** Squirrel.Mac rejects apps without a Developer ID; electron-updater's Deb/Rpm updaters would ask for a root password at quit to install an unsigned package. **Fix:** those installs get manual mode (check + open the release page). **Guard:** `manualHint` cases in `scripts/release.test.cjs`; CI prints `TeamIdentifier=not set` for unsigned macOS builds.
+- **Release file names.** GitHub turns spaces in uploaded names into dots, but `latest.yml` uses dashes, so the default `OmniDot Setup <v>.exe` only matched after a manual rename. **Fix:** `nsis.artifactName` = `${productName}-Setup-${version}.${ext}`. **Guard:** `scripts/release-assets.cjs` checks every feed points at an uploaded file before publishing.
+- **Smoke checks could pass on the wrong app.** A copy left running on port 7457 would answer the next check. **Fix:** `scripts/smoke-packaged.cjs` refuses a busy port and stops the whole process group (the AppImage runtime starts the app as a child).
