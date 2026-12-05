@@ -20,6 +20,7 @@ One app that joins the ideas behind **Grok Bot** (a team of specialist bots) and
 - [[2026-12-05 Session 7]] — Concurrent specialist saves, damaged data, desktop cancellation and keyboard navigation.
 
 - [[2026-12-05 Session 8]] — Windows x64 release v1.0.5.
+- [[2026-12-05 Session 9]] — In-app updater: launch checks, New Update banner, Settings → Updates, automatic install on exit.
 
 ## Links
 - Repo: https://github.com/Filhao2019/Omni-Dot

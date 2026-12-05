@@ -14,6 +14,7 @@ tags:
 ## Connections
 - [[Activity.tsx]] - `contains` [EXTRACTED]
 - [[AgentDot()]] - `calls` [EXTRACTED]
+- [[App.tsx]] - `imports` [EXTRACTED]
 - [[Chip()]] - `calls` [EXTRACTED]
 - [[Empty()]] - `calls` [EXTRACTED]
 - [[Page()]] - `calls` [EXTRACTED]

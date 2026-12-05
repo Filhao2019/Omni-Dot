@@ -25,10 +25,10 @@ members: 40
 - [[dev]] - code - package.json
 - [[devDependencies]] - code - package.json
 - [[distwin]] - code - package.json
-- [[electron]] - concept - package.json
 - [[electron-builder]] - concept - package.json
 - [[electron-builder@26.18.0]] - code - package.json
-- [[electron@45.6.1]] - code - package.json
+- [[electron-updater]] - concept - package.json
+- [[electron-updater@6.8.11]] - code - package.json
 - [[lucide-react@1.87.0]] - code - package.json
 - [[main]] - code - package.json
 - [[name]] - code - package.json
@@ -58,13 +58,13 @@ SORT file.name ASC
 
 ## Connections to other communities
 - 4 edges to [[_COMMUNITY_Community 3]]
+- 3 edges to [[_COMMUNITY_Community 10]]
 - 1 edge to [[_COMMUNITY_Community 2]]
-- 1 edge to [[_COMMUNITY_Community 10]]
 - 1 edge to [[_COMMUNITY_Community 4]]
 
 ## Top bridge nodes
-- [[package.json]] - degree 23, connects to 2 communities
-- [[electron]] - degree 3, connects to 1 community
+- [[package.json]] - degree 24, connects to 3 communities
+- [[devDependencies]] - degree 10, connects to 1 community
+- [[electron-updater]] - degree 3, connects to 1 community
 - [[react-dom]] - degree 3, connects to 1 community
 - [[lucide-react@1.87.0]] - degree 2, connects to 1 community
-- [[react@19.3.1]] - degree 2, connects to 1 community

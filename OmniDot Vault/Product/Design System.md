@@ -23,6 +23,9 @@ Figtree for everything (friendly geometric). JetBrains Mono only for inline code
 ## Layout
 Sidebar (nav + chats grouped Personal/Projects/Team) → main → collapsible Details panel in chat. Phones get a bottom tab bar and a drawer.
 
+## Update banner
+A full-width strip above everything (`bg-cobalt/10`, bottom border): bold "New Update" heading, one muted status line, progress bar with percent while downloading, one black primary pill (Update now → Downloading… → Try again / Restart and install) and an outline Cancel. Wraps under the text at 375px.
+
 ## Figma
 File: https://www.figma.com/design/2Po6CdkkowoLi7hJcsSd8U (captures of Home, Chat v1/v2, Agent team, Approvals).
 Polish from review: Details panel header aligned with chat header; "Live" chip moved off the browser chrome; agent stacks no longer overlap; approval titles read as sentences.

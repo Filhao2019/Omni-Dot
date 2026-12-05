@@ -23,6 +23,7 @@ tags:
 - [[devDependencies]] - `contains` [EXTRACTED]
 - [[electron]] - `imports` [EXTRACTED]
 - [[electron-builder]] - `imports` [EXTRACTED]
+- [[electron-updater]] - `imports` [EXTRACTED]
 - [[lucide-react]] - `imports` [EXTRACTED]
 - [[main]] - `contains` [EXTRACTED]
 - [[name]] - `contains` [EXTRACTED]

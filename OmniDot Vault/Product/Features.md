@@ -34,5 +34,6 @@ Source: research doc in project root. ✅ = UI built (preview data). Nothing is 
 | Voice conversation with notice | Both | Voice bar (Chat) | ✅ UI |
 | Model preferences and provider connections (§8) | OmniDot | Models, Chat model picker | Local preferences work for chat, Omni and specialists. Live providers and credential storage are planned. |
 | Mobile: chat, progress, results, approvals | Spec | Bottom tab bar | ✅ UI |
+| In-app updates (desktop) | OmniDot | New Update banner, Settings → Updates | ✅ Works in the installed Windows app (Session 9). Browser preview shows a note. |
 
 Related: [[Design System]], [[Roadmap]]

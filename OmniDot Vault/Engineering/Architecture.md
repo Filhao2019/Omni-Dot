@@ -6,6 +6,7 @@ src/store.ts     app state (context) + hash router (#/chat/omni, or ?r=chat/omni
 src/data.ts      ALL preview data and types. Fresh install: Omni only, no tasks/goals/routines/approvals/events. JOB_SIZES maps job size → model.
                  User bots load from localStorage `omnidot.bots`; the store updates AGENTS in place (shortcut).
 src/ui.tsx       primitives: Dot, Btn, Chip, StateBadge, Toggle, Page, Section, Empty
+src/Updates.tsx  update state hook, New Update banner, shared update actions (desktop only)
 src/Shell.tsx    Sidebar, MobileBar, StopAllDialog, DeleteBotDialog, PausedBanner, VoiceBar
 src/screens/*    one file per screen
 scripts/smoke-routes.js  console smoke check for every route
@@ -26,8 +27,10 @@ Electron wraps the same built web app; there is no separate desktop code path.
 - `electron/main.cjs`: opens a window on `dist/index.html`; outside links go to the default browser. `electron/icon.png` is the logo.
 - `vite.config.ts` uses `base: './'` so the build loads from `file://`.
 - `npm run desktop`: build and open the desktop app.
+- **Updates** (`electron/updater.cjs`, `electron/preload.cjs`, `src/Updates.tsx`): electron-updater checks the GitHub releases in `build.publish` on every launch, and every 4 hours (`OMNIDOT_UPDATE_CHECK_MS` overrides) while "Update automatically" is on. `autoDownload` is off: downloads start from Update now, or automatically when auto is on. A download installs only after its sha512 matches `latest.yml`. "Restart and install" runs `quitAndInstall(true, true)`. Otherwise it installs on normal exit (`autoInstallOnAppQuit`). The NSIS installer runs with `--updated /S` into the existing folder and Installed Apps entry. Preference: `%APPDATA%\OmniDot\updates.json`. The preload exposes only `window.omnidotUpdates`, and IPC answers only the app's window. Unpackaged runs report `unsupported`.
 - `npm run dist:win`: build the installer `%LOCALAPPDATA%\OmniDot-release\OmniDot Setup <version>.exe` (`directories.output` is `${env.LOCALAPPDATA}/OmniDot-release`, outside OneDrive; see [[Bugs and Fixes]]). Unsigned, so Windows SmartScreen warns on first install ("More info" → "Run anyway"); every new version starts with zero reputation.
-- Releases: bump `version` in `package.json`, `npm run dist:win`, then `gh release create v<version>` with the `.exe`, `.blockmap` and `latest.yml`, and put the installer's SHA-256 in the notes.
+- Releases: bump `version` in `package.json`, `npm run dist:win` (`--publish never`), then `gh release create v<version>` with the `.exe`, `.blockmap` and `latest.yml` (all three are needed by the in-app updater; not a draft or prerelease), and put the installer's SHA-256 in the notes.
+- Test updates locally: build with a copy of the `build` config that changes `appId`, `productName`, `extraMetadata.name` and `publish` (generic, local URL), and launch through Explorer (see [[Bugs and Fixes]]).
 - Check a build: `MpCmdRun.exe -Scan -ScanType 3 -File <exe> -DisableRemediation` (copy to `%TEMP%` first; scans under `%LOCALAPPDATA%\OmniDot-release` fail with 0x80508023).
 - Saved data (localStorage) lives in `%APPDATA%\OmniDot`, separate from the browser's.
 - **MCP server** (`electron/main.cjs`): `http://127.0.0.1:7457/mcp` (JSON-RPC over HTTP POST: initialize, tools/list, tools/call, ping), guide at `/` and `/llms.txt`. Tools `get_status`, `create_bot`, `set_bot_model`, `delete_bot`, `stop_all` run in the page through `window.omnidot.call` (defined in `src/store.ts`, which checks the inputs). Rejects any request with an `Origin` header or a Host other than 127.0.0.1/localhost:7457. Port must match `MCP_URL` in `src/screens/Connections.tsx`.

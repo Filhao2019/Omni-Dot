@@ -65,3 +65,11 @@
 - A disconnected MCP client left an actionable deletion dialog and blocked later requests. The main process now withdraws its own pending request. Curl checks cover Escape, overlap, disconnect, disconnect while a confirmed write waits, and successful deletion.
 - The skip link replaced the hash route with `#main`. It now focuses the main landmark on the current route. A native mobile menu dialog keeps background page controls out of the tab order and returns focus to More on Escape. Team focuses Create bot after React removes a confirmed deletion dialog.
 - **Guards.** The production-browser checks use Tab, Enter and Escape, verify the hash and active element, and check focus after both canceled and confirmed deletion.
+
+## 2026-12-05 · Update tests read the wrong profile
+
+- **Symptom.** After an in-app update, the test specialist seemed gone and the assistant had a different name.
+- **Cause.** Packaged test builds kept the internal name `omnidot`, so they shared the real `%APPDATA%\OmniDot` profile. Programs started from the Claude desktop app also see a private, virtualized copy of `%APPDATA%` (MSIX). The NSIS installer relaunches the app through Explorer, outside that copy. So the test and the relaunched app read two different profiles. The product was fine: the same name keeps the same profile across versions.
+- **Fix.** Test builds set `extraMetadata.name` and `productName` to their own name, and every launch and install goes through Explorer. Real-state checks read the registry and folders from outside the container. The real profile was checked and left unchanged. The `.updaterId` file the test run created there was removed.
+- **Guard.** The Session 9 test steps are in [[2026-12-05 Session 9]]. Never run update tests with the real `appId` or name.
+

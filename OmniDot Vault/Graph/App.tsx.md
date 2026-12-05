@@ -12,6 +12,7 @@ tags:
 # App.tsx
 
 ## Connections
+- [[Activity()]] - `imports` [EXTRACTED]
 - [[Activity.tsx]] - `imports_from` [EXTRACTED]
 - [[App()]] - `contains` [EXTRACTED]
 - [[AppCtx]] - `imports` [EXTRACTED]
@@ -26,6 +27,7 @@ tags:
 - [[DeleteBotDialog()]] - `imports` [EXTRACTED]
 - [[Home()]] - `indirect_call` [INFERRED]
 - [[Home.tsx]] - `imports_from` [EXTRACTED]
+- [[Memory()]] - `indirect_call` [INFERRED]
 - [[Memory.tsx]] - `imports_from` [EXTRACTED]
 - [[MobileBar()]] - `imports` [EXTRACTED]
 - [[Models()]] - `indirect_call` [INFERRED]
@@ -43,6 +45,8 @@ tags:
 - [[StopAllDialog()]] - `imports` [EXTRACTED]
 - [[Team()]] - `indirect_call` [INFERRED]
 - [[Team.tsx]] - `imports_from` [EXTRACTED]
+- [[UpdateBanner()]] - `imports` [EXTRACTED]
+- [[Updates.tsx]] - `imports_from` [EXTRACTED]
 - [[VoiceBar()]] - `imports` [EXTRACTED]
 - [[Welcome()]] - `imports` [EXTRACTED]
 - [[Welcome.tsx]] - `imports_from` [EXTRACTED]

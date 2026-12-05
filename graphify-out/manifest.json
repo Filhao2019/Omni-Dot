@@ -6,9 +6,9 @@
     "semantic_hash": ""
   },
   "package.json": {
-    "mtime": 1796434674.371894,
-    "seen": 1796434803.4293315,
-    "ast_hash": "14a5c4e7570b8e0debbc0a545ff4121a",
+    "mtime": 1796464624.5967255,
+    "seen": 1796466402.2305057,
+    "ast_hash": "fe89b9cbc77702fcca2d01ff5f52adb9",
     "semantic_hash": ""
   },
   "scripts/smoke-routes.js": {
@@ -18,9 +18,9 @@
     "semantic_hash": ""
   },
   "src/App.tsx": {
-    "mtime": 1796463398.7465115,
-    "seen": 1796463830.4732792,
-    "ast_hash": "fe2f7bd7332f62150f28e17b9f086a80",
+    "mtime": 1796464675.4798853,
+    "seen": 1796466402.2305057,
+    "ast_hash": "08ab6595654bf819207527cf3e9878da",
     "semantic_hash": ""
   },
   "src/Shell.tsx": {
@@ -102,9 +102,9 @@
     "semantic_hash": ""
   },
   "src/screens/Settings.tsx": {
-    "mtime": 1796432850.8127408,
-    "seen": 1796433180.6420565,
-    "ast_hash": "f507a06e0b86e957f7dc4b319bf36719",
+    "mtime": 1796464852.8445702,
+    "seen": 1796466402.2305057,
+    "ast_hash": "0ee5bf0c4b2415ac6a0dfd83abaf581c",
     "semantic_hash": ""
   },
   "src/screens/Team.tsx": {
@@ -156,9 +156,9 @@
     "semantic_hash": ""
   },
   "electron/main.cjs": {
-    "mtime": 1796463310.4305863,
-    "seen": 1796463830.4732792,
-    "ast_hash": "3da02a9895e52b344f9258c945794b33",
+    "mtime": 1796464845.1688578,
+    "seen": 1796466402.2305057,
+    "ast_hash": "a771b98bb5eed806d38470314fb3f277",
     "semantic_hash": ""
   },
   "CLAUDE.md": {
@@ -168,9 +168,9 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1796436621.172552,
-    "seen": 1796436780.718128,
-    "ast_hash": "fe223b48ef39412f25bf4909f197f839",
+    "mtime": 1796464086.1165802,
+    "seen": 1796466402.2305057,
+    "ast_hash": "dd708739e213ad36cc91f113e24bf62d",
     "semantic_hash": ""
   },
   "electron/icon.png": {
@@ -191,10 +191,28 @@
     "ast_hash": "a52504ddf6550af187a125f4c36eee26",
     "semantic_hash": ""
   },
+  "electron/preload.cjs": {
+    "mtime": 1796464845.1698625,
+    "seen": 1796466402.2305057,
+    "ast_hash": "41e1ba6d12119ccd6c880d49e5fe90ab",
+    "semantic_hash": ""
+  },
+  "electron/updater.cjs": {
+    "mtime": 1796464844.3548815,
+    "seen": 1796466402.2305057,
+    "ast_hash": "bd5d3edf1c82d6aa0c5dba8c4a3feca7",
+    "semantic_hash": ""
+  },
+  "src/Updates.tsx": {
+    "mtime": 1796464680.612103,
+    "seen": 1796466402.2305057,
+    "ast_hash": "305e5f397bc896d6fb6bac7cf05283b9",
+    "semantic_hash": ""
+  },
   "package-lock.json": {
-    "mtime": 1796434138.8526394,
-    "seen": 1796434803.4293315,
-    "ast_hash": "d88bdd6311d0de6a02a3cc7ea2c47ba2",
+    "mtime": 1796464538.2711575,
+    "seen": 1796466402.2305057,
+    "ast_hash": "79d80f888651e414a9252d8e90bba746",
     "semantic_hash": ""
   }
 }

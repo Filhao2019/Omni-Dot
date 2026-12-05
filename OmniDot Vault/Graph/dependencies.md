@@ -12,6 +12,7 @@ tags:
 # dependencies
 
 ## Connections
+- [[electron-updater@6.8.11]] - `contains` [EXTRACTED]
 - [[lucide-react@1.87.0]] - `contains` [EXTRACTED]
 - [[package.json]] - `contains` [EXTRACTED]
 - [[react-dom@19.3.1]] - `contains` [EXTRACTED]

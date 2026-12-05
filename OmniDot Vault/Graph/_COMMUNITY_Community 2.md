@@ -1,11 +1,11 @@
 ---
 type: community
-members: 13
+members: 14
 ---
 
 # Community 2
 
-**Members:** 13 nodes
+**Members:** 14 nodes
 
 ## Members
 - [[allowToChangeInstallationDirectory]] - code - package.json
@@ -19,6 +19,7 @@ members: 13
 - [[oneClick]] - code - package.json
 - [[output]] - code - package.json
 - [[productName]] - code - package.json
+- [[publish]] - code - package.json
 - [[target]] - code - package.json
 - [[win]] - code - package.json
 
@@ -33,4 +34,4 @@ SORT file.name ASC
 - 1 edge to [[_COMMUNITY_Community 1]]
 
 ## Top bridge nodes
-- [[build_1]] - degree 7, connects to 1 community
+- [[build_1]] - degree 8, connects to 1 community

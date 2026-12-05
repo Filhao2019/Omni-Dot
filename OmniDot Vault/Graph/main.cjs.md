@@ -20,7 +20,9 @@ tags:
 - [[ref_node_crypto]] - `imports_from` [EXTRACTED]
 - [[ref_node_http]] - `imports_from` [EXTRACTED]
 - [[ref_node_path]] - `imports_from` [EXTRACTED]
+- [[setupUpdates()]] - `imports` [EXTRACTED]
 - [[startMcpServer()]] - `contains` [EXTRACTED]
+- [[updater.cjs]] - `imports_from` [EXTRACTED]
 - [[{ app, BrowserWindow, shell }]] - `contains` [EXTRACTED]
 - [[{ randomUUID }]] - `contains` [EXTRACTED]
 

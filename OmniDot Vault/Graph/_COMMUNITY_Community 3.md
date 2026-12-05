@@ -1,11 +1,11 @@
 ---
 type: community
-members: 45
+members: 49
 ---
 
 # Community 3
 
-**Members:** 45 nodes
+**Members:** 49 nodes
 
 ## Members
 - [[Activity()]] - code - src/screens/Activity.tsx
@@ -17,6 +17,7 @@ members: 45
 - [[Approvals.tsx]] - code - src/screens/Approvals.tsx
 - [[BotEditor()]] - code - src/screens/Team.tsx
 - [[Btn()]] - code - src/ui.tsx
+- [[BtnProps]] - code - src/ui.tsx
 - [[Chip()]] - code - src/ui.tsx
 - [[Computer()]] - code - src/screens/Computer.tsx
 - [[Computer.tsx]] - code - src/screens/Computer.tsx
@@ -27,6 +28,7 @@ members: 45
 - [[Empty()]] - code - src/ui.tsx
 - [[FILTERS]] - code - src/screens/Activity.tsx
 - [[GOALS]] - code - src/data.ts
+- [[HUES]] - code - src/data.ts
 - [[Home()]] - code - src/screens/Home.tsx
 - [[Home.tsx]] - code - src/screens/Home.tsx
 - [[Memory()]] - code - src/screens/Memory.tsx
@@ -38,21 +40,23 @@ members: 45
 - [[Progress()]] - code - src/ui.tsx
 - [[Projects()]] - code - src/screens/Projects.tsx
 - [[Projects.tsx]] - code - src/screens/Projects.tsx
-- [[ROUTINES]] - code - src/data.ts
 - [[RULES]] - code - src/screens/Approvals.tsx
 - [[Routines()]] - code - src/screens/Routines.tsx
 - [[Routines.tsx]] - code - src/screens/Routines.tsx
 - [[SCOPES]] - code - src/screens/Memory.tsx
+- [[STATE_STYLE]] - code - src/ui.tsx
 - [[STEPS]] - code - src/screens/Computer.tsx
 - [[Section()]] - code - src/ui.tsx
 - [[StateBadge()]] - code - src/ui.tsx
 - [[TASKS]] - code - src/data.ts
+- [[TaskState]] - code - src/data.ts
 - [[Team()]] - code - src/screens/Team.tsx
 - [[Toggle()]] - code - src/ui.tsx
 - [[agent()]] - code - src/data.ts
 - [[greeting()]] - code - src/screens/Home.tsx
 - [[lucide-react]] - concept - package.json
 - [[react]] - concept - package.json
+- [[ui.tsx]] - code - src/ui.tsx
 
 ## Live Query (requires Dataview plugin)
 
@@ -62,13 +66,14 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 66 edges to [[_COMMUNITY_Community 0]]
-- 66 edges to [[_COMMUNITY_Community 4]]
+- 71 edges to [[_COMMUNITY_Community 4]]
+- 44 edges to [[_COMMUNITY_Community 0]]
+- 17 edges to [[_COMMUNITY_Community 11]]
 - 4 edges to [[_COMMUNITY_Community 1]]
 
 ## Top bridge nodes
-- [[react]] - degree 20, connects to 3 communities
+- [[react]] - degree 21, connects to 4 communities
+- [[ui.tsx]] - degree 39, connects to 3 communities
+- [[Btn()]] - degree 29, connects to 3 communities
 - [[lucide-react]] - degree 15, connects to 3 communities
-- [[AgentDot()]] - degree 27, connects to 2 communities
-- [[Btn()]] - degree 25, connects to 2 communities
-- [[Home.tsx]] - degree 23, connects to 2 communities
+- [[HUES]] - degree 6, connects to 3 communities
