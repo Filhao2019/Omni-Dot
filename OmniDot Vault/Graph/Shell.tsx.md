@@ -16,6 +16,7 @@ tags:
 - [[AgentDot()]] - `imports` [EXTRACTED]
 - [[App.tsx]] - `imports_from` [EXTRACTED]
 - [[Btn()]] - `imports` [EXTRACTED]
+- [[DeleteBotDialog()]] - `contains` [EXTRACTED]
 - [[Dot()]] - `imports` [EXTRACTED]
 - [[IconBtn()]] - `imports` [EXTRACTED]
 - [[Logo()]] - `imports` [EXTRACTED]

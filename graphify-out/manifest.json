@@ -12,27 +12,27 @@
     "semantic_hash": ""
   },
   "scripts/smoke-routes.js": {
-    "mtime": 1796433093.4687667,
-    "seen": 1796433180.6420565,
-    "ast_hash": "0c9513b92e4931df04f132f8468dd162",
+    "mtime": 1796436467.9070177,
+    "seen": 1796436780.718128,
+    "ast_hash": "d16c7fa25993996026719a6ef3c3a69f",
     "semantic_hash": ""
   },
   "src/App.tsx": {
-    "mtime": 1796432884.7774425,
-    "seen": 1796433180.6420565,
-    "ast_hash": "2d96d422fe49a50afd3d52791978ba6c",
+    "mtime": 1796436709.9834704,
+    "seen": 1796436780.718128,
+    "ast_hash": "3b969eba6ddc6839131c63b49c030217",
     "semantic_hash": ""
   },
   "src/Shell.tsx": {
-    "mtime": 1796435464.8834603,
-    "seen": 1796435914.3053372,
-    "ast_hash": "9da09b3b5b25809ef1e08399e007a758",
+    "mtime": 1796436621.1705503,
+    "seen": 1796436780.718128,
+    "ast_hash": "cd4a3b21bbad56e0b199f506b8031260",
     "semantic_hash": ""
   },
   "src/data.ts": {
-    "mtime": 1796435358.694876,
-    "seen": 1796435914.3053372,
-    "ast_hash": "4b5032c1d7ef27fb1c1dfdc16161855f",
+    "mtime": 1796436437.648425,
+    "seen": 1796436780.718128,
+    "ast_hash": "e981e974cdc11ebd0b78f6f696aefade",
     "semantic_hash": ""
   },
   "src/main.tsx": {
@@ -54,9 +54,9 @@
     "semantic_hash": ""
   },
   "src/screens/Chat.tsx": {
-    "mtime": 1796435485.9583097,
-    "seen": 1796435914.3053372,
-    "ast_hash": "0d97145bef41676b1e8bb360a1e70a1a",
+    "mtime": 1796436423.0525723,
+    "seen": 1796436780.718128,
+    "ast_hash": "7c5bade19797d85e742d15c8099a7f56",
     "semantic_hash": ""
   },
   "src/screens/Computer.tsx": {
@@ -66,15 +66,15 @@
     "semantic_hash": ""
   },
   "src/screens/Connections.tsx": {
-    "mtime": 1796435503.0805502,
-    "seen": 1796435914.3053372,
-    "ast_hash": "d6972bbded248caefb0710d132449021",
+    "mtime": 1796436423.0535703,
+    "seen": 1796436780.718128,
+    "ast_hash": "2b907597deb75d127eb78d8c42c69dbf",
     "semantic_hash": ""
   },
   "src/screens/Home.tsx": {
-    "mtime": 1796435464.8819551,
-    "seen": 1796435914.3053372,
-    "ast_hash": "7aa26b0dc26d46c56c71822b09dccff7",
+    "mtime": 1796436423.0500574,
+    "seen": 1796436780.718128,
+    "ast_hash": "af79cf9659d4c286d5a8ca3a15981182",
     "semantic_hash": ""
   },
   "src/screens/Memory.tsx": {
@@ -84,15 +84,15 @@
     "semantic_hash": ""
   },
   "src/screens/Models.tsx": {
-    "mtime": 1796435464.8819551,
-    "seen": 1796435914.3053372,
-    "ast_hash": "240543ca99159fceb149441cd61992a3",
+    "mtime": 1796436621.1715527,
+    "seen": 1796436780.718128,
+    "ast_hash": "a5793e1bf6341c9a6f3531b1c4f896a4",
     "semantic_hash": ""
   },
   "src/screens/Projects.tsx": {
-    "mtime": 1796432672.7650723,
-    "seen": 1796433180.6420565,
-    "ast_hash": "09a2a1e33aaff0a3ff3b658777990347",
+    "mtime": 1796436423.0535703,
+    "seen": 1796436780.718128,
+    "ast_hash": "5e09ca4f7d216a0c9af530c33df774c5",
     "semantic_hash": ""
   },
   "src/screens/Routines.tsx": {
@@ -108,21 +108,21 @@
     "semantic_hash": ""
   },
   "src/screens/Team.tsx": {
-    "mtime": 1796435447.9791546,
-    "seen": 1796435914.3053372,
-    "ast_hash": "ed674e8e4251f74cca02e3a6be88dc4d",
+    "mtime": 1796436621.1715527,
+    "seen": 1796436780.718128,
+    "ast_hash": "949563397cd98ae3e2672abb748a13a0",
     "semantic_hash": ""
   },
   "src/screens/Welcome.tsx": {
-    "mtime": 1796432848.334925,
-    "seen": 1796433180.6420565,
-    "ast_hash": "df37d28b9015ad41ffb9d3da5308d301",
+    "mtime": 1796436423.051563,
+    "seen": 1796436780.718128,
+    "ast_hash": "319a3aa8c6adb1d4f491a4f321498f1f",
     "semantic_hash": ""
   },
   "src/store.ts": {
-    "mtime": 1796435536.733389,
-    "seen": 1796435914.3053372,
-    "ast_hash": "a498a9b531c8277c4910858969c6731b",
+    "mtime": 1796436621.1695507,
+    "seen": 1796436780.718128,
+    "ast_hash": "4d3eaa5ad2eb625c4fb9d24f5a40ef0b",
     "semantic_hash": ""
   },
   "src/ui.tsx": {
@@ -156,9 +156,9 @@
     "semantic_hash": ""
   },
   "electron/main.cjs": {
-    "mtime": 1796435838.2771046,
-    "seen": 1796435914.3053372,
-    "ast_hash": "a2998f511298e155c456f9a8f3af48c7",
+    "mtime": 1796436330.4489672,
+    "seen": 1796436780.718128,
+    "ast_hash": "199a3fac143517153e21647839e0a2f5",
     "semantic_hash": ""
   },
   "CLAUDE.md": {
@@ -168,9 +168,9 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1796435881.4860442,
-    "seen": 1796435914.3053372,
-    "ast_hash": "f949bc7708952993931d4fd9aa95bdf9",
+    "mtime": 1796436621.172552,
+    "seen": 1796436780.718128,
+    "ast_hash": "fe223b48ef39412f25bf4909f197f839",
     "semantic_hash": ""
   },
   "electron/icon.png": {

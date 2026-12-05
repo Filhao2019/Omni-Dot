@@ -14,9 +14,9 @@ tags:
 ## Connections
 - [[AgentDot()]] - `calls` [EXTRACTED]
 - [[App.tsx]] - `indirect_call` [INFERRED]
+- [[BotEditor()]] - `calls` [EXTRACTED]
 - [[Btn()]] - `calls` [EXTRACTED]
 - [[Chip()]] - `calls` [EXTRACTED]
-- [[CreateBot()]] - `calls` [EXTRACTED]
 - [[Dot()]] - `calls` [EXTRACTED]
 - [[Empty()]] - `calls` [EXTRACTED]
 - [[Page()]] - `calls` [EXTRACTED]

@@ -17,6 +17,7 @@ tags:
 - [[App.tsx]] - `imports_from` [EXTRACTED]
 - [[Btn()]] - `imports` [EXTRACTED]
 - [[Chip()]] - `imports` [EXTRACTED]
+- [[Empty()]] - `imports` [EXTRACTED]
 - [[HUES]] - `imports` [EXTRACTED]
 - [[IconBtn()]] - `imports` [EXTRACTED]
 - [[PROJECTS]] - `imports` [EXTRACTED]

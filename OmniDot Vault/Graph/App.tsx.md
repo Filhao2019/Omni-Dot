@@ -12,7 +12,6 @@ tags:
 # App.tsx
 
 ## Connections
-- [[Activity()]] - `imports` [EXTRACTED]
 - [[Activity.tsx]] - `imports_from` [EXTRACTED]
 - [[App()]] - `contains` [EXTRACTED]
 - [[AppCtx]] - `imports` [EXTRACTED]
@@ -24,6 +23,7 @@ tags:
 - [[Computer.tsx]] - `imports_from` [EXTRACTED]
 - [[Connections()]] - `indirect_call` [INFERRED]
 - [[Connections.tsx]] - `imports_from` [EXTRACTED]
+- [[DeleteBotDialog()]] - `imports` [EXTRACTED]
 - [[Home()]] - `indirect_call` [INFERRED]
 - [[Home.tsx]] - `imports_from` [EXTRACTED]
 - [[Memory()]] - `indirect_call` [INFERRED]

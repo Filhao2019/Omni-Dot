@@ -2,7 +2,7 @@
 source_file: "src/screens/Chat.tsx"
 type: "code"
 community: "Community 4"
-location: "L116"
+location: "L115"
 tags:
   - graphify/code
   - graphify/EXTRACTED

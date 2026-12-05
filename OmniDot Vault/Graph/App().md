@@ -13,6 +13,7 @@ tags:
 
 ## Connections
 - [[App.tsx]] - `contains` [EXTRACTED]
+- [[DeleteBotDialog()]] - `calls` [EXTRACTED]
 - [[MobileBar()]] - `calls` [EXTRACTED]
 - [[PausedBanner()]] - `calls` [EXTRACTED]
 - [[Sidebar()]] - `calls` [EXTRACTED]

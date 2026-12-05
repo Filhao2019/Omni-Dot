@@ -16,6 +16,7 @@ tags:
 - [[App.tsx]] - `indirect_call` [INFERRED]
 - [[Btn()]] - `calls` [EXTRACTED]
 - [[Chip()]] - `calls` [EXTRACTED]
+- [[Empty()]] - `calls` [EXTRACTED]
 - [[IconBtn()]] - `calls` [EXTRACTED]
 - [[Page()]] - `calls` [EXTRACTED]
 - [[Progress()]] - `calls` [EXTRACTED]

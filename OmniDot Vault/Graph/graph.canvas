@@ -11,18 +11,18 @@
       "color": "1"
     },
     {
-      "id": "n_src_data_approvals",
+      "id": "n_src_data_agents",
       "type": "file",
-      "file": "APPROVALS.md",
+      "file": "AGENTS.md",
       "x": 20,
       "y": 80,
       "width": 180,
       "height": 60
     },
     {
-      "id": "n_src_screens_activity",
+      "id": "n_src_data_approvals",
       "type": "file",
-      "file": "Activity.tsx.md",
+      "file": "APPROVALS.md",
       "x": 220,
       "y": 80,
       "width": 180,
@@ -74,37 +74,28 @@
       "height": 60
     },
     {
-      "id": "n_src_screens_activity_decision",
+      "id": "n_src_ui_dot",
       "type": "file",
-      "file": "DECISION.md",
+      "file": "Dot().md",
       "x": 220,
       "y": 160,
       "width": 180,
       "height": 60
     },
     {
-      "id": "n_src_data_events",
+      "id": "n_src_screens_welcome_float",
       "type": "file",
-      "file": "EVENTS.md",
+      "file": "FLOAT.md",
       "x": 420,
       "y": 160,
       "width": 180,
       "height": 60
     },
     {
-      "id": "n_src_data_event",
+      "id": "n_src_data_goals",
       "type": "file",
-      "file": "Event.md",
+      "file": "GOALS.md",
       "x": 620,
-      "y": 160,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_src_screens_activity_filters",
-      "type": "file",
-      "file": "FILTERS.md",
-      "x": 820,
       "y": 160,
       "width": 180,
       "height": 60
@@ -113,6 +104,15 @@
       "id": "n_src_data_goal",
       "type": "file",
       "file": "Goal.md",
+      "x": 820,
+      "y": 160,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_src_data_hues",
+      "type": "file",
+      "file": "HUES.md",
       "x": 1020,
       "y": 160,
       "width": 180,
@@ -200,10 +200,19 @@
       "height": 60
     },
     {
-      "id": "n_src_data_state_label",
+      "id": "n_src_screens_welcome_shapes",
       "type": "file",
-      "file": "STATE_LABEL.md",
+      "file": "SHAPES_1.md",
       "x": 620,
+      "y": 320,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_src_screens_settings_settings",
+      "type": "file",
+      "file": "Settings().md",
+      "x": 820,
       "y": 320,
       "width": 180,
       "height": 60
@@ -212,7 +221,7 @@
       "id": "n_src_screens_settings",
       "type": "file",
       "file": "Settings.tsx.md",
-      "x": 820,
+      "x": 1020,
       "y": 320,
       "width": 180,
       "height": 60
@@ -221,15 +230,6 @@
       "id": "n_src_data_shape",
       "type": "file",
       "file": "Shape.md",
-      "x": 1020,
-      "y": 320,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_src_data_tasks",
-      "type": "file",
-      "file": "TASKS.md",
       "x": 20,
       "y": 400,
       "width": 180,
@@ -281,10 +281,19 @@
       "height": 60
     },
     {
+      "id": "n_src_screens_welcome",
+      "type": "file",
+      "file": "Welcome.tsx.md",
+      "x": 20,
+      "y": 480,
+      "width": 180,
+      "height": 60
+    },
+    {
       "id": "n_src_data",
       "type": "file",
       "file": "data.ts.md",
-      "x": 20,
+      "x": 220,
       "y": 480,
       "width": 180,
       "height": 60
@@ -293,7 +302,7 @@
       "id": "n_src_store",
       "type": "file",
       "file": "store.ts.md",
-      "x": 220,
+      "x": 420,
       "y": 480,
       "width": 180,
       "height": 60
@@ -770,10 +779,19 @@
       "height": 60
     },
     {
+      "id": "n_src_screens_activity",
+      "type": "file",
+      "file": "Activity.tsx.md",
+      "x": 3980,
+      "y": 80,
+      "width": 180,
+      "height": 60
+    },
+    {
       "id": "n_src_data_agent",
       "type": "file",
       "file": "Agent.md",
-      "x": 3980,
+      "x": 4180,
       "y": 80,
       "width": 180,
       "height": 60
@@ -782,7 +800,7 @@
       "id": "n_src_ui_agentdot",
       "type": "file",
       "file": "AgentDot().md",
-      "x": 4180,
+      "x": 4380,
       "y": 80,
       "width": 180,
       "height": 60
@@ -791,7 +809,7 @@
       "id": "n_src_ui_agentstack",
       "type": "file",
       "file": "AgentStack().md",
-      "x": 4380,
+      "x": 4580,
       "y": 80,
       "width": 180,
       "height": 60
@@ -800,7 +818,7 @@
       "id": "n_src_screens_approvals_approvals",
       "type": "file",
       "file": "Approvals().md",
-      "x": 4580,
+      "x": 4780,
       "y": 80,
       "width": 180,
       "height": 60
@@ -809,8 +827,17 @@
       "id": "n_src_screens_approvals",
       "type": "file",
       "file": "Approvals.tsx.md",
-      "x": 4780,
+      "x": 4980,
       "y": 80,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_src_screens_team_boteditor",
+      "type": "file",
+      "file": "BotEditor().md",
+      "x": 3780,
+      "y": 160,
       "width": 180,
       "height": 60
     },
@@ -818,8 +845,8 @@
       "id": "n_src_ui_btn",
       "type": "file",
       "file": "Btn().md",
-      "x": 4980,
-      "y": 80,
+      "x": 3980,
+      "y": 160,
       "width": 180,
       "height": 60
     },
@@ -827,7 +854,7 @@
       "id": "n_src_ui_btnprops",
       "type": "file",
       "file": "BtnProps.md",
-      "x": 3780,
+      "x": 4180,
       "y": 160,
       "width": 180,
       "height": 60
@@ -836,7 +863,7 @@
       "id": "n_src_ui_chip",
       "type": "file",
       "file": "Chip().md",
-      "x": 3980,
+      "x": 4380,
       "y": 160,
       "width": 180,
       "height": 60
@@ -845,7 +872,7 @@
       "id": "n_src_screens_computer_computer",
       "type": "file",
       "file": "Computer().md",
-      "x": 4180,
+      "x": 4580,
       "y": 160,
       "width": 180,
       "height": 60
@@ -854,7 +881,7 @@
       "id": "n_src_screens_computer",
       "type": "file",
       "file": "Computer.tsx.md",
-      "x": 4380,
+      "x": 4780,
       "y": 160,
       "width": 180,
       "height": 60
@@ -863,7 +890,7 @@
       "id": "n_src_screens_connections_connectyourai",
       "type": "file",
       "file": "ConnectYourAI().md",
-      "x": 4580,
+      "x": 4980,
       "y": 160,
       "width": 180,
       "height": 60
@@ -872,8 +899,8 @@
       "id": "n_src_screens_connections_connections",
       "type": "file",
       "file": "Connections().md",
-      "x": 4780,
-      "y": 160,
+      "x": 3780,
+      "y": 240,
       "width": 180,
       "height": 60
     },
@@ -881,16 +908,25 @@
       "id": "n_src_screens_connections",
       "type": "file",
       "file": "Connections.tsx.md",
-      "x": 4980,
-      "y": 160,
+      "x": 3980,
+      "y": 240,
       "width": 180,
       "height": 60
     },
     {
-      "id": "n_src_screens_team_createbot",
+      "id": "n_src_screens_activity_decision",
       "type": "file",
-      "file": "CreateBot().md",
-      "x": 3780,
+      "file": "DECISION.md",
+      "x": 4180,
+      "y": 240,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_src_data_events",
+      "type": "file",
+      "file": "EVENTS.md",
+      "x": 4380,
       "y": 240,
       "width": 180,
       "height": 60
@@ -899,25 +935,25 @@
       "id": "n_src_ui_empty",
       "type": "file",
       "file": "Empty().md",
-      "x": 3980,
+      "x": 4580,
       "y": 240,
       "width": 180,
       "height": 60
     },
     {
-      "id": "n_src_data_goals",
+      "id": "n_src_data_event",
       "type": "file",
-      "file": "GOALS.md",
-      "x": 4180,
+      "file": "Event.md",
+      "x": 4780,
       "y": 240,
       "width": 180,
       "height": 60
     },
     {
-      "id": "n_src_data_hues",
+      "id": "n_src_screens_activity_filters",
       "type": "file",
-      "file": "HUES.md",
-      "x": 4380,
+      "file": "FILTERS.md",
+      "x": 4980,
       "y": 240,
       "width": 180,
       "height": 60
@@ -926,8 +962,8 @@
       "id": "n_src_screens_home_home",
       "type": "file",
       "file": "Home().md",
-      "x": 4580,
-      "y": 240,
+      "x": 3780,
+      "y": 320,
       "width": 180,
       "height": 60
     },
@@ -935,8 +971,8 @@
       "id": "n_src_screens_home",
       "type": "file",
       "file": "Home.tsx.md",
-      "x": 4780,
-      "y": 240,
+      "x": 3980,
+      "y": 320,
       "width": 180,
       "height": 60
     },
@@ -944,8 +980,8 @@
       "id": "n_src_screens_memory_memory",
       "type": "file",
       "file": "Memory().md",
-      "x": 4980,
-      "y": 240,
+      "x": 4180,
+      "y": 320,
       "width": 180,
       "height": 60
     },
@@ -953,7 +989,7 @@
       "id": "n_src_screens_models_models",
       "type": "file",
       "file": "Models().md",
-      "x": 3780,
+      "x": 4380,
       "y": 320,
       "width": 180,
       "height": 60
@@ -962,7 +998,7 @@
       "id": "n_src_screens_models",
       "type": "file",
       "file": "Models.tsx.md",
-      "x": 3980,
+      "x": 4580,
       "y": 320,
       "width": 180,
       "height": 60
@@ -971,7 +1007,7 @@
       "id": "n_src_data_projects",
       "type": "file",
       "file": "PROJECTS.md",
-      "x": 4180,
+      "x": 4780,
       "y": 320,
       "width": 180,
       "height": 60
@@ -980,7 +1016,7 @@
       "id": "n_src_ui_page",
       "type": "file",
       "file": "Page().md",
-      "x": 4380,
+      "x": 4980,
       "y": 320,
       "width": 180,
       "height": 60
@@ -989,8 +1025,8 @@
       "id": "n_src_ui_progress",
       "type": "file",
       "file": "Progress().md",
-      "x": 4580,
-      "y": 320,
+      "x": 3780,
+      "y": 400,
       "width": 180,
       "height": 60
     },
@@ -998,8 +1034,8 @@
       "id": "n_src_screens_projects_projects",
       "type": "file",
       "file": "Projects().md",
-      "x": 4780,
-      "y": 320,
+      "x": 3980,
+      "y": 400,
       "width": 180,
       "height": 60
     },
@@ -1007,8 +1043,8 @@
       "id": "n_src_screens_projects",
       "type": "file",
       "file": "Projects.tsx.md",
-      "x": 4980,
-      "y": 320,
+      "x": 4180,
+      "y": 400,
       "width": 180,
       "height": 60
     },
@@ -1016,7 +1052,7 @@
       "id": "n_src_screens_approvals_rules",
       "type": "file",
       "file": "RULES.md",
-      "x": 3780,
+      "x": 4380,
       "y": 400,
       "width": 180,
       "height": 60
@@ -1025,7 +1061,7 @@
       "id": "n_src_screens_routines_routines",
       "type": "file",
       "file": "Routines().md",
-      "x": 3980,
+      "x": 4580,
       "y": 400,
       "width": 180,
       "height": 60
@@ -1034,7 +1070,16 @@
       "id": "n_src_screens_routines",
       "type": "file",
       "file": "Routines.tsx.md",
-      "x": 4180,
+      "x": 4780,
+      "y": 400,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_src_data_state_label",
+      "type": "file",
+      "file": "STATE_LABEL.md",
+      "x": 4980,
       "y": 400,
       "width": 180,
       "height": 60
@@ -1043,8 +1088,8 @@
       "id": "n_src_ui_state_style",
       "type": "file",
       "file": "STATE_STYLE.md",
-      "x": 4380,
-      "y": 400,
+      "x": 3780,
+      "y": 480,
       "width": 180,
       "height": 60
     },
@@ -1052,8 +1097,8 @@
       "id": "n_src_screens_computer_steps",
       "type": "file",
       "file": "STEPS.md",
-      "x": 4580,
-      "y": 400,
+      "x": 3980,
+      "y": 480,
       "width": 180,
       "height": 60
     },
@@ -1061,17 +1106,8 @@
       "id": "n_src_ui_section",
       "type": "file",
       "file": "Section().md",
-      "x": 4780,
-      "y": 400,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_src_screens_settings_settings",
-      "type": "file",
-      "file": "Settings().md",
-      "x": 4980,
-      "y": 400,
+      "x": 4180,
+      "y": 480,
       "width": 180,
       "height": 60
     },
@@ -1079,7 +1115,16 @@
       "id": "n_src_ui_statebadge",
       "type": "file",
       "file": "StateBadge().md",
-      "x": 3780,
+      "x": 4380,
+      "y": 480,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_src_data_tasks",
+      "type": "file",
+      "file": "TASKS.md",
+      "x": 4580,
       "y": 480,
       "width": 180,
       "height": 60
@@ -1088,7 +1133,7 @@
       "id": "n_src_data_taskstate",
       "type": "file",
       "file": "TaskState.md",
-      "x": 3980,
+      "x": 4780,
       "y": 480,
       "width": 180,
       "height": 60
@@ -1097,7 +1142,7 @@
       "id": "n_src_screens_team_team",
       "type": "file",
       "file": "Team().md",
-      "x": 4180,
+      "x": 4980,
       "y": 480,
       "width": 180,
       "height": 60
@@ -1106,8 +1151,8 @@
       "id": "n_src_ui_toggle",
       "type": "file",
       "file": "Toggle().md",
-      "x": 4380,
-      "y": 480,
+      "x": 3780,
+      "y": 560,
       "width": 180,
       "height": 60
     },
@@ -1115,8 +1160,8 @@
       "id": "n_src_data_agent_0608c4054662",
       "type": "file",
       "file": "agent().md",
-      "x": 4580,
-      "y": 480,
+      "x": 3980,
+      "y": 560,
       "width": 180,
       "height": 60
     },
@@ -1124,8 +1169,8 @@
       "id": "n_src_screens_home_greeting",
       "type": "file",
       "file": "greeting().md",
-      "x": 4780,
-      "y": 480,
+      "x": 4180,
+      "y": 560,
       "width": 180,
       "height": 60
     },
@@ -1133,8 +1178,8 @@
       "id": "n_ref_lucide_react",
       "type": "file",
       "file": "lucide-react.md",
-      "x": 4980,
-      "y": 480,
+      "x": 4380,
+      "y": 560,
       "width": 180,
       "height": 60
     },
@@ -1142,7 +1187,7 @@
       "id": "n_src_ui",
       "type": "file",
       "file": "ui.tsx.md",
-      "x": 3780,
+      "x": 4580,
       "y": 560,
       "width": 180,
       "height": 60
@@ -1154,23 +1199,14 @@
       "x": 0,
       "y": 900,
       "width": 1320,
-      "height": 720,
+      "height": 620,
       "color": "5"
-    },
-    {
-      "id": "n_src_data_agents",
-      "type": "file",
-      "file": "AGENTS.md",
-      "x": 20,
-      "y": 980,
-      "width": 180,
-      "height": 60
     },
     {
       "id": "n_src_app_app",
       "type": "file",
       "file": "App().md",
-      "x": 220,
+      "x": 20,
       "y": 980,
       "width": 180,
       "height": 60
@@ -1179,7 +1215,7 @@
       "id": "n_src_app",
       "type": "file",
       "file": "App.tsx.md",
-      "x": 420,
+      "x": 220,
       "y": 980,
       "width": 180,
       "height": 60
@@ -1188,7 +1224,7 @@
       "id": "n_src_screens_chat_chat",
       "type": "file",
       "file": "Chat().md",
-      "x": 620,
+      "x": 420,
       "y": 980,
       "width": 180,
       "height": 60
@@ -1197,7 +1233,7 @@
       "id": "n_src_screens_chat",
       "type": "file",
       "file": "Chat.tsx.md",
-      "x": 820,
+      "x": 620,
       "y": 980,
       "width": 180,
       "height": 60
@@ -1206,26 +1242,17 @@
       "id": "n_src_screens_chat_contextpanel",
       "type": "file",
       "file": "ContextPanel().md",
-      "x": 1020,
+      "x": 820,
       "y": 980,
       "width": 180,
       "height": 60
     },
     {
-      "id": "n_src_ui_dot",
+      "id": "n_src_shell_deletebotdialog",
       "type": "file",
-      "file": "Dot().md",
-      "x": 20,
-      "y": 1060,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_src_screens_welcome_float",
-      "type": "file",
-      "file": "FLOAT.md",
-      "x": 220,
-      "y": 1060,
+      "file": "DeleteBotDialog().md",
+      "x": 1020,
+      "y": 980,
       "width": 180,
       "height": 60
     },
@@ -1233,7 +1260,7 @@
       "id": "n_src_ui_iconbtn",
       "type": "file",
       "file": "IconBtn().md",
-      "x": 420,
+      "x": 20,
       "y": 1060,
       "width": 180,
       "height": 60
@@ -1242,7 +1269,7 @@
       "id": "n_src_ui_logo",
       "type": "file",
       "file": "Logo().md",
-      "x": 620,
+      "x": 220,
       "y": 1060,
       "width": 180,
       "height": 60
@@ -1251,7 +1278,7 @@
       "id": "n_src_screens_chat_minibrowser",
       "type": "file",
       "file": "MiniBrowser().md",
-      "x": 820,
+      "x": 420,
       "y": 1060,
       "width": 180,
       "height": 60
@@ -1260,7 +1287,7 @@
       "id": "n_src_shell_mobilebar",
       "type": "file",
       "file": "MobileBar().md",
-      "x": 1020,
+      "x": 620,
       "y": 1060,
       "width": 180,
       "height": 60
@@ -1269,8 +1296,8 @@
       "id": "n_src_screens_chat_modelpicker",
       "type": "file",
       "file": "ModelPicker().md",
-      "x": 20,
-      "y": 1140,
+      "x": 820,
+      "y": 1060,
       "width": 180,
       "height": 60
     },
@@ -1278,8 +1305,8 @@
       "id": "n_src_screens_chat_msg",
       "type": "file",
       "file": "Msg.md",
-      "x": 220,
-      "y": 1140,
+      "x": 1020,
+      "y": 1060,
       "width": 180,
       "height": 60
     },
@@ -1287,7 +1314,7 @@
       "id": "n_src_shell_nav",
       "type": "file",
       "file": "NAV.md",
-      "x": 420,
+      "x": 20,
       "y": 1140,
       "width": 180,
       "height": 60
@@ -1296,7 +1323,7 @@
       "id": "n_src_shell_pausedbanner",
       "type": "file",
       "file": "PausedBanner().md",
-      "x": 620,
+      "x": 220,
       "y": 1140,
       "width": 180,
       "height": 60
@@ -1305,7 +1332,7 @@
       "id": "n_src_data_routines",
       "type": "file",
       "file": "ROUTINES.md",
-      "x": 820,
+      "x": 420,
       "y": 1140,
       "width": 180,
       "height": 60
@@ -1314,17 +1341,8 @@
       "id": "n_src_app_screens",
       "type": "file",
       "file": "SCREENS.md",
-      "x": 1020,
+      "x": 620,
       "y": 1140,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_src_screens_welcome_shapes",
-      "type": "file",
-      "file": "SHAPES_1.md",
-      "x": 20,
-      "y": 1220,
       "width": 180,
       "height": 60
     },
@@ -1332,8 +1350,8 @@
       "id": "n_src_shell",
       "type": "file",
       "file": "Shell.tsx.md",
-      "x": 220,
-      "y": 1220,
+      "x": 820,
+      "y": 1140,
       "width": 180,
       "height": 60
     },
@@ -1341,8 +1359,8 @@
       "id": "n_src_shell_sidebar",
       "type": "file",
       "file": "Sidebar().md",
-      "x": 420,
-      "y": 1220,
+      "x": 1020,
+      "y": 1140,
       "width": 180,
       "height": 60
     },
@@ -1350,7 +1368,7 @@
       "id": "n_src_shell_stopalldialog",
       "type": "file",
       "file": "StopAllDialog().md",
-      "x": 620,
+      "x": 20,
       "y": 1220,
       "width": 180,
       "height": 60
@@ -1359,7 +1377,7 @@
       "id": "n_src_data_threads",
       "type": "file",
       "file": "THREADS.md",
-      "x": 820,
+      "x": 220,
       "y": 1220,
       "width": 180,
       "height": 60
@@ -1368,7 +1386,7 @@
       "id": "n_src_shell_usermenu",
       "type": "file",
       "file": "UserMenu().md",
-      "x": 1020,
+      "x": 420,
       "y": 1220,
       "width": 180,
       "height": 60
@@ -1377,8 +1395,8 @@
       "id": "n_src_shell_voicebar",
       "type": "file",
       "file": "VoiceBar().md",
-      "x": 20,
-      "y": 1300,
+      "x": 620,
+      "y": 1220,
       "width": 180,
       "height": 60
     },
@@ -1386,17 +1404,8 @@
       "id": "n_src_screens_welcome_welcome",
       "type": "file",
       "file": "Welcome().md",
-      "x": 220,
-      "y": 1300,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_src_screens_welcome",
-      "type": "file",
-      "file": "Welcome.tsx.md",
-      "x": 420,
-      "y": 1300,
+      "x": 820,
+      "y": 1220,
       "width": 180,
       "height": 60
     },
@@ -1404,8 +1413,8 @@
       "id": "n_src_store_go",
       "type": "file",
       "file": "go().md",
-      "x": 620,
-      "y": 1300,
+      "x": 1020,
+      "y": 1220,
       "width": 180,
       "height": 60
     },
@@ -1413,7 +1422,7 @@
       "id": "n_src_main",
       "type": "file",
       "file": "main.tsx.md",
-      "x": 820,
+      "x": 20,
       "y": 1300,
       "width": 180,
       "height": 60
@@ -1422,7 +1431,7 @@
       "id": "n_src_screens_chat_seed",
       "type": "file",
       "file": "seed().md",
-      "x": 1020,
+      "x": 220,
       "y": 1300,
       "width": 180,
       "height": 60
@@ -1431,8 +1440,8 @@
       "id": "n_src_index",
       "type": "file",
       "file": "src_index.md",
-      "x": 20,
-      "y": 1380,
+      "x": 420,
+      "y": 1300,
       "width": 180,
       "height": 60
     },
@@ -1440,8 +1449,8 @@
       "id": "n_src_store_useapp",
       "type": "file",
       "file": "useApp().md",
-      "x": 220,
-      "y": 1380,
+      "x": 620,
+      "y": 1300,
       "width": 180,
       "height": 60
     },
@@ -1449,8 +1458,8 @@
       "id": "n_src_store_useappstate",
       "type": "file",
       "file": "useAppState().md",
-      "x": 420,
-      "y": 1380,
+      "x": 820,
+      "y": 1300,
       "width": 180,
       "height": 60
     },
@@ -1458,8 +1467,8 @@
       "id": "n_src_store_useroute",
       "type": "file",
       "file": "useRoute().md",
-      "x": 620,
-      "y": 1380,
+      "x": 1020,
+      "y": 1300,
       "width": 180,
       "height": 60
     },
@@ -1795,7 +1804,7 @@
       "type": "group",
       "label": "Community 8",
       "x": 0,
-      "y": 1700,
+      "y": 1600,
       "width": 600,
       "height": 400,
       "color": "3"
@@ -1805,7 +1814,7 @@
       "type": "file",
       "file": "smoke-routes.js.md",
       "x": 20,
-      "y": 1780,
+      "y": 1680,
       "width": 180,
       "height": 60
     },
@@ -1814,7 +1823,7 @@
       "type": "group",
       "label": "Community 9",
       "x": 1400,
-      "y": 1700,
+      "y": 1600,
       "width": 600,
       "height": 400,
       "color": "4"
@@ -1824,7 +1833,7 @@
       "type": "file",
       "file": "At the start of every session (before any other work).md",
       "x": 1420,
-      "y": 1780,
+      "y": 1680,
       "width": 180,
       "height": 60
     },
@@ -1833,7 +1842,7 @@
       "type": "file",
       "file": "Before ending every session.md",
       "x": 1620,
-      "y": 1780,
+      "y": 1680,
       "width": 180,
       "height": 60
     },
@@ -1842,7 +1851,7 @@
       "type": "file",
       "file": "CLAUDE.md",
       "x": 1420,
-      "y": 1860,
+      "y": 1760,
       "width": 180,
       "height": 60
     },
@@ -1851,7 +1860,7 @@
       "type": "file",
       "file": "OmniDot session rules.md",
       "x": 1620,
-      "y": 1860,
+      "y": 1760,
       "width": 180,
       "height": 60
     },
@@ -1860,7 +1869,7 @@
       "type": "group",
       "label": "Community 10",
       "x": 2800,
-      "y": 1700,
+      "y": 1600,
       "width": 660,
       "height": 420,
       "color": "5"
@@ -1870,7 +1879,7 @@
       "type": "file",
       "file": "TOOLS.md",
       "x": 2820,
-      "y": 1780,
+      "y": 1680,
       "width": 180,
       "height": 60
     },
@@ -1879,7 +1888,7 @@
       "type": "file",
       "file": "createWindow().md",
       "x": 3020,
-      "y": 1780,
+      "y": 1680,
       "width": 180,
       "height": 60
     },
@@ -1888,7 +1897,7 @@
       "type": "file",
       "file": "http.md",
       "x": 3220,
-      "y": 1780,
+      "y": 1680,
       "width": 180,
       "height": 60
     },
@@ -1897,7 +1906,7 @@
       "type": "file",
       "file": "main.cjs.md",
       "x": 2820,
-      "y": 1860,
+      "y": 1760,
       "width": 180,
       "height": 60
     },
@@ -1906,7 +1915,7 @@
       "type": "file",
       "file": "path.md",
       "x": 3020,
-      "y": 1860,
+      "y": 1760,
       "width": 180,
       "height": 60
     },
@@ -1915,7 +1924,7 @@
       "type": "file",
       "file": "ref_node_http.md",
       "x": 3220,
-      "y": 1860,
+      "y": 1760,
       "width": 180,
       "height": 60
     },
@@ -1924,7 +1933,7 @@
       "type": "file",
       "file": "ref_node_path.md",
       "x": 2820,
-      "y": 1940,
+      "y": 1840,
       "width": 180,
       "height": 60
     },
@@ -1933,7 +1942,7 @@
       "type": "file",
       "file": "startMcpServer().md",
       "x": 3020,
-      "y": 1940,
+      "y": 1840,
       "width": 180,
       "height": 60
     },
@@ -1942,7 +1951,7 @@
       "type": "file",
       "file": "{ app, BrowserWindow, shell }.md",
       "x": 3220,
-      "y": 1940,
+      "y": 1840,
       "width": 180,
       "height": 60
     }
@@ -1970,18 +1979,6 @@
       "id": "e_src_data_src_data_connection",
       "fromNode": "n_src_data",
       "toNode": "n_src_data_connection",
-      "label": "contains [EXTRACTED]"
-    },
-    {
-      "id": "e_src_screens_activity_src_data_event",
-      "fromNode": "n_src_screens_activity",
-      "toNode": "n_src_data_event",
-      "label": "imports [EXTRACTED]"
-    },
-    {
-      "id": "e_src_data_src_data_event",
-      "fromNode": "n_src_data",
-      "toNode": "n_src_data_event",
       "label": "contains [EXTRACTED]"
     },
     {
@@ -2177,6 +2174,18 @@
       "label": "contains [EXTRACTED]"
     },
     {
+      "id": "e_src_screens_activity_src_data_event",
+      "fromNode": "n_src_screens_activity",
+      "toNode": "n_src_data_event",
+      "label": "imports [EXTRACTED]"
+    },
+    {
+      "id": "e_src_data_src_data_event",
+      "fromNode": "n_src_data",
+      "toNode": "n_src_data_event",
+      "label": "contains [EXTRACTED]"
+    },
+    {
       "id": "e_src_screens_projects_src_data_taskstate",
       "fromNode": "n_src_screens_projects",
       "toNode": "n_src_data_taskstate",
@@ -2229,6 +2238,126 @@
       "fromNode": "n_src_screens_settings",
       "toNode": "n_src_screens_settings_row",
       "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_src_screens_settings_settings_src_store_useapp",
+      "fromNode": "n_src_screens_settings_settings",
+      "toNode": "n_src_store_useapp",
+      "label": "calls [EXTRACTED]"
+    },
+    {
+      "id": "e_src_screens_settings_settings_src_ui_page",
+      "fromNode": "n_src_screens_settings_settings",
+      "toNode": "n_src_ui_page",
+      "label": "calls [EXTRACTED]"
+    },
+    {
+      "id": "e_src_screens_settings_settings_src_ui_section",
+      "fromNode": "n_src_screens_settings_settings",
+      "toNode": "n_src_ui_section",
+      "label": "calls [EXTRACTED]"
+    },
+    {
+      "id": "e_src_screens_settings_settings_src_ui_dot",
+      "fromNode": "n_src_screens_settings_settings",
+      "toNode": "n_src_ui_dot",
+      "label": "calls [EXTRACTED]"
+    },
+    {
+      "id": "e_src_screens_settings_settings_src_ui_toggle",
+      "fromNode": "n_src_screens_settings_settings",
+      "toNode": "n_src_ui_toggle",
+      "label": "calls [EXTRACTED]"
+    },
+    {
+      "id": "e_src_screens_settings_src_screens_settings_settings",
+      "fromNode": "n_src_screens_settings",
+      "toNode": "n_src_screens_settings_settings",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_src_app_src_screens_settings_settings",
+      "fromNode": "n_src_app",
+      "toNode": "n_src_screens_settings_settings",
+      "label": "indirect_call [INFERRED]"
+    },
+    {
+      "id": "e_src_screens_home_home_src_ui_dot",
+      "fromNode": "n_src_screens_home_home",
+      "toNode": "n_src_ui_dot",
+      "label": "calls [EXTRACTED]"
+    },
+    {
+      "id": "e_src_screens_team_team_src_ui_dot",
+      "fromNode": "n_src_screens_team_team",
+      "toNode": "n_src_ui_dot",
+      "label": "calls [EXTRACTED]"
+    },
+    {
+      "id": "e_src_screens_welcome_welcome_src_ui_dot",
+      "fromNode": "n_src_screens_welcome_welcome",
+      "toNode": "n_src_ui_dot",
+      "label": "calls [EXTRACTED]"
+    },
+    {
+      "id": "e_src_shell_voicebar_src_ui_dot",
+      "fromNode": "n_src_shell_voicebar",
+      "toNode": "n_src_ui_dot",
+      "label": "calls [EXTRACTED]"
+    },
+    {
+      "id": "e_src_ui_agentdot_src_ui_dot",
+      "fromNode": "n_src_ui_agentdot",
+      "toNode": "n_src_ui_dot",
+      "label": "calls [EXTRACTED]"
+    },
+    {
+      "id": "e_src_ui_empty_src_ui_dot",
+      "fromNode": "n_src_ui_empty",
+      "toNode": "n_src_ui_dot",
+      "label": "calls [EXTRACTED]"
+    },
+    {
+      "id": "e_src_screens_home_src_ui_dot",
+      "fromNode": "n_src_screens_home",
+      "toNode": "n_src_ui_dot",
+      "label": "imports [EXTRACTED]"
+    },
+    {
+      "id": "e_src_screens_settings_src_ui_dot",
+      "fromNode": "n_src_screens_settings",
+      "toNode": "n_src_ui_dot",
+      "label": "imports [EXTRACTED]"
+    },
+    {
+      "id": "e_src_screens_team_src_ui_dot",
+      "fromNode": "n_src_screens_team",
+      "toNode": "n_src_ui_dot",
+      "label": "imports [EXTRACTED]"
+    },
+    {
+      "id": "e_src_screens_welcome_src_ui_dot",
+      "fromNode": "n_src_screens_welcome",
+      "toNode": "n_src_ui_dot",
+      "label": "imports [EXTRACTED]"
+    },
+    {
+      "id": "e_src_shell_src_ui_dot",
+      "fromNode": "n_src_shell",
+      "toNode": "n_src_ui_dot",
+      "label": "imports [EXTRACTED]"
+    },
+    {
+      "id": "e_src_ui_src_ui_dot",
+      "fromNode": "n_src_ui",
+      "toNode": "n_src_ui_dot",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_readme_layout_src_ui_dot",
+      "fromNode": "n_readme_layout",
+      "toNode": "n_src_ui_dot",
+      "label": "references [INFERRED]"
     },
     {
       "id": "e_electron_main_createwindow_electron_main_startmcpserver",
@@ -2373,12 +2502,6 @@
       "fromNode": "n_src_screens_activity_activity",
       "toNode": "n_src_ui_statebadge",
       "label": "calls [EXTRACTED]"
-    },
-    {
-      "id": "e_src_app_src_screens_activity_activity",
-      "fromNode": "n_src_app",
-      "toNode": "n_src_screens_activity_activity",
-      "label": "imports [EXTRACTED]"
     },
     {
       "id": "e_src_screens_activity_src_screens_activity_activity",
@@ -2567,12 +2690,6 @@
       "label": "calls [EXTRACTED]"
     },
     {
-      "id": "e_src_screens_home_home_src_ui_dot",
-      "fromNode": "n_src_screens_home_home",
-      "toNode": "n_src_ui_dot",
-      "label": "calls [EXTRACTED]"
-    },
-    {
       "id": "e_src_screens_home_home_src_store_go",
       "fromNode": "n_src_screens_home_home",
       "toNode": "n_src_store_go",
@@ -2681,12 +2798,6 @@
       "label": "calls [EXTRACTED]"
     },
     {
-      "id": "e_src_screens_models_models_src_ui_btn",
-      "fromNode": "n_src_screens_models_models",
-      "toNode": "n_src_ui_btn",
-      "label": "calls [EXTRACTED]"
-    },
-    {
       "id": "e_src_screens_models_models_src_ui_section",
       "fromNode": "n_src_screens_models_models",
       "toNode": "n_src_ui_section",
@@ -2696,12 +2807,6 @@
       "id": "e_src_screens_models_models_src_ui_agentdot",
       "fromNode": "n_src_screens_models_models",
       "toNode": "n_src_ui_agentdot",
-      "label": "calls [EXTRACTED]"
-    },
-    {
-      "id": "e_src_screens_models_models_src_ui_chip",
-      "fromNode": "n_src_screens_models_models",
-      "toNode": "n_src_ui_chip",
       "label": "calls [EXTRACTED]"
     },
     {
@@ -2723,15 +2828,21 @@
       "label": "indirect_call [INFERRED]"
     },
     {
-      "id": "e_src_screens_projects_projects_src_ui_btn",
+      "id": "e_src_screens_projects_projects_src_ui_empty",
       "fromNode": "n_src_screens_projects_projects",
-      "toNode": "n_src_ui_btn",
+      "toNode": "n_src_ui_empty",
       "label": "calls [EXTRACTED]"
     },
     {
       "id": "e_src_screens_projects_projects_src_ui_page",
       "fromNode": "n_src_screens_projects_projects",
       "toNode": "n_src_ui_page",
+      "label": "calls [EXTRACTED]"
+    },
+    {
+      "id": "e_src_screens_projects_projects_src_ui_btn",
+      "fromNode": "n_src_screens_projects_projects",
+      "toNode": "n_src_ui_btn",
       "label": "calls [EXTRACTED]"
     },
     {
@@ -2831,63 +2942,21 @@
       "label": "indirect_call [INFERRED]"
     },
     {
-      "id": "e_src_screens_settings_settings_src_store_useapp",
-      "fromNode": "n_src_screens_settings_settings",
-      "toNode": "n_src_store_useapp",
-      "label": "calls [EXTRACTED]"
-    },
-    {
-      "id": "e_src_screens_settings_settings_src_ui_page",
-      "fromNode": "n_src_screens_settings_settings",
-      "toNode": "n_src_ui_page",
-      "label": "calls [EXTRACTED]"
-    },
-    {
-      "id": "e_src_screens_settings_settings_src_ui_section",
-      "fromNode": "n_src_screens_settings_settings",
-      "toNode": "n_src_ui_section",
-      "label": "calls [EXTRACTED]"
-    },
-    {
-      "id": "e_src_screens_settings_settings_src_ui_dot",
-      "fromNode": "n_src_screens_settings_settings",
-      "toNode": "n_src_ui_dot",
-      "label": "calls [EXTRACTED]"
-    },
-    {
-      "id": "e_src_screens_settings_settings_src_ui_toggle",
-      "fromNode": "n_src_screens_settings_settings",
-      "toNode": "n_src_ui_toggle",
-      "label": "calls [EXTRACTED]"
-    },
-    {
-      "id": "e_src_screens_settings_src_screens_settings_settings",
-      "fromNode": "n_src_screens_settings",
-      "toNode": "n_src_screens_settings_settings",
-      "label": "contains [EXTRACTED]"
-    },
-    {
-      "id": "e_src_app_src_screens_settings_settings",
-      "fromNode": "n_src_app",
-      "toNode": "n_src_screens_settings_settings",
-      "label": "indirect_call [INFERRED]"
-    },
-    {
-      "id": "e_src_screens_team_createbot_src_ui_btn",
-      "fromNode": "n_src_screens_team_createbot",
+      "id": "e_src_screens_team_boteditor_src_ui_btn",
+      "fromNode": "n_src_screens_team_boteditor",
       "toNode": "n_src_ui_btn",
       "label": "calls [EXTRACTED]"
     },
     {
-      "id": "e_src_screens_team_team_src_screens_team_createbot",
+      "id": "e_src_screens_team_team_src_screens_team_boteditor",
       "fromNode": "n_src_screens_team_team",
-      "toNode": "n_src_screens_team_createbot",
+      "toNode": "n_src_screens_team_boteditor",
       "label": "calls [EXTRACTED]"
     },
     {
-      "id": "e_src_screens_team_src_screens_team_createbot",
+      "id": "e_src_screens_team_src_screens_team_boteditor",
       "fromNode": "n_src_screens_team",
-      "toNode": "n_src_screens_team_createbot",
+      "toNode": "n_src_screens_team_boteditor",
       "label": "contains [EXTRACTED]"
     },
     {
@@ -2933,12 +3002,6 @@
       "label": "calls [EXTRACTED]"
     },
     {
-      "id": "e_src_screens_team_team_src_ui_dot",
-      "fromNode": "n_src_screens_team_team",
-      "toNode": "n_src_ui_dot",
-      "label": "calls [EXTRACTED]"
-    },
-    {
       "id": "e_src_screens_team_src_screens_team_team",
       "fromNode": "n_src_screens_team",
       "toNode": "n_src_screens_team_team",
@@ -2963,6 +3026,12 @@
       "label": "calls [EXTRACTED]"
     },
     {
+      "id": "e_src_shell_deletebotdialog_src_ui_agentdot",
+      "fromNode": "n_src_shell_deletebotdialog",
+      "toNode": "n_src_ui_agentdot",
+      "label": "calls [EXTRACTED]"
+    },
+    {
       "id": "e_src_shell_sidebar_src_ui_agentdot",
       "fromNode": "n_src_shell_sidebar",
       "toNode": "n_src_ui_agentdot",
@@ -2972,12 +3041,6 @@
       "id": "e_src_shell_stopalldialog_src_ui_agentdot",
       "fromNode": "n_src_shell_stopalldialog",
       "toNode": "n_src_ui_agentdot",
-      "label": "calls [EXTRACTED]"
-    },
-    {
-      "id": "e_src_ui_agentdot_src_ui_dot",
-      "fromNode": "n_src_ui_agentdot",
-      "toNode": "n_src_ui_dot",
       "label": "calls [EXTRACTED]"
     },
     {
@@ -3071,6 +3134,12 @@
       "label": "calls [EXTRACTED]"
     },
     {
+      "id": "e_src_shell_deletebotdialog_src_ui_btn",
+      "fromNode": "n_src_shell_deletebotdialog",
+      "toNode": "n_src_ui_btn",
+      "label": "calls [EXTRACTED]"
+    },
+    {
       "id": "e_src_shell_sidebar_src_ui_btn",
       "fromNode": "n_src_shell_sidebar",
       "toNode": "n_src_ui_btn",
@@ -3085,66 +3154,6 @@
     {
       "id": "e_src_screens_approvals_src_ui_btn",
       "fromNode": "n_src_screens_approvals",
-      "toNode": "n_src_ui_btn",
-      "label": "imports [EXTRACTED]"
-    },
-    {
-      "id": "e_src_screens_computer_src_ui_btn",
-      "fromNode": "n_src_screens_computer",
-      "toNode": "n_src_ui_btn",
-      "label": "imports [EXTRACTED]"
-    },
-    {
-      "id": "e_src_screens_connections_src_ui_btn",
-      "fromNode": "n_src_screens_connections",
-      "toNode": "n_src_ui_btn",
-      "label": "imports [EXTRACTED]"
-    },
-    {
-      "id": "e_src_screens_home_src_ui_btn",
-      "fromNode": "n_src_screens_home",
-      "toNode": "n_src_ui_btn",
-      "label": "imports [EXTRACTED]"
-    },
-    {
-      "id": "e_src_screens_memory_src_ui_btn",
-      "fromNode": "n_src_screens_memory",
-      "toNode": "n_src_ui_btn",
-      "label": "imports [EXTRACTED]"
-    },
-    {
-      "id": "e_src_screens_models_src_ui_btn",
-      "fromNode": "n_src_screens_models",
-      "toNode": "n_src_ui_btn",
-      "label": "imports [EXTRACTED]"
-    },
-    {
-      "id": "e_src_screens_projects_src_ui_btn",
-      "fromNode": "n_src_screens_projects",
-      "toNode": "n_src_ui_btn",
-      "label": "imports [EXTRACTED]"
-    },
-    {
-      "id": "e_src_screens_routines_src_ui_btn",
-      "fromNode": "n_src_screens_routines",
-      "toNode": "n_src_ui_btn",
-      "label": "imports [EXTRACTED]"
-    },
-    {
-      "id": "e_src_screens_team_src_ui_btn",
-      "fromNode": "n_src_screens_team",
-      "toNode": "n_src_ui_btn",
-      "label": "imports [EXTRACTED]"
-    },
-    {
-      "id": "e_src_screens_welcome_src_ui_btn",
-      "fromNode": "n_src_screens_welcome",
-      "toNode": "n_src_ui_btn",
-      "label": "imports [EXTRACTED]"
-    },
-    {
-      "id": "e_src_shell_src_ui_btn",
-      "fromNode": "n_src_shell",
       "toNode": "n_src_ui_btn",
       "label": "imports [EXTRACTED]"
     }

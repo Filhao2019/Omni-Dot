@@ -8,11 +8,13 @@ Source: research doc in project root. ✅ = UI built (preview data). Nothing is 
 | Personalization (name, look, tone, language) | Dots | Welcome, Settings | ✅ UI |
 | Onboarding, explain access, first goal | Dots | Welcome (`#/welcome`) | ✅ UI |
 | Chat with task cards, choices, artifacts, handoffs | Both | Chat | ✅ UI, placeholder replies |
+| First goal (§6.1–6.2) | Dots | Welcome, Home, Chat | Editable draft carried into chat. Send produces a preview reply. |
 | Multiple specialists + coordinator | Grok Bot | Agent team | ✅ UI. Fresh install: Omni only, idle |
 | Create bot, model picked by job size (light = Haiku, medium = Sonnet, heavy = Opus), override | OmniDot | Agent team, Models | ✅ saved locally (`omnidot.bots`) |
+| Manage specialist profiles and pause state (§6.2–6.3, §9) | Both | Agent team | Edit, pause, resume and confirmed deletion work on saved profiles. A desktop MCP client can request deletion. |
 | Connect your AI: local MCP server, copy-paste prompt | OmniDot | Connections, README | ✅ desktop app only |
 | Bot collaboration / handoffs with scoped context | Grok Bot | Chat, Agent team | ✅ UI |
-| Team Bots, shared workspace, private boundary | Grok Bot | Agent team | ✅ UI |
+| Team Bots, shared workspace, private boundary | Grok Bot | Planned | Shared workspaces require membership and access controls. |
 | Projects: goals, task tree, files, results, access | Both | Projects | ✅ UI, pause/resume/cancel work locally |
 | Task states (queued … cancelled) | Spec | Projects, Activity | ✅ UI |
 | Activity timeline, blocked prompt injection | Dots | Activity | ✅ UI |
@@ -30,7 +32,7 @@ Source: research doc in project root. ✅ = UI built (preview data). Nothing is 
 | Stop all, with "already done" list | Dots | Sidebar, dialog | ✅ UI |
 | Budget / spending | Spec | Home, Settings, Agent team | ✅ UI |
 | Voice conversation with notice | Both | Voice bar (Chat) | ✅ UI |
-| Any AI model, per-Dot model, API keys | OmniDot | Models, Chat model picker | ✅ UI |
+| Model preferences and provider connections (§8) | OmniDot | Models, Chat model picker | Local preferences work for chat, Omni and specialists. Live providers and credential storage are planned. |
 | Mobile: chat, progress, results, approvals | Spec | Bottom tab bar | ✅ UI |
 
 Related: [[Design System]], [[Roadmap]]

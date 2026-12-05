@@ -27,3 +27,27 @@
 ## 2026-12-04 · MCP tool errors came back as "Script failed to execute"
 - **Cause:** Electron's `executeJavaScript` hides the message of an error thrown in the page.
 - **Fix:** the injected call catches the error in the page and returns `{ error }`; the server sends it as an `isError` tool result.
+
+## 2026-12-04 · First goal disappeared
+- **Bug.** Home and Welcome opened Chat with an empty composer after a user entered a goal.
+- **Cause.** The goal lived in the screen that navigation unmounted.
+- **Fix.** Both entry points pass the trimmed text to the shared draft. The user can revise it and press Send.
+- **Guard.** Exercise both entry points, check the exact text in Chat and verify Send clears the draft.
+
+## 2026-12-04 · Specialist controls disagreed across screens
+- **Bug.** Leaving Team reset Pause. A saved profile could only be removed by changing app data.
+- **Cause.** Pause used a screen-local map. The shared store only supported creation and model changes.
+- **Fix.** Team edits and pauses the saved specialist. Both UI and MCP deletion use one confirmation dialog. A stale window detects a changed stored list before saving.
+- **Guard.** Reload a paused specialist, compare its ID and status with MCP, then test cancellation and confirmed deletion. The route smoke script checks protected and missing input. A stale-tab check verified that pausing a deleted profile leaves storage intact.
+
+## 2026-12-04 · Model setup implied a live connection
+- **Bug.** A discarded key made a provider appear ready. Changing Omni’s model also reset on reload.
+- **Cause.** Provider readiness was screen state, and the existing bot storage excludes the coordinator.
+- **Fix.** Models describes a preview catalog and saves chat and coordinator preferences separately. Chat explains its placeholder reply.
+- **Guard.** Set different models for chat, Omni and a specialist, reload and verify each selection.
+
+## 2026-12-04 · Projects assumed sample data
+- **Bug.** Removing the preview projects could prevent the screen from rendering.
+- **Cause.** Selection read the first ID unconditionally and looked up details without checking for a match.
+- **Fix.** Projects renders an empty state before reading project-specific data.
+- **Guard.** Verified the route with its in-memory project list emptied in a disposable browser profile.

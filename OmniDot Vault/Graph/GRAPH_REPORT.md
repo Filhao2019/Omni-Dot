@@ -1,17 +1,17 @@
 # Graph Report - OmniDot  (2026-12-04)
 
 ## Corpus Check
-- 27 files · ~14,100 words
+- 27 files · ~14,541 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 5 file(s) not represented in the graph (top: (none) 4, .css 1)
 
 ## Summary
-- 204 nodes · 588 edges · 11 communities (10 shown, 1 thin omitted)
+- 205 nodes · 591 edges · 11 communities (10 shown, 1 thin omitted)
 - Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 13 edges (avg confidence: 0.86)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `1495a059`
+- Built from commit: `c3bc5fd2`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -28,16 +28,16 @@
 - main.cjs
 
 ## God Nodes (most connected - your core abstractions)
-1. `Btn()` - 26 edges
-2. `AgentDot()` - 26 edges
-3. `useApp()` - 23 edges
+1. `AgentDot()` - 27 edges
+2. `Btn()` - 25 edges
+3. `useApp()` - 24 edges
 4. `Page()` - 21 edges
 5. `react` - 20 edges
-6. `Chip()` - 19 edges
-7. `Section()` - 19 edges
+6. `Section()` - 19 edges
+7. `Chip()` - 17 edges
 8. `agent()` - 15 edges
 9. `lucide-react` - 15 edges
-10. `Dot()` - 14 edges
+10. `Empty()` - 14 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `Layout` --references--> `Dot()`  [INFERRED]
@@ -46,9 +46,9 @@
   src/Shell.tsx → src/ui.tsx
 - `Sidebar()` --calls--> `Btn()`  [EXTRACTED]
   src/Shell.tsx → src/ui.tsx
-- `StopAllDialog()` --calls--> `AgentDot()`  [EXTRACTED]
+- `DeleteBotDialog()` --calls--> `AgentDot()`  [EXTRACTED]
   src/Shell.tsx → src/ui.tsx
-- `StopAllDialog()` --calls--> `Btn()`  [EXTRACTED]
+- `DeleteBotDialog()` --calls--> `Btn()`  [EXTRACTED]
   src/Shell.tsx → src/ui.tsx
 
 ## Import Cycles
@@ -57,8 +57,8 @@
 ## Communities (11 total, 1 thin omitted)
 
 ### Community 0 - "data.ts"
-Cohesion: 0.10
-Nodes (27): Approval, APPROVALS, Connection, CONNECTIONS, Event, EVENTS, Goal, Hue (+19 more)
+Cohesion: 0.11
+Nodes (28): AGENTS, Approval, APPROVALS, Connection, CONNECTIONS, Goal, GOALS, Hue (+20 more)
 
 ### Community 1 - "package.json"
 Cohesion: 0.08
@@ -69,12 +69,12 @@ Cohesion: 0.15
 Nodes (13): build, appId, directories, files, nsis, productName, win, output (+5 more)
 
 ### Community 3 - "AgentDot"
-Cohesion: 0.19
-Nodes (35): lucide-react, Agent, agent(), GOALS, HUES, PROJECTS, TaskState, Activity() (+27 more)
+Cohesion: 0.17
+Nodes (38): lucide-react, Agent, agent(), Event, EVENTS, PROJECTS, STATE_LABEL, TASKS (+30 more)
 
 ### Community 4 - "App.tsx"
-Cohesion: 0.15
-Nodes (28): App(), SCREENS, AGENTS, ROUTINES, THREADS, Chat(), ContextPanel(), MiniBrowser() (+20 more)
+Cohesion: 0.18
+Nodes (25): App(), SCREENS, ROUTINES, THREADS, Chat(), ContextPanel(), MiniBrowser(), ModelPicker() (+17 more)
 
 ### Community 5 - "Omni-Dot"
 Cohesion: 0.22
@@ -105,7 +105,7 @@ _Questions this graph is uniquely positioned to answer:_
 - **Why does `react` connect `react` to `data.ts`, `package.json`, `AgentDot`, `App.tsx`?**
   _High betweenness centrality (0.236) - this node is a cross-community bridge._
 - **Should `data.ts` be split into smaller, more focused modules?**
-  _Cohesion score 0.10483870967741936 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.11174242424242424 - nodes in this community are weakly interconnected._
 - **Why does `lucide-react` connect `AgentDot` to `data.ts`, `package.json`, `App.tsx`, `react`?**
   _High betweenness centrality (0.134) - this node is a cross-community bridge._
 - **Should `package.json` be split into smaller, more focused modules?**
