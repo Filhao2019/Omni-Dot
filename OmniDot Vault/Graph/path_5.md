@@ -1,17 +1,17 @@
 ---
-source_file: "scripts/check-desktop.cjs"
+source_file: "scripts/release-assets.cjs"
 type: "code"
-community: "Community 16"
-location: "L5"
+community: "Community 15"
+location: "L4"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_16
+  - community/Community_15
 ---
 
 # path
 
 ## Connections
-- [[check-desktop.cjs]] - `contains` [EXTRACTED]
+- [[release-assets.cjs]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_16
+#graphify/code #graphify/EXTRACTED #community/Community_15

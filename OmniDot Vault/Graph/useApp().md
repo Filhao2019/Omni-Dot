@@ -2,7 +2,7 @@
 source_file: "src/store.ts"
 type: "code"
 community: "Community 3"
-location: "L41"
+location: "L63"
 tags:
   - graphify/code
   - graphify/EXTRACTED
@@ -28,6 +28,8 @@ tags:
 - [[Models.tsx]] - `imports` [EXTRACTED]
 - [[PausedBanner()]] - `calls` [EXTRACTED]
 - [[ProviderKeyDialog()]] - `calls` [EXTRACTED]
+- [[Routines()]] - `calls` [EXTRACTED]
+- [[Routines.tsx]] - `imports` [EXTRACTED]
 - [[Settings()]] - `calls` [EXTRACTED]
 - [[Settings.tsx]] - `imports` [EXTRACTED]
 - [[Shell.tsx]] - `imports` [EXTRACTED]

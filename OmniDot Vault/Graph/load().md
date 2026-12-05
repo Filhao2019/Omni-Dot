@@ -1,12 +1,12 @@
 ---
 source_file: "src/screens/Chat.tsx"
 type: "code"
-community: "Community 13"
-location: "L12"
+community: "Community 4"
+location: "L10"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_13
+  - community/Community_4
 ---
 
 # load()
@@ -14,6 +14,6 @@ tags:
 ## Connections
 - [[Chat()]] - `calls` [EXTRACTED]
 - [[Chat.tsx]] - `contains` [EXTRACTED]
-- [[chatKey()]] - `calls` [EXTRACTED]
+- [[readChat()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_13
+#graphify/code #graphify/EXTRACTED #community/Community_4

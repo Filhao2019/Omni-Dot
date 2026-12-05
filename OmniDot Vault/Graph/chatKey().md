@@ -1,12 +1,12 @@
 ---
 source_file: "src/store.ts"
 type: "code"
-community: "Community 13"
-location: "L30"
+community: "Community 4"
+location: "L31"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_13
+  - community/Community_4
 ---
 
 # chatKey()
@@ -14,9 +14,9 @@ tags:
 ## Connections
 - [[Chat()]] - `calls` [EXTRACTED]
 - [[Chat.tsx]] - `imports` [EXTRACTED]
-- [[load()]] - `calls` [EXTRACTED]
-- [[save()]] - `calls` [EXTRACTED]
+- [[readChat()]] - `calls` [EXTRACTED]
 - [[store.ts]] - `contains` [EXTRACTED]
 - [[useAppState()]] - `calls` [EXTRACTED]
+- [[writeChat()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_13
+#graphify/code #graphify/EXTRACTED #community/Community_4

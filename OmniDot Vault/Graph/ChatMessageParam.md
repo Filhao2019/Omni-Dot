@@ -1,18 +1,18 @@
 ---
 source_file: "src/ai.ts"
 type: "code"
-community: "Community 13"
+community: "Community 4"
 location: "L44"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_13
+  - community/Community_4
 ---
 
 # ChatMessageParam
 
 ## Connections
-- [[Chat.tsx]] - `imports` [EXTRACTED]
 - [[ai.ts]] - `contains` [EXTRACTED]
+- [[store.ts]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_13
+#graphify/code #graphify/EXTRACTED #community/Community_4

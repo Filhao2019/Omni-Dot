@@ -1,9 +1,22 @@
 import { useState } from 'react'
-import { HUES, SHAPES, type Hue } from '../data'
+import { HUES, SHAPES, savedPref, type Hue } from '../data'
 import { useApp, TONES, LANGUAGES } from '../store'
 import { Btn, Dot, Page, Section, Toggle } from '../ui'
 import { updates, useUpdates, updateLine, UpdateActions, DownloadProgress } from '../Updates'
 
+// A setting saved on this device as `omnidot.setting.<key>`; it keeps the old value if storage is full.
+function useSetting(key: string, fallback: string, allowed?: readonly string[]) {
+  const [value, setValue] = useState(() => savedPref(`omnidot.setting.${key}`, fallback, allowed))
+  return [value, (v: string) => { try { localStorage.setItem(`omnidot.setting.${key}`, v); setValue(v) } catch { /* not saved: the screen keeps the old value */ } }] as const
+}
+function SavedToggle({ k, fallback, label }: { k: string; fallback: boolean; label: string }) {
+  const [v, set] = useSetting(k, fallback ? 'on' : 'off', ['on', 'off'])
+  return <Toggle on={v === 'on'} onChange={on => set(on ? 'on' : 'off')} label={label} />
+}
+function SavedSelect({ k, label, options, fallback = options[0] }: { k: string; label: string; options: string[]; fallback?: string }) {
+  const [v, set] = useSetting(k, fallback, options)
+  return <select className={select} aria-label={label} value={v} onChange={e => set(e.target.value)}>{options.map(o => <option key={o}>{o}</option>)}</select>
+}
 
 function Row({ label, hint, children }: { label: string; hint?: string; children: React.ReactNode }) {
   return (
@@ -19,8 +32,6 @@ const select = 'h-9 rounded-full bg-bubble px-3 text-sm outline-none cursor-poin
 export default function Settings() {
   const { assistantName, setAssistantName, bots, setLook, tone, setTone, language, setLanguage } = useApp()
   const { shape, hue } = bots[0]
-  const [t, setT] = useState({ proactive: true, quiet: true, voice: false, local: false, retention: true })
-  const flip = (k: keyof typeof t) => (v: boolean) => setT(s => ({ ...s, [k]: v }))
   const u = useUpdates()
 
   return (
@@ -45,17 +56,17 @@ export default function Settings() {
         <div className={box}>
           <Row label="Tone" hint="Used in every reply"><div className="flex gap-1.5 flex-wrap justify-end">{TONES.map(x => <button key={x} aria-pressed={tone === x} onClick={() => setTone(x)} className={`h-8 rounded-full px-3 text-[13px] font-medium cursor-pointer ${tone === x ? 'bg-black text-white' : 'bg-bubble'}`}>{x}</button>)}</div></Row>
           <Row label="Language" hint="Dots reply in this language"><select className={select} aria-label="Language" value={language} onChange={e => setLanguage(e.target.value)}>{LANGUAGES.map(l => <option key={l}>{l}</option>)}</select></Row>
-          <Row label="Progress updates" hint="How often your Dot checks in during long tasks"><select className={select} aria-label="Progress updates"><option>Only when done</option><option>Every milestone</option><option>Hourly digest</option></select></Row>
+          <Row label="Progress updates" hint="How often your Dot checks in during long tasks"><SavedSelect k="progress" label="Progress updates" options={['Only when done', 'Every milestone', 'Hourly digest']} /></Row>
         </div>
       </Section>
 
       <Section title="Working on its own">
         <div className={box}>
-          <Row label="Suggest next steps" hint="Watches only sources you turn on, and says why it suggests something"><Toggle on={t.proactive} onChange={flip('proactive')} label="Suggest next steps" /></Row>
-          <Row label="Quiet hours" hint="10 PM to 7 AM, routine updates wait until morning"><Toggle on={t.quiet} onChange={flip('quiet')} label="Quiet hours" /></Row>
-          <Row label="Daily spending limit"><select className={select} aria-label="Daily spending limit" defaultValue="$4"><option>$1</option><option>$4</option><option>$10</option><option>$25</option></select></Row>
-          <Row label="Helpers at once" hint="Most specialist Dots that can work in parallel"><select className={select} aria-label="Helpers at once" defaultValue="3"><option>1</option><option>2</option><option>3</option><option>5</option></select></Row>
-          <Row label="Notify me right away for" hint="Everything else is batched"><select className={select} aria-label="Notify right away"><option>Approvals and failures</option><option>Everything</option><option>Approvals only</option></select></Row>
+          <Row label="Suggest next steps" hint="Watches only sources you turn on, and says why it suggests something"><SavedToggle k="proactive" fallback label="Suggest next steps" /></Row>
+          <Row label="Quiet hours" hint="10 PM to 7 AM, routine updates wait until morning"><SavedToggle k="quiet" fallback label="Quiet hours" /></Row>
+          <Row label="Daily spending limit"><SavedSelect k="spend" label="Daily spending limit" options={['$1', '$4', '$10', '$25']} fallback="$4" /></Row>
+          <Row label="Helpers at once" hint="Most specialist Dots that can work in parallel"><SavedSelect k="helpers" label="Helpers at once" options={['1', '2', '3', '5']} fallback="3" /></Row>
+          <Row label="Notify me right away for" hint="Everything else is batched"><SavedSelect k="notify" label="Notify right away" options={['Approvals and failures', 'Everything', 'Approvals only']} /></Row>
         </div>
       </Section>
 
@@ -90,9 +101,9 @@ export default function Settings() {
 
       <Section title="Privacy and devices">
         <div className={box}>
-          <Row label="Voice conversations" hint="Shows a notice whenever audio is being transcribed"><Toggle on={t.voice} onChange={flip('voice')} label="Voice conversations" /></Row>
-          <Row label="Use this computer" hint="Off by default. You pick folders and apps first"><Toggle on={t.local} onChange={flip('local')} label="Use this computer" /></Row>
-          <Row label="Delete cloud browser data after each session"><Toggle on={t.retention} onChange={flip('retention')} label="Delete browser data" /></Row>
+          <Row label="Voice conversations" hint="Shows a notice whenever audio is being transcribed"><SavedToggle k="voice" fallback={false} label="Voice conversations" /></Row>
+          <Row label="Use this computer" hint="Off by default. You pick folders and apps first"><SavedToggle k="local" fallback={false} label="Use this computer" /></Row>
+          <Row label="Delete cloud browser data after each session"><SavedToggle k="retention" fallback label="Delete browser data" /></Row>
         </div>
       </Section>
     </Page>

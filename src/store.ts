@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useRef, useState } from 'react'
-import { AGENTS, APPROVALS, JOB_SIZES, MODELS, TASKS, savedPref, savedProfiles, type Agent, type Approval, type Hue, type JobSize, type Shape } from './data'
-import { useAiProviders } from './ai'
+import { AGENTS, APPROVALS, JOB_SIZES, MODELS, TASKS, nextRun, readRoutines, savedPref, savedProfiles, type Agent, type Approval, type Hue, type JobSize, type Routine, type Shape } from './data'
+import { formatIpcError, useAiProviders, type ChatMessageParam } from './ai'
 
 export type AiController = ReturnType<typeof useAiProviders>
 
@@ -21,6 +21,7 @@ export type AppState = {
   setBotPaused: (id: string, paused: boolean) => Promise<void>
   removeBot: (id: string) => Promise<boolean>
   deletionId: string | null; finishDeletion: (confirmed: boolean) => Promise<void>
+  routines: Routine[]; changeRoutines: (change: (rs: Routine[]) => Routine[]) => boolean
   ai: AiController
 }
 export type NewBot = { name: string; job: string; size: JobSize; model?: string }
@@ -28,6 +29,27 @@ export type Usage = { day: string; input: number; output: number }
 export const TONES = ['Warm', 'Direct', 'Playful', 'Formal']
 export const LANGUAGES = ['English', 'Português', 'Español', 'Français']
 export const chatKey = (threadId: string) => `omnidot.chat.${threadId}`
+export type SavedMsg = { from: 'me' | 'bot'; text: string; meta?: string }
+export function readChat(threadId: string): SavedMsg[] {
+  try {
+    const saved: SavedMsg[] = JSON.parse(localStorage.getItem(chatKey(threadId)) ?? '[]')
+    return saved.filter(m => (m.from === 'me' || m.from === 'bot') && typeof m.text === 'string')
+  } catch { return [] }
+}
+export function writeChat(threadId: string, saved: SavedMsg[]) {
+  try { localStorage.setItem(chatKey(threadId), JSON.stringify(saved.slice(-200))) } catch { /* chat still works, history just isn't kept */ }
+}
+/** Adds a message to a saved chat from outside the Chat screen; an open Chat reloads on the event. */
+function appendChat(threadId: string, msg: SavedMsg) {
+  writeChat(threadId, [...readChat(threadId), msg])
+  dispatchEvent(new CustomEvent('omnidot:chat', { detail: threadId }))
+}
+// Short and stable on purpose: it is sent with every message, and an unchanged prefix stays cached.
+export function systemPromptFor(a: Agent, title: string, tone: string, language: string) {
+  const job = a.id === 'omni' ? 'the user’s main assistant in OmniDot' : `a specialist in OmniDot. Your job: ${a.blurb}`
+  return `You are ${title}, ${job}. Tone: ${tone.toLowerCase()}. Reply in ${language}. Lead with the answer, keep it short, skip preamble and filler. Ask before anything that sends, buys, posts or deletes.`
+}
+export const toParams = (msgs: SavedMsg[]): ChatMessageParam[] => msgs.map(m => ({ role: m.from === 'me' ? 'user' : 'assistant', content: m.text }))
 const today = () => new Date().toISOString().slice(0, 10)
 function readUsage(): Usage {
   try {
@@ -190,6 +212,52 @@ export function useAppState(): AppState {
     })
   }
 
+  // Scheduled bots. The ref is the latest saved list, so the runner and the Routines screen never overwrite each other.
+  const [routines, setRoutines] = useState(readRoutines)
+  const routinesRef = useRef(routines)
+  const changeRoutines = (change: (rs: Routine[]) => Routine[]) => {
+    const next = change(routinesRef.current)
+    if (!persistPreference('omnidot.routines', JSON.stringify(next))) return false
+    routinesRef.current = next
+    setRoutines(next)
+    return true
+  }
+  // Sends the routine's instruction to its bot's chat; returns why it failed, or '' on success.
+  const runRoutine = async (r: Routine) => {
+    const bot = AGENTS.find(b => b.id === r.agentId)
+    if (!bot) return 'This bot was deleted.'
+    if (bot.status === 'paused') return `${bot.name} is paused.`
+    if (!ai.state.desktop) return 'Scheduled bots run in the OmniDot desktop app.'
+    const ask: SavedMsg = { from: 'me', text: r.instruction }
+    const history = [...readChat(bot.id), ask]
+    appendChat(bot.id, ask)
+    try {
+      const res = await ai.sendChat({ modelName: bot.model, systemPrompt: systemPromptFor(bot, bot.id === 'omni' ? assistantName : bot.name, tone, language), messages: toParams(history) })
+      if (res.usage) addUsage(res.usage)
+      appendChat(bot.id, { from: 'bot', text: res.reply, meta: `Scheduled: ${r.name} · ${res.providerName} · ${res.model}` })
+      return ''
+    } catch (err) {
+      const raw = formatIpcError(err, 'Request failed.'), off = raw.match(/^[A-Z_]+:[^:]+:(.+)/)
+      return off ? `${off[1]} isn’t connected. Connect it in Models.` : raw
+    }
+  }
+  const runDue = useRef(() => {})
+  runDue.current = () => {
+    if (paused) return // Stop all holds schedules; due ones run after Resume.
+    const now = Date.now()
+    for (const r of routinesRef.current.filter(x => x.active && x.at <= now)) {
+      // Move the schedule on before running, so a slow reply never starts the same run twice.
+      if (!changeRoutines(rs => rs.map(x => x.id === r.id ? { ...x, at: nextRun(x.at, x.weekly, now), active: x.weekly } : x))) return
+      void runRoutine(r).then(note => changeRoutines(rs => rs.map(x => x.id === r.id
+        ? { ...x, runs: [{ at: new Date().toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' }), ok: !note, ...(note && { note }) }, ...x.runs].slice(0, 20) } : x)))
+    }
+  }
+  useEffect(() => {
+    const t = setInterval(() => runDue.current(), 15_000)
+    return () => clearInterval(t)
+  }, [])
+  useEffect(() => runDue.current(), [paused])
+
   // Tools an outside AI calls through the desktop app's local MCP server (electron/main.cjs). Inputs come from outside: check them.
   useEffect(() => {
     const str = (v: unknown, max: number, field: string) => {
@@ -247,7 +315,7 @@ export function useAppState(): AppState {
     assistantName, setAssistantName, setLook, tone, setTone, language, setLanguage, usage, addUsage, storageError,
     completeOnboarding: () => persistPreference('omnidot.onboarded', '1'),
     draft, setDraft, bots, addBot, editBot, setBotPaused, removeBot, deletionId, finishDeletion, setBotModel,
-    ai,
+    routines, changeRoutines, ai,
   }
 }
 

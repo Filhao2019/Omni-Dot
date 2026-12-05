@@ -41,7 +41,7 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 2 edges to [[_COMMUNITY_Community 10]]
+- 2 edges to [[_COMMUNITY_Community 15]]
 
 ## Top bridge nodes
 - [[check-specialists.cjs]] - degree 25, connects to 1 community

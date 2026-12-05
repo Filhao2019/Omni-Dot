@@ -1,12 +1,12 @@
 ---
 source_file: "src/screens/Routines.tsx"
 type: "code"
-community: "Community 3"
-location: "L6"
+community: "Community 4"
+location: "L12"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_3
+  - community/Community_4
 ---
 
 # Routines()
@@ -15,11 +15,14 @@ tags:
 - [[AgentDot()]] - `calls` [EXTRACTED]
 - [[App.tsx]] - `indirect_call` [INFERRED]
 - [[Btn()]] - `calls` [EXTRACTED]
-- [[Chip()]] - `calls` [EXTRACTED]
 - [[Empty()]] - `calls` [EXTRACTED]
 - [[Page()]] - `calls` [EXTRACTED]
 - [[Routines.tsx]] - `contains` [EXTRACTED]
 - [[Toggle()]] - `calls` [EXTRACTED]
-- [[agent()]] - `calls` [EXTRACTED]
+- [[dateOf()]] - `calls` [EXTRACTED]
+- [[nextRun()]] - `calls` [EXTRACTED]
+- [[timeOf()]] - `calls` [EXTRACTED]
+- [[useApp()]] - `calls` [EXTRACTED]
+- [[when()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_3
+#graphify/code #graphify/EXTRACTED #community/Community_4

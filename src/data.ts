@@ -69,8 +69,26 @@ export const TASKS: Task[] = []
 export type Goal = { id: string; title: string; next: string; due: string; progress: number; agents: string[] }
 export const GOALS: Goal[] = []
 
-export type Routine = { id: string; name: string; when: string; active: boolean; agentId: string; instruction: string; steps: { text: string; sensitive?: boolean }[]; runs: { at: string; ok: boolean }[] }
-export const ROUTINES: Routine[] = []
+/** A bot's scheduled message. `at` is the next run (ms); weekly ones move on a week after each run. */
+export type Routine = { id: string; name: string; agentId: string; instruction: string; at: number; weekly: boolean; active: boolean; runs: { at: string; ok: boolean; note?: string }[] }
+export function readRoutines(): Routine[] {
+  try {
+    const rs: unknown = JSON.parse(localStorage.getItem('omnidot.routines') ?? '[]')
+    // Drops entries that are not routines; the rest keep working.
+    return Array.isArray(rs) ? rs.filter(r => r && typeof r.id === 'string' && typeof r.name === 'string' && typeof r.agentId === 'string'
+      && typeof r.instruction === 'string' && Number.isFinite(r.at) && typeof r.weekly === 'boolean' && typeof r.active === 'boolean' && Array.isArray(r.runs)) : []
+  } catch { return [] }
+}
+/** Next run at or after now: a weekly routine skips the weeks that already passed (same local time, across daylight saving). */
+export function nextRun(at: number, weekly: boolean, now = Date.now()) {
+  const d = new Date(at)
+  while (weekly && d.getTime() <= now) d.setDate(d.getDate() + 7)
+  return d.getTime()
+}
+export function when(r: Routine) {
+  const d = new Date(r.at), time = d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })
+  return r.weekly ? `Every ${d.toLocaleDateString([], { weekday: 'long' })} · ${time}` : `${d.toLocaleDateString([], { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' })} · ${time}`
+}
 
 export type Memory = { id: string; text: string; scope: 'Personal' | 'Project' | 'Agent' | 'Team'; source: string; created: string; confidence: 'High' | 'Medium' | 'Low'; sensitive?: boolean; expires?: string; usedFor?: string }
 export const MEMORIES: Memory[] = []

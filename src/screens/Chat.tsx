@@ -1,24 +1,15 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Plus, Mic, ArrowUp, ChevronsRight, ChevronsLeft, Check, Settings, ChevronDown, Clock, AudioLines, Eraser } from 'lucide-react'
-import { ROUTINES, MODELS, threadsFor, type ProviderId } from '../data'
-import { canChat, formatIpcError, isModelReadyForChat, type ChatMessageParam } from '../ai'
-import { useApp, go, chatKey } from '../store'
+import { MODELS, threadsFor, when, type ProviderId } from '../data'
+import { canChat, formatIpcError, isModelReadyForChat } from '../ai'
+import { useApp, go, chatKey, readChat, writeChat, systemPromptFor, toParams, type SavedMsg } from '../store'
 import { AgentDot, Btn, IconBtn } from '../ui'
 
 // `text` marks a message that is saved and sent back to the model; notices and buttons have none.
 type Msg = { id: number; from: 'me' | 'bot' | 'system'; body?: ReactNode; text?: string; meta?: string }
-type Saved = { from: 'me' | 'bot'; text: string; meta?: string }
-
-const load = (threadId: string): Msg[] => {
-  try {
-    const saved: Saved[] = JSON.parse(localStorage.getItem(chatKey(threadId)) ?? '[]')
-    return saved.filter(m => (m.from === 'me' || m.from === 'bot') && typeof m.text === 'string').map((m, i) => ({ id: i, ...m }))
-  } catch { return [] }
-}
-const save = (threadId: string, msgs: Msg[]) => {
-  const saved: Saved[] = msgs.filter(m => m.text && m.from !== 'system').slice(-200).map(({ from, text, meta }) => ({ from: from as Saved['from'], text: text!, meta }))
-  try { localStorage.setItem(chatKey(threadId), JSON.stringify(saved)) } catch { /* chat still works, history just isn't kept */ }
-}
+const load = (threadId: string): Msg[] => readChat(threadId).map((m, i) => ({ id: i, ...m }))
+const save = (threadId: string, msgs: Msg[]) =>
+  writeChat(threadId, msgs.filter(m => m.text && m.from !== 'system').map(({ from, text, meta }) => ({ from: from as SavedMsg['from'], text: text!, meta })))
 
 export default function Chat({ route }: { route: string[] }) {
   const { setVoice, assistantName, paused, draft, setDraft, bots, setBotModel, tone, language, addUsage, ai } = useApp()
@@ -33,6 +24,12 @@ export default function Chat({ route }: { route: string[] }) {
   threadRef.current = thread.id
 
   useEffect(() => { setMsgs(load(thread.id)); setTyping(false) }, [thread.id])
+  // A scheduled bot wrote to this chat.
+  useEffect(() => {
+    const f = (e: Event) => { if ((e as CustomEvent).detail === threadRef.current) setMsgs(load(threadRef.current)) }
+    addEventListener('omnidot:chat', f)
+    return () => removeEventListener('omnidot:chat', f)
+  }, [])
   useEffect(() => { end.current?.scrollIntoView({ block: 'end' }) }, [msgs, typing])
 
   // Adds to the thread the message was sent in, even after the user switched away.
@@ -46,9 +43,8 @@ export default function Chat({ route }: { route: string[] }) {
     const text = draft.trim()
     if (!text || typing) return
     const sentIn = thread.id
-    const history: ChatMessageParam[] = [...msgs, { id: 0, from: 'me', text }]
-      .filter((m): m is Msg & { text: string } => m.from !== 'system' && Boolean(m.text))
-      .map(m => ({ role: m.from === 'me' ? 'user' : 'assistant', content: m.text }))
+    const history = toParams([...msgs, { id: 0, from: 'me', text }]
+      .filter((m): m is Msg & SavedMsg => m.from !== 'system' && Boolean(m.text)))
     append(sentIn, { from: 'me', text })
     setDraft('')
     if (paused) return append(sentIn, { from: 'system', body: 'Work is stopped. Resume to get a reply.' })
@@ -62,9 +58,7 @@ export default function Chat({ route }: { route: string[] }) {
       ) })
     }
 
-    // Short and stable on purpose: it is sent with every message, and an unchanged prefix stays cached.
-    const job = a.id === 'omni' ? 'the user’s main assistant in OmniDot' : `a specialist in OmniDot. Your job: ${a.blurb}`
-    const systemPrompt = `You are ${title}, ${job}. Tone: ${tone.toLowerCase()}. Reply in ${language}. Lead with the answer, keep it short, skip preamble and filler. Ask before anything that sends, buys, posts or deletes.`
+    const systemPrompt = systemPromptFor(a, title, tone, language)
 
     setTyping(true)
     try {
@@ -197,8 +191,8 @@ function ModelPicker({ model, pick }: { model: string; pick: (name: string) => P
 }
 
 function ContextPanel({ agentId, name }: { agentId: string; name: string }) {
-  const { bots } = useApp()
-  const routines = ROUTINES.filter(r => r.agentId === agentId || agentId === 'omni').slice(0, 2)
+  const { bots, routines: all } = useApp()
+  const routines = all.filter(r => r.agentId === agentId || agentId === 'omni').slice(0, 2)
   return (
     <aside aria-label="Details" className="hidden lg:flex w-[300px] xl:w-[320px] shrink-0 flex-col border-l border-line bg-panel">
       <div className="flex items-center justify-between h-14 shrink-0 border-b border-line px-5"><h2 className="font-semibold text-[15px]">Details</h2><IconBtn label="Dot settings" onClick={() => go('settings')}><Settings size={17} /></IconBtn></div>
@@ -213,7 +207,7 @@ function ContextPanel({ agentId, name }: { agentId: string; name: string }) {
       <div>
         <div className="flex items-center justify-between mb-2"><h2 className="text-[13px] font-semibold text-muted">Routines</h2><IconBtn label="Add routine" onClick={() => go('routines')} className="size-7"><Plus size={16} /></IconBtn></div>
         <ul className="space-y-3">{routines.map(r => (
-          <li key={r.id}><a href="#/routines" className="flex gap-2.5 text-sm"><Clock size={16} className={`mt-0.5 ${r.active ? 'text-mint' : 'text-faint'}`} /><span><span className="block font-medium">{r.name}</span><span className="text-muted text-[13px]">{r.when}</span></span></a></li>
+          <li key={r.id}><a href="#/routines" className="flex gap-2.5 text-sm"><Clock size={16} className={`mt-0.5 ${r.active ? 'text-mint' : 'text-faint'}`} /><span><span className="block font-medium">{r.name}</span><span className="text-muted text-[13px]">{when(r)}</span></span></a></li>
         ))}</ul>
       </div>
 

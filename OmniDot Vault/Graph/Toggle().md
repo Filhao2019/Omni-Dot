@@ -20,6 +20,7 @@ tags:
 - [[Memory.tsx]] - `imports` [EXTRACTED]
 - [[Routines()]] - `calls` [EXTRACTED]
 - [[Routines.tsx]] - `imports` [EXTRACTED]
+- [[SavedToggle()]] - `calls` [EXTRACTED]
 - [[Settings()]] - `calls` [EXTRACTED]
 - [[Settings.tsx]] - `imports` [EXTRACTED]
 - [[ui.tsx]] - `contains` [EXTRACTED]

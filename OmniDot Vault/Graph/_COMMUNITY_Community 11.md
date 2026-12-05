@@ -1,16 +1,18 @@
 ---
 type: community
-members: 13
+members: 16
 ---
 
 # Community 11
 
-**Members:** 13 nodes
+**Members:** 16 nodes
 
 ## Members
 - [[DownloadProgress()]] - code - src/Updates.tsx
 - [[OFFER]] - code - src/Updates.tsx
 - [[Row()]] - code - src/screens/Settings.tsx
+- [[SavedSelect()]] - code - src/screens/Settings.tsx
+- [[SavedToggle()]] - code - src/screens/Settings.tsx
 - [[Settings()]] - code - src/screens/Settings.tsx
 - [[Settings.tsx]] - code - src/screens/Settings.tsx
 - [[UpdateActions()]] - code - src/Updates.tsx
@@ -20,6 +22,7 @@ members: 13
 - [[UpdatesApi]] - code - src/Updates.tsx
 - [[updateLine()]] - code - src/Updates.tsx
 - [[updates]] - code - src/Updates.tsx
+- [[useSetting()]] - code - src/screens/Settings.tsx
 - [[useUpdates()]] - code - src/Updates.tsx
 
 ## Live Query (requires Dataview plugin)
@@ -30,12 +33,12 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 27 edges to [[_COMMUNITY_Community 3]]
-- 5 edges to [[_COMMUNITY_Community 4]]
+- 28 edges to [[_COMMUNITY_Community 3]]
+- 7 edges to [[_COMMUNITY_Community 4]]
 
 ## Top bridge nodes
-- [[Settings.tsx]] - degree 24, connects to 2 communities
+- [[Settings.tsx]] - degree 28, connects to 2 communities
+- [[Settings()]] - degree 15, connects to 1 community
 - [[Updates.tsx]] - degree 15, connects to 1 community
-- [[Settings()]] - degree 13, connects to 1 community
 - [[UpdateBanner()]] - degree 7, connects to 1 community
 - [[DownloadProgress()]] - degree 5, connects to 1 community

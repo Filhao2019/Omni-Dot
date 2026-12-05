@@ -115,7 +115,7 @@
       "label": "Community 1",
       "x": 1180,
       "y": 0,
-      "width": 1760,
+      "width": 1540,
       "height": 820,
       "color": "2"
     },
@@ -186,8 +186,8 @@
       "id": "n_package_devdependencies_vitejs_plugin_react",
       "type": "file",
       "file": "@vitejsplugin-react@6.3.1.md",
-      "x": 2600,
-      "y": 80,
+      "x": 1200,
+      "y": 160,
       "width": 180,
       "height": 60
     },
@@ -195,7 +195,7 @@
       "id": "n_package_author",
       "type": "file",
       "file": "author.md",
-      "x": 1200,
+      "x": 1400,
       "y": 160,
       "width": 180,
       "height": 60
@@ -204,7 +204,7 @@
       "id": "n_package_scripts_build",
       "type": "file",
       "file": "build_1.md",
-      "x": 1400,
+      "x": 1600,
       "y": 160,
       "width": 180,
       "height": 60
@@ -213,7 +213,7 @@
       "id": "n_package_scripts_check",
       "type": "file",
       "file": "check.md",
-      "x": 1600,
+      "x": 1800,
       "y": 160,
       "width": 180,
       "height": 60
@@ -222,7 +222,7 @@
       "id": "n_package_dependencies",
       "type": "file",
       "file": "dependencies.md",
-      "x": 1800,
+      "x": 2000,
       "y": 160,
       "width": 180,
       "height": 60
@@ -231,7 +231,7 @@
       "id": "n_package_description",
       "type": "file",
       "file": "description.md",
-      "x": 2000,
+      "x": 2200,
       "y": 160,
       "width": 180,
       "height": 60
@@ -240,7 +240,7 @@
       "id": "n_package_scripts_desktop",
       "type": "file",
       "file": "desktop.md",
-      "x": 2200,
+      "x": 2400,
       "y": 160,
       "width": 180,
       "height": 60
@@ -249,8 +249,8 @@
       "id": "n_package_scripts_dev",
       "type": "file",
       "file": "dev.md",
-      "x": 2400,
-      "y": 160,
+      "x": 1200,
+      "y": 240,
       "width": 180,
       "height": 60
     },
@@ -258,8 +258,8 @@
       "id": "n_package_devdependencies",
       "type": "file",
       "file": "devDependencies.md",
-      "x": 2600,
-      "y": 160,
+      "x": 1400,
+      "y": 240,
       "width": 180,
       "height": 60
     },
@@ -267,7 +267,7 @@
       "id": "n_package_scripts_dist_linux",
       "type": "file",
       "file": "distlinux.md",
-      "x": 1200,
+      "x": 1600,
       "y": 240,
       "width": 180,
       "height": 60
@@ -276,7 +276,7 @@
       "id": "n_package_scripts_dist_mac",
       "type": "file",
       "file": "distmac.md",
-      "x": 1400,
+      "x": 1800,
       "y": 240,
       "width": 180,
       "height": 60
@@ -285,7 +285,7 @@
       "id": "n_package_scripts_dist_win",
       "type": "file",
       "file": "distwin.md",
-      "x": 1600,
+      "x": 2000,
       "y": 240,
       "width": 180,
       "height": 60
@@ -294,7 +294,7 @@
       "id": "n_ref_electron",
       "type": "file",
       "file": "electron.md",
-      "x": 1800,
+      "x": 2200,
       "y": 240,
       "width": 180,
       "height": 60
@@ -303,7 +303,7 @@
       "id": "n_ref_electron_builder",
       "type": "file",
       "file": "electron-builder.md",
-      "x": 2000,
+      "x": 2400,
       "y": 240,
       "width": 180,
       "height": 60
@@ -312,8 +312,8 @@
       "id": "n_package_devdependencies_electron_builder",
       "type": "file",
       "file": "electron-builder@26.18.0.md",
-      "x": 2200,
-      "y": 240,
+      "x": 1200,
+      "y": 320,
       "width": 180,
       "height": 60
     },
@@ -321,8 +321,8 @@
       "id": "n_ref_electron_updater",
       "type": "file",
       "file": "electron-updater.md",
-      "x": 2400,
-      "y": 240,
+      "x": 1400,
+      "y": 320,
       "width": 180,
       "height": 60
     },
@@ -330,8 +330,8 @@
       "id": "n_package_dependencies_electron_updater",
       "type": "file",
       "file": "electron-updater@6.8.11.md",
-      "x": 2600,
-      "y": 240,
+      "x": 1600,
+      "y": 320,
       "width": 180,
       "height": 60
     },
@@ -339,7 +339,7 @@
       "id": "n_package_devdependencies_electron",
       "type": "file",
       "file": "electron@45.6.1.md",
-      "x": 1200,
+      "x": 1800,
       "y": 320,
       "width": 180,
       "height": 60
@@ -348,7 +348,7 @@
       "id": "n_package_homepage",
       "type": "file",
       "file": "homepage.md",
-      "x": 1400,
+      "x": 2000,
       "y": 320,
       "width": 180,
       "height": 60
@@ -357,7 +357,7 @@
       "id": "n_package_dependencies_lucide_react",
       "type": "file",
       "file": "lucide-react@1.87.0.md",
-      "x": 1600,
+      "x": 2200,
       "y": 320,
       "width": 180,
       "height": 60
@@ -366,16 +366,7 @@
       "id": "n_package_main",
       "type": "file",
       "file": "main.md",
-      "x": 1800,
-      "y": 320,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_src_main",
-      "type": "file",
-      "file": "main.tsx.md",
-      "x": 2000,
+      "x": 2400,
       "y": 320,
       "width": 180,
       "height": 60
@@ -384,8 +375,8 @@
       "id": "n_package_name",
       "type": "file",
       "file": "name_2.md",
-      "x": 2200,
-      "y": 320,
+      "x": 1200,
+      "y": 400,
       "width": 180,
       "height": 60
     },
@@ -393,8 +384,8 @@
       "id": "n_package",
       "type": "file",
       "file": "package.json.md",
-      "x": 2400,
-      "y": 320,
+      "x": 1400,
+      "y": 400,
       "width": 180,
       "height": 60
     },
@@ -402,8 +393,8 @@
       "id": "n_electron_preload",
       "type": "file",
       "file": "preload.cjs.md",
-      "x": 2600,
-      "y": 320,
+      "x": 1600,
+      "y": 400,
       "width": 180,
       "height": 60
     },
@@ -411,7 +402,7 @@
       "id": "n_package_scripts_preview",
       "type": "file",
       "file": "preview.md",
-      "x": 1200,
+      "x": 1800,
       "y": 400,
       "width": 180,
       "height": 60
@@ -420,7 +411,7 @@
       "id": "n_package_private",
       "type": "file",
       "file": "private.md",
-      "x": 1400,
+      "x": 2000,
       "y": 400,
       "width": 180,
       "height": 60
@@ -429,7 +420,7 @@
       "id": "n_ref_react_dom",
       "type": "file",
       "file": "react-dom.md",
-      "x": 1600,
+      "x": 2200,
       "y": 400,
       "width": 180,
       "height": 60
@@ -438,7 +429,7 @@
       "id": "n_package_dependencies_react_dom",
       "type": "file",
       "file": "react-dom@19.3.1.md",
-      "x": 1800,
+      "x": 2400,
       "y": 400,
       "width": 180,
       "height": 60
@@ -447,8 +438,8 @@
       "id": "n_package_dependencies_react",
       "type": "file",
       "file": "react@19.3.1.md",
-      "x": 2000,
-      "y": 400,
+      "x": 1200,
+      "y": 480,
       "width": 180,
       "height": 60
     },
@@ -456,17 +447,8 @@
       "id": "n_package_scripts",
       "type": "file",
       "file": "scripts.md",
-      "x": 2200,
-      "y": 400,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_src_index",
-      "type": "file",
-      "file": "src_index.md",
-      "x": 2400,
-      "y": 400,
+      "x": 1400,
+      "y": 480,
       "width": 180,
       "height": 60
     },
@@ -474,8 +456,8 @@
       "id": "n_ref_tailwindcss",
       "type": "file",
       "file": "tailwindcss.md",
-      "x": 2600,
-      "y": 400,
+      "x": 1600,
+      "y": 480,
       "width": 180,
       "height": 60
     },
@@ -483,7 +465,7 @@
       "id": "n_package_devdependencies_tailwindcss",
       "type": "file",
       "file": "tailwindcss@4.3.5.md",
-      "x": 1200,
+      "x": 1800,
       "y": 480,
       "width": 180,
       "height": 60
@@ -492,7 +474,7 @@
       "id": "n_package_scripts_test_release",
       "type": "file",
       "file": "testrelease.md",
-      "x": 1400,
+      "x": 2000,
       "y": 480,
       "width": 180,
       "height": 60
@@ -501,7 +483,7 @@
       "id": "n_package_type",
       "type": "file",
       "file": "type.md",
-      "x": 1600,
+      "x": 2200,
       "y": 480,
       "width": 180,
       "height": 60
@@ -510,7 +492,7 @@
       "id": "n_ref_typescript",
       "type": "file",
       "file": "typescript.md",
-      "x": 1800,
+      "x": 2400,
       "y": 480,
       "width": 180,
       "height": 60
@@ -519,8 +501,8 @@
       "id": "n_package_devdependencies_typescript",
       "type": "file",
       "file": "typescript@7.0.2.md",
-      "x": 2000,
-      "y": 480,
+      "x": 1200,
+      "y": 560,
       "width": 180,
       "height": 60
     },
@@ -528,8 +510,8 @@
       "id": "n_package_version",
       "type": "file",
       "file": "version.md",
-      "x": 2200,
-      "y": 480,
+      "x": 1400,
+      "y": 560,
       "width": 180,
       "height": 60
     },
@@ -537,8 +519,8 @@
       "id": "n_ref_vite",
       "type": "file",
       "file": "vite.md",
-      "x": 2400,
-      "y": 480,
+      "x": 1600,
+      "y": 560,
       "width": 180,
       "height": 60
     },
@@ -546,8 +528,8 @@
       "id": "n_vite_config",
       "type": "file",
       "file": "vite.config.ts.md",
-      "x": 2600,
-      "y": 480,
+      "x": 1800,
+      "y": 560,
       "width": 180,
       "height": 60
     },
@@ -555,7 +537,7 @@
       "id": "n_package_devdependencies_vite",
       "type": "file",
       "file": "vite@8.4.1.md",
-      "x": 1200,
+      "x": 2000,
       "y": 560,
       "width": 180,
       "height": 60
@@ -564,7 +546,7 @@
       "id": "n_electron_preload_contextbridge_ipcrenderer",
       "type": "file",
       "file": "{ contextBridge, ipcRenderer }.md",
-      "x": 1400,
+      "x": 2200,
       "y": 560,
       "width": 180,
       "height": 60
@@ -573,7 +555,7 @@
       "id": "g2",
       "type": "group",
       "label": "Community 2",
-      "x": 3020,
+      "x": 2800,
       "y": 0,
       "width": 1320,
       "height": 720,
@@ -583,7 +565,7 @@
       "id": "n_package_nsis_allowtochangeinstallationdirectory",
       "type": "file",
       "file": "allowToChangeInstallationDirectory.md",
-      "x": 3040,
+      "x": 2820,
       "y": 80,
       "width": 180,
       "height": 60
@@ -592,7 +574,7 @@
       "id": "n_package_build_appid",
       "type": "file",
       "file": "appId.md",
-      "x": 3240,
+      "x": 3020,
       "y": 80,
       "width": 180,
       "height": 60
@@ -601,7 +583,7 @@
       "id": "n_package_deb_artifactname",
       "type": "file",
       "file": "artifactName.md",
-      "x": 3440,
+      "x": 3220,
       "y": 80,
       "width": 180,
       "height": 60
@@ -610,7 +592,7 @@
       "id": "n_package_dmg_artifactname",
       "type": "file",
       "file": "artifactName_1.md",
-      "x": 3640,
+      "x": 3420,
       "y": 80,
       "width": 180,
       "height": 60
@@ -619,7 +601,7 @@
       "id": "n_package_linux_artifactname",
       "type": "file",
       "file": "artifactName_2.md",
-      "x": 3840,
+      "x": 3620,
       "y": 80,
       "width": 180,
       "height": 60
@@ -628,7 +610,7 @@
       "id": "n_package_mac_artifactname",
       "type": "file",
       "file": "artifactName_3.md",
-      "x": 4040,
+      "x": 3820,
       "y": 80,
       "width": 180,
       "height": 60
@@ -637,7 +619,7 @@
       "id": "n_package_nsis_artifactname",
       "type": "file",
       "file": "artifactName_4.md",
-      "x": 3040,
+      "x": 2820,
       "y": 160,
       "width": 180,
       "height": 60
@@ -646,7 +628,7 @@
       "id": "n_package_rpm_artifactname",
       "type": "file",
       "file": "artifactName_5.md",
-      "x": 3240,
+      "x": 3020,
       "y": 160,
       "width": 180,
       "height": 60
@@ -655,7 +637,7 @@
       "id": "n_package_build",
       "type": "file",
       "file": "build_2.md",
-      "x": 3440,
+      "x": 3220,
       "y": 160,
       "width": 180,
       "height": 60
@@ -664,7 +646,7 @@
       "id": "n_package_linux_category",
       "type": "file",
       "file": "category.md",
-      "x": 3640,
+      "x": 3420,
       "y": 160,
       "width": 180,
       "height": 60
@@ -673,7 +655,7 @@
       "id": "n_package_mac_category",
       "type": "file",
       "file": "category_1.md",
-      "x": 3840,
+      "x": 3620,
       "y": 160,
       "width": 180,
       "height": 60
@@ -682,7 +664,7 @@
       "id": "n_package_nsis_createdesktopshortcut",
       "type": "file",
       "file": "createDesktopShortcut.md",
-      "x": 4040,
+      "x": 3820,
       "y": 160,
       "width": 180,
       "height": 60
@@ -691,7 +673,7 @@
       "id": "n_package_build_deb",
       "type": "file",
       "file": "deb.md",
-      "x": 3040,
+      "x": 2820,
       "y": 240,
       "width": 180,
       "height": 60
@@ -700,7 +682,7 @@
       "id": "n_package_build_directories",
       "type": "file",
       "file": "directories.md",
-      "x": 3240,
+      "x": 3020,
       "y": 240,
       "width": 180,
       "height": 60
@@ -709,7 +691,7 @@
       "id": "n_package_build_dmg",
       "type": "file",
       "file": "dmg.md",
-      "x": 3440,
+      "x": 3220,
       "y": 240,
       "width": 180,
       "height": 60
@@ -718,7 +700,7 @@
       "id": "n_package_build_files",
       "type": "file",
       "file": "files.md",
-      "x": 3640,
+      "x": 3420,
       "y": 240,
       "width": 180,
       "height": 60
@@ -727,7 +709,7 @@
       "id": "n_package_build_icon",
       "type": "file",
       "file": "icon.md",
-      "x": 3840,
+      "x": 3620,
       "y": 240,
       "width": 180,
       "height": 60
@@ -736,7 +718,7 @@
       "id": "n_package_build_linux",
       "type": "file",
       "file": "linux.md",
-      "x": 4040,
+      "x": 3820,
       "y": 240,
       "width": 180,
       "height": 60
@@ -745,7 +727,7 @@
       "id": "n_package_build_mac",
       "type": "file",
       "file": "mac.md",
-      "x": 3040,
+      "x": 2820,
       "y": 320,
       "width": 180,
       "height": 60
@@ -754,7 +736,7 @@
       "id": "n_package_linux_maintainer",
       "type": "file",
       "file": "maintainer.md",
-      "x": 3240,
+      "x": 3020,
       "y": 320,
       "width": 180,
       "height": 60
@@ -763,7 +745,7 @@
       "id": "n_package_build_nsis",
       "type": "file",
       "file": "nsis.md",
-      "x": 3440,
+      "x": 3220,
       "y": 320,
       "width": 180,
       "height": 60
@@ -772,7 +754,7 @@
       "id": "n_package_nsis_oneclick",
       "type": "file",
       "file": "oneClick.md",
-      "x": 3640,
+      "x": 3420,
       "y": 320,
       "width": 180,
       "height": 60
@@ -781,7 +763,7 @@
       "id": "n_package_directories_output",
       "type": "file",
       "file": "output.md",
-      "x": 3840,
+      "x": 3620,
       "y": 320,
       "width": 180,
       "height": 60
@@ -790,7 +772,7 @@
       "id": "n_package_build_productname",
       "type": "file",
       "file": "productName.md",
-      "x": 4040,
+      "x": 3820,
       "y": 320,
       "width": 180,
       "height": 60
@@ -799,7 +781,7 @@
       "id": "n_package_build_publish",
       "type": "file",
       "file": "publish.md",
-      "x": 3040,
+      "x": 2820,
       "y": 400,
       "width": 180,
       "height": 60
@@ -808,7 +790,7 @@
       "id": "n_package_build_rpm",
       "type": "file",
       "file": "rpm.md",
-      "x": 3240,
+      "x": 3020,
       "y": 400,
       "width": 180,
       "height": 60
@@ -817,7 +799,7 @@
       "id": "n_package_linux_synopsis",
       "type": "file",
       "file": "synopsis.md",
-      "x": 3440,
+      "x": 3220,
       "y": 400,
       "width": 180,
       "height": 60
@@ -826,7 +808,7 @@
       "id": "n_package_linux_target",
       "type": "file",
       "file": "target.md",
-      "x": 3640,
+      "x": 3420,
       "y": 400,
       "width": 180,
       "height": 60
@@ -835,7 +817,7 @@
       "id": "n_package_mac_target",
       "type": "file",
       "file": "target_1.md",
-      "x": 3840,
+      "x": 3620,
       "y": 400,
       "width": 180,
       "height": 60
@@ -844,7 +826,7 @@
       "id": "n_package_win_target",
       "type": "file",
       "file": "target_2.md",
-      "x": 4040,
+      "x": 3820,
       "y": 400,
       "width": 180,
       "height": 60
@@ -853,7 +835,7 @@
       "id": "n_package_build_win",
       "type": "file",
       "file": "win.md",
-      "x": 3040,
+      "x": 2820,
       "y": 480,
       "width": 180,
       "height": 60
@@ -862,7 +844,7 @@
       "id": "g3",
       "type": "group",
       "label": "Community 3",
-      "x": 4420,
+      "x": 4640,
       "y": 0,
       "width": 1980,
       "height": 1020,
@@ -872,7 +854,7 @@
       "id": "n_src_screens_activity_activity",
       "type": "file",
       "file": "Activity().md",
-      "x": 4440,
+      "x": 4660,
       "y": 80,
       "width": 180,
       "height": 60
@@ -881,7 +863,7 @@
       "id": "n_src_screens_activity",
       "type": "file",
       "file": "Activity.tsx.md",
-      "x": 4640,
+      "x": 4860,
       "y": 80,
       "width": 180,
       "height": 60
@@ -890,7 +872,7 @@
       "id": "n_src_data_agent",
       "type": "file",
       "file": "Agent.md",
-      "x": 4840,
+      "x": 5060,
       "y": 80,
       "width": 180,
       "height": 60
@@ -899,7 +881,7 @@
       "id": "n_src_ui_agentdot",
       "type": "file",
       "file": "AgentDot().md",
-      "x": 5040,
+      "x": 5260,
       "y": 80,
       "width": 180,
       "height": 60
@@ -908,7 +890,7 @@
       "id": "n_src_ui_agentstack",
       "type": "file",
       "file": "AgentStack().md",
-      "x": 5240,
+      "x": 5460,
       "y": 80,
       "width": 180,
       "height": 60
@@ -917,7 +899,7 @@
       "id": "n_src_screens_connections_aiproviderssummary",
       "type": "file",
       "file": "AiProvidersSummary().md",
-      "x": 5440,
+      "x": 5660,
       "y": 80,
       "width": 180,
       "height": 60
@@ -926,7 +908,7 @@
       "id": "n_src_app_app",
       "type": "file",
       "file": "App().md",
-      "x": 5640,
+      "x": 5860,
       "y": 80,
       "width": 180,
       "height": 60
@@ -935,7 +917,7 @@
       "id": "n_src_app",
       "type": "file",
       "file": "App.tsx.md",
-      "x": 5840,
+      "x": 6060,
       "y": 80,
       "width": 180,
       "height": 60
@@ -944,7 +926,7 @@
       "id": "n_src_screens_approvals_approvals",
       "type": "file",
       "file": "Approvals().md",
-      "x": 6040,
+      "x": 6260,
       "y": 80,
       "width": 180,
       "height": 60
@@ -953,7 +935,7 @@
       "id": "n_src_screens_approvals",
       "type": "file",
       "file": "Approvals.tsx.md",
-      "x": 4440,
+      "x": 4660,
       "y": 160,
       "width": 180,
       "height": 60
@@ -962,7 +944,7 @@
       "id": "n_src_screens_team_boteditor",
       "type": "file",
       "file": "BotEditor().md",
-      "x": 4640,
+      "x": 4860,
       "y": 160,
       "width": 180,
       "height": 60
@@ -971,7 +953,7 @@
       "id": "n_src_ui_btn",
       "type": "file",
       "file": "Btn().md",
-      "x": 4840,
+      "x": 5060,
       "y": 160,
       "width": 180,
       "height": 60
@@ -980,7 +962,7 @@
       "id": "n_src_ui_btnprops",
       "type": "file",
       "file": "BtnProps.md",
-      "x": 5040,
+      "x": 5260,
       "y": 160,
       "width": 180,
       "height": 60
@@ -989,7 +971,7 @@
       "id": "n_src_ui_chip",
       "type": "file",
       "file": "Chip().md",
-      "x": 5240,
+      "x": 5460,
       "y": 160,
       "width": 180,
       "height": 60
@@ -998,7 +980,7 @@
       "id": "n_src_screens_computer_computer",
       "type": "file",
       "file": "Computer().md",
-      "x": 5440,
+      "x": 5660,
       "y": 160,
       "width": 180,
       "height": 60
@@ -1007,7 +989,7 @@
       "id": "n_src_screens_computer",
       "type": "file",
       "file": "Computer.tsx.md",
-      "x": 5640,
+      "x": 5860,
       "y": 160,
       "width": 180,
       "height": 60
@@ -1016,7 +998,7 @@
       "id": "n_src_screens_connections_connectyourai",
       "type": "file",
       "file": "ConnectYourAI().md",
-      "x": 5840,
+      "x": 6060,
       "y": 160,
       "width": 180,
       "height": 60
@@ -1025,7 +1007,7 @@
       "id": "n_src_screens_connections_connections",
       "type": "file",
       "file": "Connections().md",
-      "x": 6040,
+      "x": 6260,
       "y": 160,
       "width": 180,
       "height": 60
@@ -1034,7 +1016,7 @@
       "id": "n_src_screens_connections",
       "type": "file",
       "file": "Connections.tsx.md",
-      "x": 4440,
+      "x": 4660,
       "y": 240,
       "width": 180,
       "height": 60
@@ -1043,7 +1025,7 @@
       "id": "n_src_screens_activity_decision",
       "type": "file",
       "file": "DECISION.md",
-      "x": 4640,
+      "x": 4860,
       "y": 240,
       "width": 180,
       "height": 60
@@ -1052,7 +1034,7 @@
       "id": "n_src_shell_deletebotdialog",
       "type": "file",
       "file": "DeleteBotDialog().md",
-      "x": 4840,
+      "x": 5060,
       "y": 240,
       "width": 180,
       "height": 60
@@ -1061,7 +1043,7 @@
       "id": "n_src_ui_dot",
       "type": "file",
       "file": "Dot().md",
-      "x": 5040,
+      "x": 5260,
       "y": 240,
       "width": 180,
       "height": 60
@@ -1070,7 +1052,7 @@
       "id": "n_src_ui_empty",
       "type": "file",
       "file": "Empty().md",
-      "x": 5240,
+      "x": 5460,
       "y": 240,
       "width": 180,
       "height": 60
@@ -1079,7 +1061,16 @@
       "id": "n_src_screens_activity_filters",
       "type": "file",
       "file": "FILTERS.md",
-      "x": 5440,
+      "x": 5660,
+      "y": 240,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_src_screens_welcome_float",
+      "type": "file",
+      "file": "FLOAT.md",
+      "x": 5860,
       "y": 240,
       "width": 180,
       "height": 60
@@ -1088,7 +1079,7 @@
       "id": "n_src_data_goals",
       "type": "file",
       "file": "GOALS.md",
-      "x": 5640,
+      "x": 6060,
       "y": 240,
       "width": 180,
       "height": 60
@@ -1097,7 +1088,7 @@
       "id": "n_src_data_hues",
       "type": "file",
       "file": "HUES.md",
-      "x": 5840,
+      "x": 6260,
       "y": 240,
       "width": 180,
       "height": 60
@@ -1106,8 +1097,8 @@
       "id": "n_src_screens_home_home",
       "type": "file",
       "file": "Home().md",
-      "x": 6040,
-      "y": 240,
+      "x": 4660,
+      "y": 320,
       "width": 180,
       "height": 60
     },
@@ -1115,7 +1106,7 @@
       "id": "n_src_screens_home",
       "type": "file",
       "file": "Home.tsx.md",
-      "x": 4440,
+      "x": 4860,
       "y": 320,
       "width": 180,
       "height": 60
@@ -1124,7 +1115,7 @@
       "id": "n_src_data_hue",
       "type": "file",
       "file": "Hue.md",
-      "x": 4640,
+      "x": 5060,
       "y": 320,
       "width": 180,
       "height": 60
@@ -1133,7 +1124,7 @@
       "id": "n_src_ui_iconbtn",
       "type": "file",
       "file": "IconBtn().md",
-      "x": 4840,
+      "x": 5260,
       "y": 320,
       "width": 180,
       "height": 60
@@ -1142,7 +1133,7 @@
       "id": "n_src_ui_logo",
       "type": "file",
       "file": "Logo().md",
-      "x": 5040,
+      "x": 5460,
       "y": 320,
       "width": 180,
       "height": 60
@@ -1151,7 +1142,7 @@
       "id": "n_src_screens_memory_memory",
       "type": "file",
       "file": "Memory().md",
-      "x": 5240,
+      "x": 5660,
       "y": 320,
       "width": 180,
       "height": 60
@@ -1160,7 +1151,7 @@
       "id": "n_src_screens_memory",
       "type": "file",
       "file": "Memory.tsx.md",
-      "x": 5440,
+      "x": 5860,
       "y": 320,
       "width": 180,
       "height": 60
@@ -1169,7 +1160,7 @@
       "id": "n_src_shell_mobilebar",
       "type": "file",
       "file": "MobileBar().md",
-      "x": 5640,
+      "x": 6060,
       "y": 320,
       "width": 180,
       "height": 60
@@ -1178,7 +1169,7 @@
       "id": "n_src_screens_models_models",
       "type": "file",
       "file": "Models().md",
-      "x": 5840,
+      "x": 6260,
       "y": 320,
       "width": 180,
       "height": 60
@@ -1187,8 +1178,8 @@
       "id": "n_src_screens_models",
       "type": "file",
       "file": "Models.tsx.md",
-      "x": 6040,
-      "y": 320,
+      "x": 4660,
+      "y": 400,
       "width": 180,
       "height": 60
     },
@@ -1196,7 +1187,7 @@
       "id": "n_src_shell_nav",
       "type": "file",
       "file": "NAV.md",
-      "x": 4440,
+      "x": 4860,
       "y": 400,
       "width": 180,
       "height": 60
@@ -1205,7 +1196,7 @@
       "id": "n_src_data_projects",
       "type": "file",
       "file": "PROJECTS.md",
-      "x": 4640,
+      "x": 5060,
       "y": 400,
       "width": 180,
       "height": 60
@@ -1214,7 +1205,7 @@
       "id": "n_src_screens_models_provider_hue",
       "type": "file",
       "file": "PROVIDER_HUE.md",
-      "x": 4840,
+      "x": 5260,
       "y": 400,
       "width": 180,
       "height": 60
@@ -1223,7 +1214,7 @@
       "id": "n_src_ui_page",
       "type": "file",
       "file": "Page().md",
-      "x": 5040,
+      "x": 5460,
       "y": 400,
       "width": 180,
       "height": 60
@@ -1232,7 +1223,7 @@
       "id": "n_src_shell_pausedbanner",
       "type": "file",
       "file": "PausedBanner().md",
-      "x": 5240,
+      "x": 5660,
       "y": 400,
       "width": 180,
       "height": 60
@@ -1241,7 +1232,7 @@
       "id": "n_src_ui_progress",
       "type": "file",
       "file": "Progress().md",
-      "x": 5440,
+      "x": 5860,
       "y": 400,
       "width": 180,
       "height": 60
@@ -1250,7 +1241,7 @@
       "id": "n_src_screens_projects_projects",
       "type": "file",
       "file": "Projects().md",
-      "x": 5640,
+      "x": 6060,
       "y": 400,
       "width": 180,
       "height": 60
@@ -1259,7 +1250,7 @@
       "id": "n_src_screens_projects",
       "type": "file",
       "file": "Projects.tsx.md",
-      "x": 5840,
+      "x": 6260,
       "y": 400,
       "width": 180,
       "height": 60
@@ -1268,16 +1259,7 @@
       "id": "n_src_screens_models_providerkeydialog",
       "type": "file",
       "file": "ProviderKeyDialog().md",
-      "x": 6040,
-      "y": 400,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_src_data_routines",
-      "type": "file",
-      "file": "ROUTINES.md",
-      "x": 4440,
+      "x": 4660,
       "y": 480,
       "width": 180,
       "height": 60
@@ -1286,25 +1268,7 @@
       "id": "n_src_screens_approvals_rules",
       "type": "file",
       "file": "RULES.md",
-      "x": 4640,
-      "y": 480,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_src_screens_routines_routines",
-      "type": "file",
-      "file": "Routines().md",
-      "x": 4840,
-      "y": 480,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_src_screens_routines",
-      "type": "file",
-      "file": "Routines.tsx.md",
-      "x": 5040,
+      "x": 4860,
       "y": 480,
       "width": 180,
       "height": 60
@@ -1313,7 +1277,7 @@
       "id": "n_src_screens_memory_scopes",
       "type": "file",
       "file": "SCOPES.md",
-      "x": 5240,
+      "x": 5060,
       "y": 480,
       "width": 180,
       "height": 60
@@ -1322,7 +1286,7 @@
       "id": "n_src_app_screens",
       "type": "file",
       "file": "SCREENS.md",
-      "x": 5440,
+      "x": 5260,
       "y": 480,
       "width": 180,
       "height": 60
@@ -1331,7 +1295,7 @@
       "id": "n_src_ui_state_style",
       "type": "file",
       "file": "STATE_STYLE.md",
-      "x": 5640,
+      "x": 5460,
       "y": 480,
       "width": 180,
       "height": 60
@@ -1340,7 +1304,7 @@
       "id": "n_src_screens_computer_steps",
       "type": "file",
       "file": "STEPS_2.md",
-      "x": 5840,
+      "x": 5660,
       "y": 480,
       "width": 180,
       "height": 60
@@ -1349,7 +1313,7 @@
       "id": "n_src_ui_section",
       "type": "file",
       "file": "Section().md",
-      "x": 6040,
+      "x": 5860,
       "y": 480,
       "width": 180,
       "height": 60
@@ -1358,8 +1322,8 @@
       "id": "n_src_shell",
       "type": "file",
       "file": "Shell.tsx.md",
-      "x": 4440,
-      "y": 560,
+      "x": 6060,
+      "y": 480,
       "width": 180,
       "height": 60
     },
@@ -1367,8 +1331,8 @@
       "id": "n_src_shell_sidebar",
       "type": "file",
       "file": "Sidebar().md",
-      "x": 4640,
-      "y": 560,
+      "x": 6260,
+      "y": 480,
       "width": 180,
       "height": 60
     },
@@ -1376,7 +1340,7 @@
       "id": "n_src_ui_statebadge",
       "type": "file",
       "file": "StateBadge().md",
-      "x": 4840,
+      "x": 4660,
       "y": 560,
       "width": 180,
       "height": 60
@@ -1385,7 +1349,16 @@
       "id": "n_src_shell_stopalldialog",
       "type": "file",
       "file": "StopAllDialog().md",
-      "x": 5040,
+      "x": 4860,
+      "y": 560,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_src_data_tasks",
+      "type": "file",
+      "file": "TASKS.md",
+      "x": 5060,
       "y": 560,
       "width": 180,
       "height": 60
@@ -1394,7 +1367,7 @@
       "id": "n_src_screens_team_templates",
       "type": "file",
       "file": "TEMPLATES.md",
-      "x": 5240,
+      "x": 5260,
       "y": 560,
       "width": 180,
       "height": 60
@@ -1403,7 +1376,7 @@
       "id": "n_src_data_taskstate",
       "type": "file",
       "file": "TaskState.md",
-      "x": 5440,
+      "x": 5460,
       "y": 560,
       "width": 180,
       "height": 60
@@ -1412,7 +1385,7 @@
       "id": "n_src_screens_team_team",
       "type": "file",
       "file": "Team().md",
-      "x": 5640,
+      "x": 5660,
       "y": 560,
       "width": 180,
       "height": 60
@@ -1421,7 +1394,7 @@
       "id": "n_src_screens_team",
       "type": "file",
       "file": "Team.tsx.md",
-      "x": 5840,
+      "x": 5860,
       "y": 560,
       "width": 180,
       "height": 60
@@ -1430,7 +1403,7 @@
       "id": "n_src_ui_toggle",
       "type": "file",
       "file": "Toggle().md",
-      "x": 6040,
+      "x": 6060,
       "y": 560,
       "width": 180,
       "height": 60
@@ -1439,8 +1412,8 @@
       "id": "n_src_shell_usermenu",
       "type": "file",
       "file": "UserMenu().md",
-      "x": 4440,
-      "y": 640,
+      "x": 6260,
+      "y": 560,
       "width": 180,
       "height": 60
     },
@@ -1448,7 +1421,7 @@
       "id": "n_src_shell_voicebar",
       "type": "file",
       "file": "VoiceBar().md",
-      "x": 4640,
+      "x": 4660,
       "y": 640,
       "width": 180,
       "height": 60
@@ -1457,7 +1430,16 @@
       "id": "n_src_screens_welcome_welcome",
       "type": "file",
       "file": "Welcome().md",
-      "x": 4840,
+      "x": 4860,
+      "y": 640,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_src_screens_welcome",
+      "type": "file",
+      "file": "Welcome.tsx.md",
+      "x": 5060,
       "y": 640,
       "width": 180,
       "height": 60
@@ -1466,7 +1448,7 @@
       "id": "n_src_data_agent_0608c4054662",
       "type": "file",
       "file": "agent().md",
-      "x": 5040,
+      "x": 5260,
       "y": 640,
       "width": 180,
       "height": 60
@@ -1475,7 +1457,7 @@
       "id": "n_src_store_go",
       "type": "file",
       "file": "go().md",
-      "x": 5240,
+      "x": 5460,
       "y": 640,
       "width": 180,
       "height": 60
@@ -1484,7 +1466,7 @@
       "id": "n_src_screens_home_greeting",
       "type": "file",
       "file": "greeting().md",
-      "x": 5440,
+      "x": 5660,
       "y": 640,
       "width": 180,
       "height": 60
@@ -1493,7 +1475,16 @@
       "id": "n_ref_lucide_react",
       "type": "file",
       "file": "lucide-react.md",
-      "x": 5640,
+      "x": 5860,
+      "y": 640,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_src_main",
+      "type": "file",
+      "file": "main.tsx.md",
+      "x": 6060,
       "y": 640,
       "width": 180,
       "height": 60
@@ -1502,8 +1493,17 @@
       "id": "n_ref_react",
       "type": "file",
       "file": "react.md",
-      "x": 5840,
+      "x": 6260,
       "y": 640,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_src_index",
+      "type": "file",
+      "file": "src_index.md",
+      "x": 4660,
+      "y": 720,
       "width": 180,
       "height": 60
     },
@@ -1511,8 +1511,8 @@
       "id": "n_src_ui",
       "type": "file",
       "file": "ui.tsx.md",
-      "x": 6040,
-      "y": 640,
+      "x": 4860,
+      "y": 720,
       "width": 180,
       "height": 60
     },
@@ -1520,7 +1520,16 @@
       "id": "n_src_store_useapp",
       "type": "file",
       "file": "useApp().md",
-      "x": 4440,
+      "x": 5060,
+      "y": 720,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_src_store_useroute",
+      "type": "file",
+      "file": "useRoute().md",
+      "x": 5260,
       "y": 720,
       "width": 180,
       "height": 60
@@ -1529,17 +1538,17 @@
       "id": "g4",
       "type": "group",
       "label": "Community 4",
-      "x": 6480,
+      "x": 6700,
       "y": 0,
-      "width": 1540,
-      "height": 820,
+      "width": 1980,
+      "height": 1020,
       "color": "5"
     },
     {
       "id": "n_src_data_agents",
       "type": "file",
       "file": "AGENTS.md",
-      "x": 6500,
+      "x": 6720,
       "y": 80,
       "width": 180,
       "height": 60
@@ -1548,7 +1557,7 @@
       "id": "n_src_data_approvals",
       "type": "file",
       "file": "APPROVALS.md",
-      "x": 6700,
+      "x": 6920,
       "y": 80,
       "width": 180,
       "height": 60
@@ -1557,7 +1566,16 @@
       "id": "n_src_store_aicontroller",
       "type": "file",
       "file": "AiController.md",
-      "x": 6900,
+      "x": 7120,
+      "y": 80,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_src_ai_aiprovidersstate",
+      "type": "file",
+      "file": "AiProvidersState.md",
+      "x": 7320,
       "y": 80,
       "width": 180,
       "height": 60
@@ -1566,7 +1584,7 @@
       "id": "n_src_store_appctx",
       "type": "file",
       "file": "AppCtx.md",
-      "x": 7100,
+      "x": 7520,
       "y": 80,
       "width": 180,
       "height": 60
@@ -1575,7 +1593,7 @@
       "id": "n_src_store_appstate",
       "type": "file",
       "file": "AppState.md",
-      "x": 7300,
+      "x": 7720,
       "y": 80,
       "width": 180,
       "height": 60
@@ -1584,7 +1602,7 @@
       "id": "n_src_data_approval",
       "type": "file",
       "file": "Approval.md",
-      "x": 7500,
+      "x": 7920,
       "y": 80,
       "width": 180,
       "height": 60
@@ -1593,8 +1611,44 @@
       "id": "n_src_data_connections",
       "type": "file",
       "file": "CONNECTIONS.md",
-      "x": 7700,
+      "x": 8120,
       "y": 80,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_src_screens_chat_chat",
+      "type": "file",
+      "file": "Chat().md",
+      "x": 8320,
+      "y": 80,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_src_screens_chat",
+      "type": "file",
+      "file": "Chat.tsx.md",
+      "x": 6720,
+      "y": 160,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_src_ai_chatmessageparam",
+      "type": "file",
+      "file": "ChatMessageParam.md",
+      "x": 6920,
+      "y": 160,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_src_ai_chatreply",
+      "type": "file",
+      "file": "ChatReply.md",
+      "x": 7120,
+      "y": 160,
       "width": 180,
       "height": 60
     },
@@ -1602,7 +1656,25 @@
       "id": "n_src_data_connection",
       "type": "file",
       "file": "Connection.md",
-      "x": 6500,
+      "x": 7320,
+      "y": 160,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_src_screens_chat_contextpanel",
+      "type": "file",
+      "file": "ContextPanel().md",
+      "x": 7520,
+      "y": 160,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_src_ai_desktopaiapi",
+      "type": "file",
+      "file": "DesktopAiApi.md",
+      "x": 7720,
       "y": 160,
       "width": 180,
       "height": 60
@@ -1611,7 +1683,7 @@
       "id": "n_src_data_events",
       "type": "file",
       "file": "EVENTS.md",
-      "x": 6700,
+      "x": 7920,
       "y": 160,
       "width": 180,
       "height": 60
@@ -1620,16 +1692,16 @@
       "id": "n_src_data_event",
       "type": "file",
       "file": "Event.md",
-      "x": 6900,
+      "x": 8120,
       "y": 160,
       "width": 180,
       "height": 60
     },
     {
-      "id": "n_src_screens_welcome_float",
+      "id": "n_src_ai_fallback_state",
       "type": "file",
-      "file": "FLOAT.md",
-      "x": 7100,
+      "file": "FALLBACK_STATE.md",
+      "x": 8320,
       "y": 160,
       "width": 180,
       "height": 60
@@ -1638,8 +1710,8 @@
       "id": "n_src_data_goal",
       "type": "file",
       "file": "Goal.md",
-      "x": 7300,
-      "y": 160,
+      "x": 6720,
+      "y": 240,
       "width": 180,
       "height": 60
     },
@@ -1647,8 +1719,8 @@
       "id": "n_src_data_job_sizes",
       "type": "file",
       "file": "JOB_SIZES.md",
-      "x": 7500,
-      "y": 160,
+      "x": 6920,
+      "y": 240,
       "width": 180,
       "height": 60
     },
@@ -1656,8 +1728,8 @@
       "id": "n_src_data_jobsize",
       "type": "file",
       "file": "JobSize.md",
-      "x": 7700,
-      "y": 160,
+      "x": 7120,
+      "y": 240,
       "width": 180,
       "height": 60
     },
@@ -1665,7 +1737,7 @@
       "id": "n_src_store_languages",
       "type": "file",
       "file": "LANGUAGES.md",
-      "x": 6500,
+      "x": 7320,
       "y": 240,
       "width": 180,
       "height": 60
@@ -1674,7 +1746,16 @@
       "id": "n_src_data_memories",
       "type": "file",
       "file": "MEMORIES.md",
-      "x": 6700,
+      "x": 7520,
+      "y": 240,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_src_data_models",
+      "type": "file",
+      "file": "MODELS.md",
+      "x": 7720,
       "y": 240,
       "width": 180,
       "height": 60
@@ -1683,7 +1764,16 @@
       "id": "n_src_data_memory",
       "type": "file",
       "file": "Memory.md",
-      "x": 6900,
+      "x": 7920,
+      "y": 240,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_src_screens_chat_minibrowser",
+      "type": "file",
+      "file": "MiniBrowser().md",
+      "x": 8120,
       "y": 240,
       "width": 180,
       "height": 60
@@ -1692,8 +1782,26 @@
       "id": "n_src_data_model",
       "type": "file",
       "file": "Model.md",
-      "x": 7100,
+      "x": 8320,
       "y": 240,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_src_screens_chat_modelpicker",
+      "type": "file",
+      "file": "ModelPicker().md",
+      "x": 6720,
+      "y": 320,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_src_screens_chat_msg",
+      "type": "file",
+      "file": "Msg.md",
+      "x": 6920,
+      "y": 320,
       "width": 180,
       "height": 60
     },
@@ -1701,8 +1809,8 @@
       "id": "n_src_store_newbot",
       "type": "file",
       "file": "NewBot.md",
-      "x": 7300,
-      "y": 240,
+      "x": 7120,
+      "y": 320,
       "width": 180,
       "height": 60
     },
@@ -1710,8 +1818,44 @@
       "id": "n_src_data_project",
       "type": "file",
       "file": "Project.md",
-      "x": 7500,
-      "y": 240,
+      "x": 7320,
+      "y": 320,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_src_data_providerid",
+      "type": "file",
+      "file": "ProviderId.md",
+      "x": 7520,
+      "y": 320,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_src_ai_providermethod",
+      "type": "file",
+      "file": "ProviderMethod.md",
+      "x": 7720,
+      "y": 320,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_src_ai_providermodelinfo",
+      "type": "file",
+      "file": "ProviderModelInfo.md",
+      "x": 7920,
+      "y": 320,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_src_ai_providerpublicstate",
+      "type": "file",
+      "file": "ProviderPublicState.md",
+      "x": 8120,
+      "y": 320,
       "width": 180,
       "height": 60
     },
@@ -1719,8 +1863,26 @@
       "id": "n_src_data_routine",
       "type": "file",
       "file": "Routine.md",
-      "x": 7700,
-      "y": 240,
+      "x": 8320,
+      "y": 320,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_src_screens_routines_routines",
+      "type": "file",
+      "file": "Routines().md",
+      "x": 6720,
+      "y": 400,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_src_screens_routines",
+      "type": "file",
+      "file": "Routines.tsx.md",
+      "x": 6920,
+      "y": 400,
       "width": 180,
       "height": 60
     },
@@ -1728,8 +1890,8 @@
       "id": "n_src_data_shapes",
       "type": "file",
       "file": "SHAPES.md",
-      "x": 6500,
-      "y": 320,
+      "x": 7120,
+      "y": 400,
       "width": 180,
       "height": 60
     },
@@ -1737,8 +1899,17 @@
       "id": "n_src_data_state_label",
       "type": "file",
       "file": "STATE_LABEL.md",
-      "x": 6700,
-      "y": 320,
+      "x": 7320,
+      "y": 400,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_src_store_savedmsg",
+      "type": "file",
+      "file": "SavedMsg.md",
+      "x": 7520,
+      "y": 400,
       "width": 180,
       "height": 60
     },
@@ -1746,17 +1917,8 @@
       "id": "n_src_data_shape",
       "type": "file",
       "file": "Shape.md",
-      "x": 6900,
-      "y": 320,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_src_data_tasks",
-      "type": "file",
-      "file": "TASKS.md",
-      "x": 7100,
-      "y": 320,
+      "x": 7720,
+      "y": 400,
       "width": 180,
       "height": 60
     },
@@ -1764,8 +1926,8 @@
       "id": "n_src_store_tones",
       "type": "file",
       "file": "TONES.md",
-      "x": 7300,
-      "y": 320,
+      "x": 7920,
+      "y": 400,
       "width": 180,
       "height": 60
     },
@@ -1773,8 +1935,8 @@
       "id": "n_src_data_task",
       "type": "file",
       "file": "Task.md",
-      "x": 7500,
-      "y": 320,
+      "x": 8120,
+      "y": 400,
       "width": 180,
       "height": 60
     },
@@ -1782,8 +1944,8 @@
       "id": "n_src_data_thread",
       "type": "file",
       "file": "Thread.md",
-      "x": 7700,
-      "y": 320,
+      "x": 8320,
+      "y": 400,
       "width": 180,
       "height": 60
     },
@@ -1791,17 +1953,44 @@
       "id": "n_src_store_usage",
       "type": "file",
       "file": "Usage.md",
-      "x": 6500,
-      "y": 400,
+      "x": 6720,
+      "y": 480,
       "width": 180,
       "height": 60
     },
     {
-      "id": "n_src_screens_welcome",
+      "id": "n_src_ai",
       "type": "file",
-      "file": "Welcome.tsx.md",
-      "x": 6700,
-      "y": 400,
+      "file": "ai.ts.md",
+      "x": 6920,
+      "y": 480,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_src_store_appendchat",
+      "type": "file",
+      "file": "appendChat().md",
+      "x": 7120,
+      "y": 480,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_src_ai_canchat",
+      "type": "file",
+      "file": "canChat().md",
+      "x": 7320,
+      "y": 480,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_src_store_chatkey",
+      "type": "file",
+      "file": "chatKey().md",
+      "x": 7520,
+      "y": 480,
       "width": 180,
       "height": 60
     },
@@ -1809,8 +1998,98 @@
       "id": "n_src_data",
       "type": "file",
       "file": "data.ts.md",
-      "x": 6900,
-      "y": 400,
+      "x": 7720,
+      "y": 480,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_src_screens_routines_dateof",
+      "type": "file",
+      "file": "dateOf().md",
+      "x": 7920,
+      "y": 480,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_src_ai_fallbackprovider",
+      "type": "file",
+      "file": "fallbackProvider().md",
+      "x": 8120,
+      "y": 480,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_src_ai_formatipcerror",
+      "type": "file",
+      "file": "formatIpcError().md",
+      "x": 8320,
+      "y": 480,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_src_ai_isdesktopaiavailable",
+      "type": "file",
+      "file": "isDesktopAiAvailable.md",
+      "x": 6720,
+      "y": 560,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_src_ai_ismodelreadyforchat",
+      "type": "file",
+      "file": "isModelReadyForChat().md",
+      "x": 6920,
+      "y": 560,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_src_screens_chat_load",
+      "type": "file",
+      "file": "load().md",
+      "x": 7120,
+      "y": 560,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_src_data_nextrun",
+      "type": "file",
+      "file": "nextRun().md",
+      "x": 7320,
+      "y": 560,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_src_screens_routines_pad",
+      "type": "file",
+      "file": "pad().md",
+      "x": 7520,
+      "y": 560,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_src_ai_providerformodel",
+      "type": "file",
+      "file": "providerForModel().md",
+      "x": 7720,
+      "y": 560,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_src_store_readchat",
+      "type": "file",
+      "file": "readChat().md",
+      "x": 7920,
+      "y": 560,
       "width": 180,
       "height": 60
     },
@@ -1818,8 +2097,17 @@
       "id": "n_src_data_readprofiles",
       "type": "file",
       "file": "readProfiles().md",
-      "x": 7100,
-      "y": 400,
+      "x": 8120,
+      "y": 560,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_src_data_readroutines",
+      "type": "file",
+      "file": "readRoutines().md",
+      "x": 8320,
+      "y": 560,
       "width": 180,
       "height": 60
     },
@@ -1827,8 +2115,17 @@
       "id": "n_src_store_readusage",
       "type": "file",
       "file": "readUsage().md",
-      "x": 7300,
-      "y": 400,
+      "x": 6720,
+      "y": 640,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_src_screens_chat_save",
+      "type": "file",
+      "file": "save().md",
+      "x": 6920,
+      "y": 640,
       "width": 180,
       "height": 60
     },
@@ -1836,8 +2133,8 @@
       "id": "n_src_store_savepreference",
       "type": "file",
       "file": "savePreference().md",
-      "x": 7500,
-      "y": 400,
+      "x": 7120,
+      "y": 640,
       "width": 180,
       "height": 60
     },
@@ -1845,8 +2142,8 @@
       "id": "n_src_data_savedmodel",
       "type": "file",
       "file": "savedModel().md",
-      "x": 7700,
-      "y": 400,
+      "x": 7320,
+      "y": 640,
       "width": 180,
       "height": 60
     },
@@ -1854,8 +2151,8 @@
       "id": "n_src_data_savedpref",
       "type": "file",
       "file": "savedPref().md",
-      "x": 6500,
-      "y": 480,
+      "x": 7520,
+      "y": 640,
       "width": 180,
       "height": 60
     },
@@ -1863,8 +2160,8 @@
       "id": "n_src_data_savedprofiles",
       "type": "file",
       "file": "savedProfiles.md",
-      "x": 6700,
-      "y": 480,
+      "x": 7720,
+      "y": 640,
       "width": 180,
       "height": 60
     },
@@ -1872,8 +2169,44 @@
       "id": "n_src_store",
       "type": "file",
       "file": "store.ts.md",
-      "x": 6900,
-      "y": 480,
+      "x": 7920,
+      "y": 640,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_src_store_systempromptfor",
+      "type": "file",
+      "file": "systemPromptFor().md",
+      "x": 8120,
+      "y": 640,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_src_data_threadsfor",
+      "type": "file",
+      "file": "threadsFor().md",
+      "x": 8320,
+      "y": 640,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_src_screens_routines_timeof",
+      "type": "file",
+      "file": "timeOf().md",
+      "x": 6720,
+      "y": 720,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_src_store_toparams",
+      "type": "file",
+      "file": "toParams().md",
+      "x": 6920,
+      "y": 720,
       "width": 180,
       "height": 60
     },
@@ -1881,8 +2214,8 @@
       "id": "n_src_store_today",
       "type": "file",
       "file": "today().md",
-      "x": 7100,
-      "y": 480,
+      "x": 7120,
+      "y": 720,
       "width": 180,
       "height": 60
     },
@@ -1890,8 +2223,8 @@
       "id": "n_src_ai_useaiproviders",
       "type": "file",
       "file": "useAiProviders().md",
-      "x": 7300,
-      "y": 480,
+      "x": 7320,
+      "y": 720,
       "width": 180,
       "height": 60
     },
@@ -1899,17 +2232,17 @@
       "id": "n_src_store_useappstate",
       "type": "file",
       "file": "useAppState().md",
-      "x": 7500,
-      "y": 480,
+      "x": 7520,
+      "y": 720,
       "width": 180,
       "height": 60
     },
     {
-      "id": "n_src_store_useroute",
+      "id": "n_src_data_when",
       "type": "file",
-      "file": "useRoute().md",
-      "x": 7700,
-      "y": 480,
+      "file": "when().md",
+      "x": 7720,
+      "y": 720,
       "width": 180,
       "height": 60
     },
@@ -1917,8 +2250,17 @@
       "id": "n_src_store_withprofilelock",
       "type": "file",
       "file": "withProfileLock().md",
-      "x": 6500,
-      "y": 560,
+      "x": 7920,
+      "y": 720,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_src_store_writechat",
+      "type": "file",
+      "file": "writeChat().md",
+      "x": 8120,
+      "y": 720,
       "width": 180,
       "height": 60
     },
@@ -2234,7 +2576,7 @@
       "id": "g7",
       "type": "group",
       "label": "Community 7",
-      "x": 3020,
+      "x": 2800,
       "y": 1100,
       "width": 1100,
       "height": 620,
@@ -2244,7 +2586,7 @@
       "id": "n_scripts_check_specialists_assert",
       "type": "file",
       "file": "assert_3.md",
-      "x": 3040,
+      "x": 2820,
       "y": 1180,
       "width": 180,
       "height": 60
@@ -2253,7 +2595,7 @@
       "id": "n_scripts_check_specialists_button",
       "type": "file",
       "file": "button().md",
-      "x": 3240,
+      "x": 3020,
       "y": 1180,
       "width": 180,
       "height": 60
@@ -2262,7 +2604,7 @@
       "id": "n_scripts_check_specialists",
       "type": "file",
       "file": "check-specialists.cjs.md",
-      "x": 3440,
+      "x": 3220,
       "y": 1180,
       "width": 180,
       "height": 60
@@ -2271,7 +2613,7 @@
       "id": "n_scripts_check_specialists_closed",
       "type": "file",
       "file": "closed().md",
-      "x": 3640,
+      "x": 3420,
       "y": 1180,
       "width": 180,
       "height": 60
@@ -2280,7 +2622,7 @@
       "id": "n_scripts_check_specialists_concurrentcreates",
       "type": "file",
       "file": "concurrentCreates().md",
-      "x": 3840,
+      "x": 3620,
       "y": 1180,
       "width": 180,
       "height": 60
@@ -2289,7 +2631,7 @@
       "id": "n_scripts_check_specialists_damaged",
       "type": "file",
       "file": "damaged().md",
-      "x": 3040,
+      "x": 2820,
       "y": 1260,
       "width": 180,
       "height": 60
@@ -2298,7 +2640,7 @@
       "id": "n_scripts_check_specialists_dialog",
       "type": "file",
       "file": "dialog().md",
-      "x": 3240,
+      "x": 3020,
       "y": 1260,
       "width": 180,
       "height": 60
@@ -2307,7 +2649,7 @@
       "id": "n_scripts_check_specialists_drawer",
       "type": "file",
       "file": "drawer().md",
-      "x": 3440,
+      "x": 3220,
       "y": 1260,
       "width": 180,
       "height": 60
@@ -2316,7 +2658,7 @@
       "id": "n_scripts_check_specialists_failedmodel",
       "type": "file",
       "file": "failedModel().md",
-      "x": 3640,
+      "x": 3420,
       "y": 1260,
       "width": 180,
       "height": 60
@@ -2325,7 +2667,7 @@
       "id": "n_scripts_check_specialists_fs",
       "type": "file",
       "file": "fs_7.md",
-      "x": 3840,
+      "x": 3620,
       "y": 1260,
       "width": 180,
       "height": 60
@@ -2334,7 +2676,7 @@
       "id": "n_scripts_check_specialists_fullstorage",
       "type": "file",
       "file": "fullStorage().md",
-      "x": 3040,
+      "x": 2820,
       "y": 1340,
       "width": 180,
       "height": 60
@@ -2343,7 +2685,7 @@
       "id": "n_scripts_check_specialists_heading",
       "type": "file",
       "file": "heading().md",
-      "x": 3240,
+      "x": 3020,
       "y": 1340,
       "width": 180,
       "height": 60
@@ -2352,7 +2694,7 @@
       "id": "n_scripts_check_specialists_invalidmodels",
       "type": "file",
       "file": "invalidModels().md",
-      "x": 3440,
+      "x": 3220,
       "y": 1340,
       "width": 180,
       "height": 60
@@ -2361,7 +2703,7 @@
       "id": "n_scripts_check_specialists_journey",
       "type": "file",
       "file": "journey().md",
-      "x": 3640,
+      "x": 3420,
       "y": 1340,
       "width": 180,
       "height": 60
@@ -2370,7 +2712,7 @@
       "id": "n_scripts_check_specialists_legacymodel",
       "type": "file",
       "file": "legacyModel().md",
-      "x": 3840,
+      "x": 3620,
       "y": 1340,
       "width": 180,
       "height": 60
@@ -2379,7 +2721,7 @@
       "id": "n_scripts_check_specialists_navigate",
       "type": "file",
       "file": "navigate().md",
-      "x": 3040,
+      "x": 2820,
       "y": 1420,
       "width": 180,
       "height": 60
@@ -2388,7 +2730,7 @@
       "id": "n_scripts_check_specialists_overlappingedit",
       "type": "file",
       "file": "overlappingEdit().md",
-      "x": 3240,
+      "x": 3020,
       "y": 1420,
       "width": 180,
       "height": 60
@@ -2397,7 +2739,7 @@
       "id": "n_scripts_check_specialists_profilereads",
       "type": "file",
       "file": "profileReads().md",
-      "x": 3440,
+      "x": 3220,
       "y": 1420,
       "width": 180,
       "height": 60
@@ -2406,7 +2748,7 @@
       "id": "n_scripts_check_specialists_raw",
       "type": "file",
       "file": "raw().md",
-      "x": 3640,
+      "x": 3420,
       "y": 1420,
       "width": 180,
       "height": 60
@@ -2415,7 +2757,7 @@
       "id": "n_scripts_check_specialists_run",
       "type": "file",
       "file": "run()_1.md",
-      "x": 3840,
+      "x": 3620,
       "y": 1420,
       "width": 180,
       "height": 60
@@ -2424,7 +2766,7 @@
       "id": "n_scripts_check_specialists_skip",
       "type": "file",
       "file": "skip().md",
-      "x": 3040,
+      "x": 2820,
       "y": 1500,
       "width": 180,
       "height": 60
@@ -2433,7 +2775,7 @@
       "id": "n_scripts_check_specialists_status",
       "type": "file",
       "file": "status().md",
-      "x": 3240,
+      "x": 3020,
       "y": 1500,
       "width": 180,
       "height": 60
@@ -2442,7 +2784,7 @@
       "id": "n_scripts_check_specialists_welcomewrite",
       "type": "file",
       "file": "welcomeWrite().md",
-      "x": 3440,
+      "x": 3220,
       "y": 1500,
       "width": 180,
       "height": 60
@@ -2451,7 +2793,7 @@
       "id": "n_scripts_check_specialists_chromium",
       "type": "file",
       "file": "{ chromium }.md",
-      "x": 3640,
+      "x": 3420,
       "y": 1500,
       "width": 180,
       "height": 60
@@ -2460,7 +2802,7 @@
       "id": "g8",
       "type": "group",
       "label": "Community 8",
-      "x": 4420,
+      "x": 4640,
       "y": 1100,
       "width": 600,
       "height": 400,
@@ -2470,7 +2812,7 @@
       "id": "n_scripts_smoke_routes",
       "type": "file",
       "file": "smoke-routes.js.md",
-      "x": 4440,
+      "x": 4660,
       "y": 1180,
       "width": 180,
       "height": 60
@@ -2479,7 +2821,7 @@
       "id": "g9",
       "type": "group",
       "label": "Community 9",
-      "x": 6480,
+      "x": 6700,
       "y": 1100,
       "width": 600,
       "height": 400,
@@ -2489,7 +2831,7 @@
       "id": "n_claude_at_the_start_of_every_session_before_any_other_work",
       "type": "file",
       "file": "At the start of every session (before any other work).md",
-      "x": 6500,
+      "x": 6720,
       "y": 1180,
       "width": 180,
       "height": 60
@@ -2498,7 +2840,7 @@
       "id": "n_claude_before_ending_every_session",
       "type": "file",
       "file": "Before ending every session.md",
-      "x": 6700,
+      "x": 6920,
       "y": 1180,
       "width": 180,
       "height": 60
@@ -2507,7 +2849,7 @@
       "id": "n_claude",
       "type": "file",
       "file": "CLAUDE.md",
-      "x": 6500,
+      "x": 6720,
       "y": 1260,
       "width": 180,
       "height": 60
@@ -2516,162 +2858,8 @@
       "id": "n_claude_omnidot_session_rules",
       "type": "file",
       "file": "OmniDot session rules.md",
-      "x": 6700,
+      "x": 6920,
       "y": 1260,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "g10",
-      "type": "group",
-      "label": "Community 10",
-      "x": 0,
-      "y": 1800,
-      "width": 880,
-      "height": 520,
-      "color": "5"
-    },
-    {
-      "id": "n_scripts_release_test_assert",
-      "type": "file",
-      "file": "assert.md",
-      "x": 20,
-      "y": 1880,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_scripts_release_assets_checkfolder",
-      "type": "file",
-      "file": "checkFolder().md",
-      "x": 220,
-      "y": 1880,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_scripts_release_assets_expectedassets",
-      "type": "file",
-      "file": "expectedAssets().md",
-      "x": 420,
-      "y": 1880,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_scripts_release_assets_fs",
-      "type": "file",
-      "file": "fs.md",
-      "x": 620,
-      "y": 1880,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_scripts_release_test_fs",
-      "type": "file",
-      "file": "fs_1.md",
-      "x": 20,
-      "y": 1960,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_scripts_release_test_os",
-      "type": "file",
-      "file": "os_1.md",
-      "x": 220,
-      "y": 1960,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_scripts_release_assets_path",
-      "type": "file",
-      "file": "path.md",
-      "x": 420,
-      "y": 1960,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_scripts_release_test_path",
-      "type": "file",
-      "file": "path_1.md",
-      "x": 620,
-      "y": 1960,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_ref_node_assert",
-      "type": "file",
-      "file": "ref_node_assert.md",
-      "x": 20,
-      "y": 2040,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_ref_node_fs",
-      "type": "file",
-      "file": "ref_node_fs.md",
-      "x": 220,
-      "y": 2040,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_ref_node_path",
-      "type": "file",
-      "file": "ref_node_path.md",
-      "x": 420,
-      "y": 2040,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_ref_node_test",
-      "type": "file",
-      "file": "ref_node_test.md",
-      "x": 620,
-      "y": 2040,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_scripts_release_assets",
-      "type": "file",
-      "file": "release-assets.cjs.md",
-      "x": 20,
-      "y": 2120,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_scripts_release_test",
-      "type": "file",
-      "file": "release.test.cjs.md",
-      "x": 220,
-      "y": 2120,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_scripts_release_test_test",
-      "type": "file",
-      "file": "test.md",
-      "x": 420,
-      "y": 2120,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_scripts_release_test_workflow",
-      "type": "file",
-      "file": "workflow.md",
-      "x": 620,
-      "y": 2120,
       "width": 180,
       "height": 60
     },
@@ -2679,17 +2867,17 @@
       "id": "g11",
       "type": "group",
       "label": "Community 11",
-      "x": 1180,
+      "x": 0,
       "y": 1800,
       "width": 880,
       "height": 520,
-      "color": "6"
+      "color": "5"
     },
     {
       "id": "n_src_updates_downloadprogress",
       "type": "file",
       "file": "DownloadProgress().md",
-      "x": 1200,
+      "x": 20,
       "y": 1880,
       "width": 180,
       "height": 60
@@ -2698,7 +2886,7 @@
       "id": "n_src_updates_offer",
       "type": "file",
       "file": "OFFER.md",
-      "x": 1400,
+      "x": 220,
       "y": 1880,
       "width": 180,
       "height": 60
@@ -2707,8 +2895,26 @@
       "id": "n_src_screens_settings_row",
       "type": "file",
       "file": "Row().md",
-      "x": 1600,
+      "x": 420,
       "y": 1880,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_src_screens_settings_savedselect",
+      "type": "file",
+      "file": "SavedSelect().md",
+      "x": 620,
+      "y": 1880,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_src_screens_settings_savedtoggle",
+      "type": "file",
+      "file": "SavedToggle().md",
+      "x": 20,
+      "y": 1960,
       "width": 180,
       "height": 60
     },
@@ -2716,8 +2922,8 @@
       "id": "n_src_screens_settings_settings",
       "type": "file",
       "file": "Settings().md",
-      "x": 1800,
-      "y": 1880,
+      "x": 220,
+      "y": 1960,
       "width": 180,
       "height": 60
     },
@@ -2725,7 +2931,7 @@
       "id": "n_src_screens_settings",
       "type": "file",
       "file": "Settings.tsx.md",
-      "x": 1200,
+      "x": 420,
       "y": 1960,
       "width": 180,
       "height": 60
@@ -2734,7 +2940,7 @@
       "id": "n_src_updates_updateactions",
       "type": "file",
       "file": "UpdateActions().md",
-      "x": 1400,
+      "x": 620,
       "y": 1960,
       "width": 180,
       "height": 60
@@ -2743,8 +2949,8 @@
       "id": "n_src_updates_updatebanner",
       "type": "file",
       "file": "UpdateBanner().md",
-      "x": 1600,
-      "y": 1960,
+      "x": 20,
+      "y": 2040,
       "width": 180,
       "height": 60
     },
@@ -2752,8 +2958,8 @@
       "id": "n_src_updates_updatestate",
       "type": "file",
       "file": "UpdateState.md",
-      "x": 1800,
-      "y": 1960,
+      "x": 220,
+      "y": 2040,
       "width": 180,
       "height": 60
     },
@@ -2761,7 +2967,7 @@
       "id": "n_src_updates",
       "type": "file",
       "file": "Updates.tsx.md",
-      "x": 1200,
+      "x": 420,
       "y": 2040,
       "width": 180,
       "height": 60
@@ -2770,7 +2976,7 @@
       "id": "n_src_updates_updatesapi",
       "type": "file",
       "file": "UpdatesApi.md",
-      "x": 1400,
+      "x": 620,
       "y": 2040,
       "width": 180,
       "height": 60
@@ -2779,8 +2985,8 @@
       "id": "n_src_updates_updateline",
       "type": "file",
       "file": "updateLine().md",
-      "x": 1600,
-      "y": 2040,
+      "x": 20,
+      "y": 2120,
       "width": 180,
       "height": 60
     },
@@ -2788,8 +2994,17 @@
       "id": "n_src_updates_updates",
       "type": "file",
       "file": "updates.md",
-      "x": 1800,
-      "y": 2040,
+      "x": 220,
+      "y": 2120,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_src_screens_settings_usesetting",
+      "type": "file",
+      "file": "useSetting().md",
+      "x": 420,
+      "y": 2120,
       "width": 180,
       "height": 60
     },
@@ -2797,7 +3012,7 @@
       "id": "n_src_updates_useupdates",
       "type": "file",
       "file": "useUpdates().md",
-      "x": 1200,
+      "x": 620,
       "y": 2120,
       "width": 180,
       "height": 60
@@ -2806,17 +3021,17 @@
       "id": "g12",
       "type": "group",
       "label": "Community 12",
-      "x": 3020,
+      "x": 1180,
       "y": 1800,
       "width": 880,
       "height": 420,
-      "color": "1"
+      "color": "6"
     },
     {
       "id": "n_github_workflows_release_env_apple_app_specific_password",
       "type": "file",
       "file": "APPLE_APP_SPECIFIC_PASSWORD.md",
-      "x": 3040,
+      "x": 1200,
       "y": 1880,
       "width": 180,
       "height": 60
@@ -2825,7 +3040,7 @@
       "id": "n_github_workflows_release_env_apple_id",
       "type": "file",
       "file": "APPLE_ID.md",
-      "x": 3240,
+      "x": 1400,
       "y": 1880,
       "width": 180,
       "height": 60
@@ -2834,7 +3049,7 @@
       "id": "n_github_workflows_release_env_apple_team_id",
       "type": "file",
       "file": "APPLE_TEAM_ID.md",
-      "x": 3440,
+      "x": 1600,
       "y": 1880,
       "width": 180,
       "height": 60
@@ -2843,7 +3058,7 @@
       "id": "n_github_workflows_release_env_csc_for_pull_request",
       "type": "file",
       "file": "CSC_FOR_PULL_REQUEST.md",
-      "x": 3640,
+      "x": 1800,
       "y": 1880,
       "width": 180,
       "height": 60
@@ -2852,7 +3067,7 @@
       "id": "n_github_workflows_release_env_gh_token",
       "type": "file",
       "file": "GH_TOKEN.md",
-      "x": 3040,
+      "x": 1200,
       "y": 1960,
       "width": 180,
       "height": 60
@@ -2861,7 +3076,7 @@
       "id": "n_github_workflows_release_env_mac_csc_key_password",
       "type": "file",
       "file": "MAC_CSC_KEY_PASSWORD.md",
-      "x": 3240,
+      "x": 1400,
       "y": 1960,
       "width": 180,
       "height": 60
@@ -2870,7 +3085,7 @@
       "id": "n_github_workflows_release_env_mac_csc_link",
       "type": "file",
       "file": "MAC_CSC_LINK.md",
-      "x": 3440,
+      "x": 1600,
       "y": 1960,
       "width": 180,
       "height": 60
@@ -2879,7 +3094,7 @@
       "id": "n_github_workflows_release_env_win_csc_key_password",
       "type": "file",
       "file": "WIN_CSC_KEY_PASSWORD.md",
-      "x": 3640,
+      "x": 1800,
       "y": 1960,
       "width": 180,
       "height": 60
@@ -2888,7 +3103,7 @@
       "id": "n_github_workflows_release_env_win_csc_link",
       "type": "file",
       "file": "WIN_CSC_LINK.md",
-      "x": 3040,
+      "x": 1200,
       "y": 2040,
       "width": 180,
       "height": 60
@@ -2897,270 +3112,8 @@
       "id": "n_github_workflows_release_steps_env",
       "type": "file",
       "file": "env.md",
-      "x": 3240,
+      "x": 1400,
       "y": 2040,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "g13",
-      "type": "group",
-      "label": "Community 13",
-      "x": 4420,
-      "y": 1800,
-      "width": 1320,
-      "height": 620,
-      "color": "2"
-    },
-    {
-      "id": "n_src_ai_aiprovidersstate",
-      "type": "file",
-      "file": "AiProvidersState.md",
-      "x": 4440,
-      "y": 1880,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_src_screens_chat_chat",
-      "type": "file",
-      "file": "Chat().md",
-      "x": 4640,
-      "y": 1880,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_src_screens_chat",
-      "type": "file",
-      "file": "Chat.tsx.md",
-      "x": 4840,
-      "y": 1880,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_src_ai_chatmessageparam",
-      "type": "file",
-      "file": "ChatMessageParam.md",
-      "x": 5040,
-      "y": 1880,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_src_ai_chatreply",
-      "type": "file",
-      "file": "ChatReply.md",
-      "x": 5240,
-      "y": 1880,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_src_screens_chat_contextpanel",
-      "type": "file",
-      "file": "ContextPanel().md",
-      "x": 5440,
-      "y": 1880,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_src_ai_desktopaiapi",
-      "type": "file",
-      "file": "DesktopAiApi.md",
-      "x": 4440,
-      "y": 1960,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_src_ai_fallback_state",
-      "type": "file",
-      "file": "FALLBACK_STATE.md",
-      "x": 4640,
-      "y": 1960,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_src_data_models",
-      "type": "file",
-      "file": "MODELS.md",
-      "x": 4840,
-      "y": 1960,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_src_screens_chat_minibrowser",
-      "type": "file",
-      "file": "MiniBrowser().md",
-      "x": 5040,
-      "y": 1960,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_src_screens_chat_modelpicker",
-      "type": "file",
-      "file": "ModelPicker().md",
-      "x": 5240,
-      "y": 1960,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_src_screens_chat_msg",
-      "type": "file",
-      "file": "Msg.md",
-      "x": 5440,
-      "y": 1960,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_src_data_providerid",
-      "type": "file",
-      "file": "ProviderId.md",
-      "x": 4440,
-      "y": 2040,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_src_ai_providermethod",
-      "type": "file",
-      "file": "ProviderMethod.md",
-      "x": 4640,
-      "y": 2040,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_src_ai_providermodelinfo",
-      "type": "file",
-      "file": "ProviderModelInfo.md",
-      "x": 4840,
-      "y": 2040,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_src_ai_providerpublicstate",
-      "type": "file",
-      "file": "ProviderPublicState.md",
-      "x": 5040,
-      "y": 2040,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_src_screens_chat_saved",
-      "type": "file",
-      "file": "Saved.md",
-      "x": 5240,
-      "y": 2040,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_src_ai",
-      "type": "file",
-      "file": "ai.ts.md",
-      "x": 5440,
-      "y": 2040,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_src_ai_canchat",
-      "type": "file",
-      "file": "canChat().md",
-      "x": 4440,
-      "y": 2120,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_src_store_chatkey",
-      "type": "file",
-      "file": "chatKey().md",
-      "x": 4640,
-      "y": 2120,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_src_ai_fallbackprovider",
-      "type": "file",
-      "file": "fallbackProvider().md",
-      "x": 4840,
-      "y": 2120,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_src_ai_formatipcerror",
-      "type": "file",
-      "file": "formatIpcError().md",
-      "x": 5040,
-      "y": 2120,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_src_ai_isdesktopaiavailable",
-      "type": "file",
-      "file": "isDesktopAiAvailable.md",
-      "x": 5240,
-      "y": 2120,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_src_ai_ismodelreadyforchat",
-      "type": "file",
-      "file": "isModelReadyForChat().md",
-      "x": 5440,
-      "y": 2120,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_src_screens_chat_load",
-      "type": "file",
-      "file": "load().md",
-      "x": 4440,
-      "y": 2200,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_src_ai_providerformodel",
-      "type": "file",
-      "file": "providerForModel().md",
-      "x": 4640,
-      "y": 2200,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_src_screens_chat_save",
-      "type": "file",
-      "file": "save().md",
-      "x": 4840,
-      "y": 2200,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_src_data_threadsfor",
-      "type": "file",
-      "file": "threadsFor().md",
-      "x": 5040,
-      "y": 2200,
       "width": 180,
       "height": 60
     },
@@ -3168,17 +3121,17 @@
       "id": "g14",
       "type": "group",
       "label": "Community 14",
-      "x": 6480,
+      "x": 2800,
       "y": 1800,
-      "width": 1320,
-      "height": 620,
-      "color": "3"
+      "width": 1760,
+      "height": 820,
+      "color": "1"
     },
     {
       "id": "n_electron_ai_providers_cli_env",
       "type": "file",
       "file": "CLI_ENV.md",
-      "x": 6500,
+      "x": 2820,
       "y": 1880,
       "width": 180,
       "height": 60
@@ -3187,7 +3140,16 @@
       "id": "n_electron_ai_providers_codex_off",
       "type": "file",
       "file": "CODEX_OFF.md",
-      "x": 6700,
+      "x": 3020,
+      "y": 1880,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_electron_ai_providers_providers",
+      "type": "file",
+      "file": "PROVIDERS.md",
+      "x": 3220,
       "y": 1880,
       "width": 180,
       "height": 60
@@ -3196,7 +3158,7 @@
       "id": "n_electron_ai_providers_provider_by_id",
       "type": "file",
       "file": "PROVIDER_BY_ID.md",
-      "x": 6900,
+      "x": 3420,
       "y": 1880,
       "width": 180,
       "height": 60
@@ -3205,7 +3167,25 @@
       "id": "n_electron_ai_providers",
       "type": "file",
       "file": "ai-providers.cjs.md",
-      "x": 7100,
+      "x": 3620,
+      "y": 1880,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_scripts_ai_providers_test",
+      "type": "file",
+      "file": "ai-providers.test.cjs.md",
+      "x": 3820,
+      "y": 1880,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_scripts_ai_providers_test_assert",
+      "type": "file",
+      "file": "assert.md",
+      "x": 4020,
       "y": 1880,
       "width": 180,
       "height": 60
@@ -3214,7 +3194,7 @@
       "id": "n_electron_ai_providers_callproviderapi",
       "type": "file",
       "file": "callProviderApi().md",
-      "x": 7300,
+      "x": 4220,
       "y": 1880,
       "width": 180,
       "height": 60
@@ -3223,8 +3203,8 @@
       "id": "n_electron_ai_providers_callprovidercli",
       "type": "file",
       "file": "callProviderCli().md",
-      "x": 7500,
-      "y": 1880,
+      "x": 2820,
+      "y": 1960,
       "width": 180,
       "height": 60
     },
@@ -3232,7 +3212,7 @@
       "id": "n_electron_ai_providers_climissing",
       "type": "file",
       "file": "cliMissing().md",
-      "x": 6500,
+      "x": 3020,
       "y": 1960,
       "width": 180,
       "height": 60
@@ -3241,7 +3221,7 @@
       "id": "n_electron_ai_providers_setupaiproviders_clisignin",
       "type": "file",
       "file": "cliSignIn().md",
-      "x": 6700,
+      "x": 3220,
       "y": 1960,
       "width": 180,
       "height": 60
@@ -3250,7 +3230,25 @@
       "id": "n_electron_ai_providers_clisignedin",
       "type": "file",
       "file": "cliSignedIn().md",
-      "x": 6900,
+      "x": 3420,
+      "y": 1960,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_electron_ai_providers_createcredentialstore",
+      "type": "file",
+      "file": "createCredentialStore().md",
+      "x": 3620,
+      "y": 1960,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_electron_ai_providers_createcredentialstore_decryptsecret",
+      "type": "file",
+      "file": "decryptSecret().md",
+      "x": 3820,
       "y": 1960,
       "width": 180,
       "height": 60
@@ -3259,7 +3257,16 @@
       "id": "n_electron_ai_providers_setupaiproviders_disconnectsubscription",
       "type": "file",
       "file": "disconnectSubscription().md",
-      "x": 7100,
+      "x": 4020,
+      "y": 1960,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_electron_ai_providers_createcredentialstore_encryptsecret",
+      "type": "file",
+      "file": "encryptSecret().md",
+      "x": 4220,
       "y": 1960,
       "width": 180,
       "height": 60
@@ -3268,8 +3275,8 @@
       "id": "n_electron_ai_providers_extractapierror",
       "type": "file",
       "file": "extractApiError().md",
-      "x": 7300,
-      "y": 1960,
+      "x": 2820,
+      "y": 2040,
       "width": 180,
       "height": 60
     },
@@ -3277,16 +3284,43 @@
       "id": "n_electron_ai_providers_findproviderformodel",
       "type": "file",
       "file": "findProviderForModel().md",
-      "x": 7500,
-      "y": 1960,
+      "x": 3020,
+      "y": 2040,
       "width": 180,
       "height": 60
     },
     {
       "id": "n_electron_ai_providers_fs",
       "type": "file",
-      "file": "fs_2.md",
-      "x": 6500,
+      "file": "fs.md",
+      "x": 3220,
+      "y": 2040,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_scripts_ai_providers_test_fs",
+      "type": "file",
+      "file": "fs_1.md",
+      "x": 3420,
+      "y": 2040,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_electron_ai_providers_createcredentialstore_getapikey",
+      "type": "file",
+      "file": "getApiKey().md",
+      "x": 3620,
+      "y": 2040,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_electron_ai_providers_createcredentialstore_getentry",
+      "type": "file",
+      "file": "getEntry().md",
+      "x": 3820,
       "y": 2040,
       "width": 180,
       "height": 60
@@ -3295,578 +3329,8 @@
       "id": "n_electron_ai_providers_setupaiproviders_inspectsubscriptioncookies",
       "type": "file",
       "file": "inspectSubscriptionCookies().md",
-      "x": 6700,
+      "x": 4020,
       "y": 2040,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_electron_ai_providers_normalizebaseurl",
-      "type": "file",
-      "file": "normalizeBaseUrl().md",
-      "x": 6900,
-      "y": 2040,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_electron_ai_providers_setupaiproviders_opensubscriptionwindow",
-      "type": "file",
-      "file": "openSubscriptionWindow().md",
-      "x": 7100,
-      "y": 2040,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_electron_ai_providers_os",
-      "type": "file",
-      "file": "os_2.md",
-      "x": 7300,
-      "y": 2040,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_electron_ai_providers_path",
-      "type": "file",
-      "file": "path_2.md",
-      "x": 7500,
-      "y": 2040,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_ref_node_url",
-      "type": "file",
-      "file": "ref_node_url.md",
-      "x": 6500,
-      "y": 2120,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_electron_ai_providers_runcli",
-      "type": "file",
-      "file": "runCli().md",
-      "x": 6700,
-      "y": 2120,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_electron_ai_providers_sanitizemodelid",
-      "type": "file",
-      "file": "sanitizeModelId().md",
-      "x": 6900,
-      "y": 2120,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_electron_ai_providers_setupaiproviders",
-      "type": "file",
-      "file": "setupAiProviders().md",
-      "x": 7100,
-      "y": 2120,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_electron_ai_providers_tokens",
-      "type": "file",
-      "file": "tokens().md",
-      "x": 7300,
-      "y": 2120,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_electron_ai_providers_transcript",
-      "type": "file",
-      "file": "transcript().md",
-      "x": 7500,
-      "y": 2120,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_electron_ai_providers_trimmessages",
-      "type": "file",
-      "file": "trimMessages().md",
-      "x": 6500,
-      "y": 2200,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_electron_ai_providers_verifyproviderapi",
-      "type": "file",
-      "file": "verifyProviderApi().md",
-      "x": 6700,
-      "y": 2200,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_electron_ai_providers_url",
-      "type": "file",
-      "file": "{ URL }.md",
-      "x": 6900,
-      "y": 2200,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_electron_ai_providers_spawn",
-      "type": "file",
-      "file": "{ spawn }.md",
-      "x": 7100,
-      "y": 2200,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "g15",
-      "type": "group",
-      "label": "Community 15",
-      "x": 0,
-      "y": 2500,
-      "width": 1100,
-      "height": 620,
-      "color": "4"
-    },
-    {
-      "id": "n_electron_main_tools",
-      "type": "file",
-      "file": "TOOLS.md",
-      "x": 20,
-      "y": 2580,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_electron_main_createwindow",
-      "type": "file",
-      "file": "createWindow().md",
-      "x": 220,
-      "y": 2580,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_electron_updater_explain",
-      "type": "file",
-      "file": "explain().md",
-      "x": 420,
-      "y": 2580,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_electron_updater_fs",
-      "type": "file",
-      "file": "fs_3.md",
-      "x": 620,
-      "y": 2580,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_electron_main_http",
-      "type": "file",
-      "file": "http.md",
-      "x": 820,
-      "y": 2580,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_electron_updater_machasdeveloperid",
-      "type": "file",
-      "file": "macHasDeveloperId().md",
-      "x": 20,
-      "y": 2660,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_electron_main",
-      "type": "file",
-      "file": "main.cjs.md",
-      "x": 220,
-      "y": 2660,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_electron_updater_manualhint",
-      "type": "file",
-      "file": "manualHint().md",
-      "x": 420,
-      "y": 2660,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_electron_main_path",
-      "type": "file",
-      "file": "path_3.md",
-      "x": 620,
-      "y": 2660,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_electron_updater_path",
-      "type": "file",
-      "file": "path_4.md",
-      "x": 820,
-      "y": 2660,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_electron_updater_prefsfile",
-      "type": "file",
-      "file": "prefsFile().md",
-      "x": 20,
-      "y": 2740,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_electron_updater_readauto",
-      "type": "file",
-      "file": "readAuto().md",
-      "x": 220,
-      "y": 2740,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_electron_updater_readpackagetype",
-      "type": "file",
-      "file": "readPackageType().md",
-      "x": 420,
-      "y": 2740,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_ref_node_crypto",
-      "type": "file",
-      "file": "ref_node_crypto.md",
-      "x": 620,
-      "y": 2740,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_ref_node_http",
-      "type": "file",
-      "file": "ref_node_http.md",
-      "x": 820,
-      "y": 2740,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_electron_updater_setupupdates",
-      "type": "file",
-      "file": "setupUpdates().md",
-      "x": 20,
-      "y": 2820,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_electron_main_startmcpserver",
-      "type": "file",
-      "file": "startMcpServer().md",
-      "x": 220,
-      "y": 2820,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_electron_updater",
-      "type": "file",
-      "file": "updater.cjs.md",
-      "x": 420,
-      "y": 2820,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_electron_main_app_browserwindow_shell",
-      "type": "file",
-      "file": "{ app, BrowserWindow, shell }.md",
-      "x": 620,
-      "y": 2820,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_electron_updater_app_ipcmain_shell",
-      "type": "file",
-      "file": "{ app, ipcMain, shell }.md",
-      "x": 820,
-      "y": 2820,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_electron_main_randomuuid",
-      "type": "file",
-      "file": "{ randomUUID }.md",
-      "x": 20,
-      "y": 2900,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_electron_updater_spawnsync",
-      "type": "file",
-      "file": "{ spawnSync }.md",
-      "x": 220,
-      "y": 2900,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "g16",
-      "type": "group",
-      "label": "Community 16",
-      "x": 1180,
-      "y": 2500,
-      "width": 1100,
-      "height": 520,
-      "color": "5"
-    },
-    {
-      "id": "n_scripts_check_desktop_assert",
-      "type": "file",
-      "file": "assert_1.md",
-      "x": 1200,
-      "y": 2580,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_scripts_check_desktop_call",
-      "type": "file",
-      "file": "call().md",
-      "x": 1400,
-      "y": 2580,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_scripts_check_desktop",
-      "type": "file",
-      "file": "check-desktop.cjs.md",
-      "x": 1600,
-      "y": 2580,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_scripts_check_desktop_fs",
-      "type": "file",
-      "file": "fs_4.md",
-      "x": 1800,
-      "y": 2580,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_scripts_smoke_packaged_fs",
-      "type": "file",
-      "file": "fs_5.md",
-      "x": 2000,
-      "y": 2580,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_scripts_check_desktop_os",
-      "type": "file",
-      "file": "os_3.md",
-      "x": 1200,
-      "y": 2660,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_scripts_smoke_packaged_os",
-      "type": "file",
-      "file": "os_4.md",
-      "x": 1400,
-      "y": 2660,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_scripts_check_desktop_path",
-      "type": "file",
-      "file": "path_5.md",
-      "x": 1600,
-      "y": 2660,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_scripts_smoke_packaged_path",
-      "type": "file",
-      "file": "path_6.md",
-      "x": 1800,
-      "y": 2660,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_scripts_smoke_packaged_post",
-      "type": "file",
-      "file": "post().md",
-      "x": 2000,
-      "y": 2660,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_scripts_smoke_packaged_profile",
-      "type": "file",
-      "file": "profile.md",
-      "x": 1200,
-      "y": 2740,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_ref_node_child_process",
-      "type": "file",
-      "file": "ref_node_child_process.md",
-      "x": 1400,
-      "y": 2740,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_ref_node_os",
-      "type": "file",
-      "file": "ref_node_os.md",
-      "x": 1600,
-      "y": 2740,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_scripts_check_desktop_run",
-      "type": "file",
-      "file": "run().md",
-      "x": 1800,
-      "y": 2740,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_scripts_smoke_packaged",
-      "type": "file",
-      "file": "smoke-packaged.cjs.md",
-      "x": 2000,
-      "y": 2740,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_scripts_smoke_packaged_wait",
-      "type": "file",
-      "file": "wait().md",
-      "x": 1200,
-      "y": 2820,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_scripts_check_desktop_electron_electron",
-      "type": "file",
-      "file": "{ _electron electron }.md",
-      "x": 1400,
-      "y": 2820,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_scripts_smoke_packaged_spawn",
-      "type": "file",
-      "file": "{ spawn }_1.md",
-      "x": 1600,
-      "y": 2820,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_scripts_check_desktop_spawn_execfilesync",
-      "type": "file",
-      "file": "{ spawn, execFileSync }.md",
-      "x": 1800,
-      "y": 2820,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "g17",
-      "type": "group",
-      "label": "Community 17",
-      "x": 3020,
-      "y": 2500,
-      "width": 880,
-      "height": 520,
-      "color": "6"
-    },
-    {
-      "id": "n_electron_ai_providers_createcredentialstore",
-      "type": "file",
-      "file": "createCredentialStore().md",
-      "x": 3040,
-      "y": 2580,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_electron_ai_providers_createcredentialstore_decryptsecret",
-      "type": "file",
-      "file": "decryptSecret().md",
-      "x": 3240,
-      "y": 2580,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_electron_ai_providers_createcredentialstore_encryptsecret",
-      "type": "file",
-      "file": "encryptSecret().md",
-      "x": 3440,
-      "y": 2580,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_electron_ai_providers_createcredentialstore_getapikey",
-      "type": "file",
-      "file": "getApiKey().md",
-      "x": 3640,
-      "y": 2580,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_electron_ai_providers_createcredentialstore_getentry",
-      "type": "file",
-      "file": "getEntry().md",
-      "x": 3040,
-      "y": 2660,
       "width": 180,
       "height": 60
     },
@@ -3874,217 +3338,8 @@
       "id": "n_electron_ai_providers_createcredentialstore_listpublicstate",
       "type": "file",
       "file": "listPublicState().md",
-      "x": 3240,
-      "y": 2660,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_electron_ai_providers_createcredentialstore_readraw",
-      "type": "file",
-      "file": "readRaw().md",
-      "x": 3440,
-      "y": 2660,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_electron_ai_providers_createcredentialstore_recordtestresult",
-      "type": "file",
-      "file": "recordTestResult().md",
-      "x": 3640,
-      "y": 2660,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_electron_ai_providers_createcredentialstore_removeapikey",
-      "type": "file",
-      "file": "removeApiKey().md",
-      "x": 3040,
-      "y": 2740,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_electron_ai_providers_createcredentialstore_saveapikey",
-      "type": "file",
-      "file": "saveApiKey().md",
-      "x": 3240,
-      "y": 2740,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_electron_ai_providers_createcredentialstore_setsubscriptionstate",
-      "type": "file",
-      "file": "setSubscriptionState().md",
-      "x": 3440,
-      "y": 2740,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_electron_ai_providers_createcredentialstore_updateentry",
-      "type": "file",
-      "file": "updateEntry().md",
-      "x": 3640,
-      "y": 2740,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_electron_ai_providers_createcredentialstore_writeraw",
-      "type": "file",
-      "file": "writeRaw().md",
-      "x": 3040,
-      "y": 2820,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "g18",
-      "type": "group",
-      "label": "Community 18",
-      "x": 4420,
-      "y": 2500,
-      "width": 880,
-      "height": 420,
-      "color": "1"
-    },
-    {
-      "id": "n_github_workflows_release_permissions_contents",
-      "type": "file",
-      "file": "contents.md",
-      "x": 4440,
-      "y": 2580,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_github_workflows_release_jobs",
-      "type": "file",
-      "file": "jobs.md",
-      "x": 4640,
-      "y": 2580,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_github_workflows_release_name",
-      "type": "file",
-      "file": "name_3.md",
-      "x": 4840,
-      "y": 2580,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_github_workflows_release_release_name",
-      "type": "file",
-      "file": "name_4.md",
-      "x": 5040,
-      "y": 2580,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_github_workflows_release_release_needs",
-      "type": "file",
-      "file": "needs.md",
-      "x": 4440,
-      "y": 2660,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_github_workflows_release_permissions",
-      "type": "file",
-      "file": "permissions.md",
-      "x": 4640,
-      "y": 2660,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_github_workflows_release_release_permissions",
-      "type": "file",
-      "file": "permissions_1.md",
-      "x": 4840,
-      "y": 2660,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_github_workflows_release_jobs_release",
-      "type": "file",
-      "file": "release.md",
-      "x": 5040,
-      "y": 2660,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_github_workflows_release",
-      "type": "file",
-      "file": "release.yml.md",
-      "x": 4440,
-      "y": 2740,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_github_workflows_release_release_runs_on",
-      "type": "file",
-      "file": "runs-on_1.md",
-      "x": 4640,
-      "y": 2740,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "g19",
-      "type": "group",
-      "label": "Community 19",
-      "x": 6480,
-      "y": 2500,
-      "width": 660,
-      "height": 420,
-      "color": "2"
-    },
-    {
-      "id": "n_electron_ai_providers_providers",
-      "type": "file",
-      "file": "PROVIDERS.md",
-      "x": 6500,
-      "y": 2580,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_scripts_ai_providers_test",
-      "type": "file",
-      "file": "ai-providers.test.cjs.md",
-      "x": 6700,
-      "y": 2580,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_scripts_ai_providers_test_assert",
-      "type": "file",
-      "file": "assert_2.md",
-      "x": 6900,
-      "y": 2580,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_scripts_ai_providers_test_fs",
-      "type": "file",
-      "file": "fs_6.md",
-      "x": 6500,
-      "y": 2660,
+      "x": 4220,
+      "y": 2040,
       "width": 180,
       "height": 60
     },
@@ -4092,35 +3347,847 @@
       "id": "n_electron_ai_providers_maskkey",
       "type": "file",
       "file": "maskKey().md",
-      "x": 6700,
-      "y": 2660,
+      "x": 2820,
+      "y": 2120,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_electron_ai_providers_normalizebaseurl",
+      "type": "file",
+      "file": "normalizeBaseUrl().md",
+      "x": 3020,
+      "y": 2120,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_electron_ai_providers_setupaiproviders_opensubscriptionwindow",
+      "type": "file",
+      "file": "openSubscriptionWindow().md",
+      "x": 3220,
+      "y": 2120,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_electron_ai_providers_os",
+      "type": "file",
+      "file": "os_1.md",
+      "x": 3420,
+      "y": 2120,
       "width": 180,
       "height": 60
     },
     {
       "id": "n_scripts_ai_providers_test_os",
       "type": "file",
-      "file": "os_5.md",
-      "x": 6900,
-      "y": 2660,
+      "file": "os_2.md",
+      "x": 3620,
+      "y": 2120,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_electron_ai_providers_path",
+      "type": "file",
+      "file": "path.md",
+      "x": 3820,
+      "y": 2120,
       "width": 180,
       "height": 60
     },
     {
       "id": "n_scripts_ai_providers_test_path",
       "type": "file",
-      "file": "path_7.md",
-      "x": 6500,
-      "y": 2740,
+      "file": "path_1.md",
+      "x": 4020,
+      "y": 2120,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_electron_ai_providers_createcredentialstore_readraw",
+      "type": "file",
+      "file": "readRaw().md",
+      "x": 4220,
+      "y": 2120,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_electron_ai_providers_createcredentialstore_recordtestresult",
+      "type": "file",
+      "file": "recordTestResult().md",
+      "x": 2820,
+      "y": 2200,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_ref_node_test",
+      "type": "file",
+      "file": "ref_node_test.md",
+      "x": 3020,
+      "y": 2200,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_ref_node_url",
+      "type": "file",
+      "file": "ref_node_url.md",
+      "x": 3220,
+      "y": 2200,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_electron_ai_providers_createcredentialstore_removeapikey",
+      "type": "file",
+      "file": "removeApiKey().md",
+      "x": 3420,
+      "y": 2200,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_electron_ai_providers_runcli",
+      "type": "file",
+      "file": "runCli().md",
+      "x": 3620,
+      "y": 2200,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_electron_ai_providers_sanitizemodelid",
+      "type": "file",
+      "file": "sanitizeModelId().md",
+      "x": 3820,
+      "y": 2200,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_electron_ai_providers_createcredentialstore_saveapikey",
+      "type": "file",
+      "file": "saveApiKey().md",
+      "x": 4020,
+      "y": 2200,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_electron_ai_providers_createcredentialstore_setsubscriptionstate",
+      "type": "file",
+      "file": "setSubscriptionState().md",
+      "x": 4220,
+      "y": 2200,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_electron_ai_providers_setupaiproviders",
+      "type": "file",
+      "file": "setupAiProviders().md",
+      "x": 2820,
+      "y": 2280,
       "width": 180,
       "height": 60
     },
     {
       "id": "n_scripts_ai_providers_test_test",
       "type": "file",
+      "file": "test.md",
+      "x": 3020,
+      "y": 2280,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_electron_ai_providers_tokens",
+      "type": "file",
+      "file": "tokens().md",
+      "x": 3220,
+      "y": 2280,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_electron_ai_providers_transcript",
+      "type": "file",
+      "file": "transcript().md",
+      "x": 3420,
+      "y": 2280,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_electron_ai_providers_trimmessages",
+      "type": "file",
+      "file": "trimMessages().md",
+      "x": 3620,
+      "y": 2280,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_electron_ai_providers_createcredentialstore_updateentry",
+      "type": "file",
+      "file": "updateEntry().md",
+      "x": 3820,
+      "y": 2280,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_electron_ai_providers_verifyproviderapi",
+      "type": "file",
+      "file": "verifyProviderApi().md",
+      "x": 4020,
+      "y": 2280,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_electron_ai_providers_createcredentialstore_writeraw",
+      "type": "file",
+      "file": "writeRaw().md",
+      "x": 4220,
+      "y": 2280,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_electron_ai_providers_url",
+      "type": "file",
+      "file": "{ URL }.md",
+      "x": 2820,
+      "y": 2360,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_electron_ai_providers_spawn",
+      "type": "file",
+      "file": "{ spawn }.md",
+      "x": 3020,
+      "y": 2360,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "g15",
+      "type": "group",
+      "label": "Community 15",
+      "x": 4640,
+      "y": 1800,
+      "width": 1760,
+      "height": 820,
+      "color": "2"
+    },
+    {
+      "id": "n_electron_main_tools",
+      "type": "file",
+      "file": "TOOLS.md",
+      "x": 4660,
+      "y": 1880,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_scripts_check_desktop_assert",
+      "type": "file",
+      "file": "assert_1.md",
+      "x": 4860,
+      "y": 1880,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_scripts_release_test_assert",
+      "type": "file",
+      "file": "assert_2.md",
+      "x": 5060,
+      "y": 1880,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_scripts_check_desktop_call",
+      "type": "file",
+      "file": "call().md",
+      "x": 5260,
+      "y": 1880,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_scripts_check_desktop",
+      "type": "file",
+      "file": "check-desktop.cjs.md",
+      "x": 5460,
+      "y": 1880,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_scripts_release_assets_checkfolder",
+      "type": "file",
+      "file": "checkFolder().md",
+      "x": 5660,
+      "y": 1880,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_electron_main_createwindow",
+      "type": "file",
+      "file": "createWindow().md",
+      "x": 5860,
+      "y": 1880,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_scripts_release_assets_expectedassets",
+      "type": "file",
+      "file": "expectedAssets().md",
+      "x": 6060,
+      "y": 1880,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_electron_updater_explain",
+      "type": "file",
+      "file": "explain().md",
+      "x": 4660,
+      "y": 1960,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_electron_updater_fs",
+      "type": "file",
+      "file": "fs_2.md",
+      "x": 4860,
+      "y": 1960,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_scripts_check_desktop_fs",
+      "type": "file",
+      "file": "fs_3.md",
+      "x": 5060,
+      "y": 1960,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_scripts_release_assets_fs",
+      "type": "file",
+      "file": "fs_4.md",
+      "x": 5260,
+      "y": 1960,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_scripts_release_test_fs",
+      "type": "file",
+      "file": "fs_5.md",
+      "x": 5460,
+      "y": 1960,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_scripts_smoke_packaged_fs",
+      "type": "file",
+      "file": "fs_6.md",
+      "x": 5660,
+      "y": 1960,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_electron_main_http",
+      "type": "file",
+      "file": "http.md",
+      "x": 5860,
+      "y": 1960,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_electron_updater_machasdeveloperid",
+      "type": "file",
+      "file": "macHasDeveloperId().md",
+      "x": 6060,
+      "y": 1960,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_electron_main",
+      "type": "file",
+      "file": "main.cjs.md",
+      "x": 4660,
+      "y": 2040,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_electron_updater_manualhint",
+      "type": "file",
+      "file": "manualHint().md",
+      "x": 4860,
+      "y": 2040,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_scripts_check_desktop_os",
+      "type": "file",
+      "file": "os_3.md",
+      "x": 5060,
+      "y": 2040,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_scripts_release_test_os",
+      "type": "file",
+      "file": "os_4.md",
+      "x": 5260,
+      "y": 2040,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_scripts_smoke_packaged_os",
+      "type": "file",
+      "file": "os_5.md",
+      "x": 5460,
+      "y": 2040,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_electron_main_path",
+      "type": "file",
+      "file": "path_2.md",
+      "x": 5660,
+      "y": 2040,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_electron_updater_path",
+      "type": "file",
+      "file": "path_3.md",
+      "x": 5860,
+      "y": 2040,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_scripts_check_desktop_path",
+      "type": "file",
+      "file": "path_4.md",
+      "x": 6060,
+      "y": 2040,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_scripts_release_assets_path",
+      "type": "file",
+      "file": "path_5.md",
+      "x": 4660,
+      "y": 2120,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_scripts_release_test_path",
+      "type": "file",
+      "file": "path_6.md",
+      "x": 4860,
+      "y": 2120,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_scripts_smoke_packaged_path",
+      "type": "file",
+      "file": "path_7.md",
+      "x": 5060,
+      "y": 2120,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_scripts_smoke_packaged_post",
+      "type": "file",
+      "file": "post().md",
+      "x": 5260,
+      "y": 2120,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_electron_updater_prefsfile",
+      "type": "file",
+      "file": "prefsFile().md",
+      "x": 5460,
+      "y": 2120,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_scripts_smoke_packaged_profile",
+      "type": "file",
+      "file": "profile.md",
+      "x": 5660,
+      "y": 2120,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_electron_updater_readauto",
+      "type": "file",
+      "file": "readAuto().md",
+      "x": 5860,
+      "y": 2120,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_electron_updater_readpackagetype",
+      "type": "file",
+      "file": "readPackageType().md",
+      "x": 6060,
+      "y": 2120,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_ref_node_assert",
+      "type": "file",
+      "file": "ref_node_assert.md",
+      "x": 4660,
+      "y": 2200,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_ref_node_child_process",
+      "type": "file",
+      "file": "ref_node_child_process.md",
+      "x": 4860,
+      "y": 2200,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_ref_node_crypto",
+      "type": "file",
+      "file": "ref_node_crypto.md",
+      "x": 5060,
+      "y": 2200,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_ref_node_fs",
+      "type": "file",
+      "file": "ref_node_fs.md",
+      "x": 5260,
+      "y": 2200,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_ref_node_http",
+      "type": "file",
+      "file": "ref_node_http.md",
+      "x": 5460,
+      "y": 2200,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_ref_node_os",
+      "type": "file",
+      "file": "ref_node_os.md",
+      "x": 5660,
+      "y": 2200,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_ref_node_path",
+      "type": "file",
+      "file": "ref_node_path.md",
+      "x": 5860,
+      "y": 2200,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_scripts_release_assets",
+      "type": "file",
+      "file": "release-assets.cjs.md",
+      "x": 6060,
+      "y": 2200,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_scripts_release_test",
+      "type": "file",
+      "file": "release.test.cjs.md",
+      "x": 4660,
+      "y": 2280,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_scripts_check_desktop_run",
+      "type": "file",
+      "file": "run().md",
+      "x": 4860,
+      "y": 2280,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_electron_updater_setupupdates",
+      "type": "file",
+      "file": "setupUpdates().md",
+      "x": 5060,
+      "y": 2280,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_scripts_smoke_packaged",
+      "type": "file",
+      "file": "smoke-packaged.cjs.md",
+      "x": 5260,
+      "y": 2280,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_electron_main_startmcpserver",
+      "type": "file",
+      "file": "startMcpServer().md",
+      "x": 5460,
+      "y": 2280,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_scripts_release_test_test",
+      "type": "file",
       "file": "test_1.md",
+      "x": 5660,
+      "y": 2280,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_electron_updater",
+      "type": "file",
+      "file": "updater.cjs.md",
+      "x": 5860,
+      "y": 2280,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_scripts_smoke_packaged_wait",
+      "type": "file",
+      "file": "wait().md",
+      "x": 6060,
+      "y": 2280,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_scripts_release_test_workflow",
+      "type": "file",
+      "file": "workflow.md",
+      "x": 4660,
+      "y": 2360,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_scripts_check_desktop_electron_electron",
+      "type": "file",
+      "file": "{ _electron electron }.md",
+      "x": 4860,
+      "y": 2360,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_electron_main_app_browserwindow_shell",
+      "type": "file",
+      "file": "{ app, BrowserWindow, shell }.md",
+      "x": 5060,
+      "y": 2360,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_electron_updater_app_ipcmain_shell",
+      "type": "file",
+      "file": "{ app, ipcMain, shell }.md",
+      "x": 5260,
+      "y": 2360,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_electron_main_randomuuid",
+      "type": "file",
+      "file": "{ randomUUID }.md",
+      "x": 5460,
+      "y": 2360,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_scripts_smoke_packaged_spawn",
+      "type": "file",
+      "file": "{ spawn }_1.md",
+      "x": 5660,
+      "y": 2360,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_scripts_check_desktop_spawn_execfilesync",
+      "type": "file",
+      "file": "{ spawn, execFileSync }.md",
+      "x": 5860,
+      "y": 2360,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_electron_updater_spawnsync",
+      "type": "file",
+      "file": "{ spawnSync }.md",
+      "x": 6060,
+      "y": 2360,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "g18",
+      "type": "group",
+      "label": "Community 18",
       "x": 6700,
-      "y": 2740,
+      "y": 1800,
+      "width": 880,
+      "height": 420,
+      "color": "3"
+    },
+    {
+      "id": "n_github_workflows_release_permissions_contents",
+      "type": "file",
+      "file": "contents.md",
+      "x": 6720,
+      "y": 1880,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_github_workflows_release_jobs",
+      "type": "file",
+      "file": "jobs.md",
+      "x": 6920,
+      "y": 1880,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_github_workflows_release_name",
+      "type": "file",
+      "file": "name_3.md",
+      "x": 7120,
+      "y": 1880,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_github_workflows_release_release_name",
+      "type": "file",
+      "file": "name_4.md",
+      "x": 7320,
+      "y": 1880,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_github_workflows_release_release_needs",
+      "type": "file",
+      "file": "needs.md",
+      "x": 6720,
+      "y": 1960,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_github_workflows_release_permissions",
+      "type": "file",
+      "file": "permissions.md",
+      "x": 6920,
+      "y": 1960,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_github_workflows_release_release_permissions",
+      "type": "file",
+      "file": "permissions_1.md",
+      "x": 7120,
+      "y": 1960,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_github_workflows_release_jobs_release",
+      "type": "file",
+      "file": "release.md",
+      "x": 7320,
+      "y": 1960,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_github_workflows_release",
+      "type": "file",
+      "file": "release.yml.md",
+      "x": 6720,
+      "y": 2040,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_github_workflows_release_release_runs_on",
+      "type": "file",
+      "file": "runs-on_1.md",
+      "x": 6920,
+      "y": 2040,
       "width": 180,
       "height": 60
     },
@@ -4129,17 +4196,17 @@
       "type": "group",
       "label": "Community 20",
       "x": 0,
-      "y": 3200,
+      "y": 2700,
       "width": 660,
       "height": 420,
-      "color": "3"
+      "color": "4"
     },
     {
       "id": "n_github_workflows_release_with_cache",
       "type": "file",
       "file": "cache.md",
       "x": 20,
-      "y": 3280,
+      "y": 2780,
       "width": 180,
       "height": 60
     },
@@ -4148,7 +4215,7 @@
       "type": "file",
       "file": "if-no-files-found.md",
       "x": 220,
-      "y": 3280,
+      "y": 2780,
       "width": 180,
       "height": 60
     },
@@ -4157,7 +4224,7 @@
       "type": "file",
       "file": "merge-multiple.md",
       "x": 420,
-      "y": 3280,
+      "y": 2780,
       "width": 180,
       "height": 60
     },
@@ -4166,7 +4233,7 @@
       "type": "file",
       "file": "name_5.md",
       "x": 20,
-      "y": 3360,
+      "y": 2860,
       "width": 180,
       "height": 60
     },
@@ -4175,7 +4242,7 @@
       "type": "file",
       "file": "node-version.md",
       "x": 220,
-      "y": 3360,
+      "y": 2860,
       "width": 180,
       "height": 60
     },
@@ -4184,7 +4251,7 @@
       "type": "file",
       "file": "path_8.md",
       "x": 420,
-      "y": 3360,
+      "y": 2860,
       "width": 180,
       "height": 60
     },
@@ -4193,7 +4260,7 @@
       "type": "file",
       "file": "retention-days.md",
       "x": 20,
-      "y": 3440,
+      "y": 2940,
       "width": 180,
       "height": 60
     },
@@ -4202,7 +4269,7 @@
       "type": "file",
       "file": "with.md",
       "x": 220,
-      "y": 3440,
+      "y": 2940,
       "width": 180,
       "height": 60
     },
@@ -4211,17 +4278,17 @@
       "type": "group",
       "label": "Community 21",
       "x": 1180,
-      "y": 3200,
+      "y": 2700,
       "width": 660,
       "height": 420,
-      "color": "4"
+      "color": "5"
     },
     {
       "id": "n_github_workflows_release_steps_if",
       "type": "file",
       "file": "if.md",
       "x": 1200,
-      "y": 3280,
+      "y": 2780,
       "width": 180,
       "height": 60
     },
@@ -4230,7 +4297,7 @@
       "type": "file",
       "file": "name_6.md",
       "x": 1400,
-      "y": 3280,
+      "y": 2780,
       "width": 180,
       "height": 60
     },
@@ -4239,7 +4306,7 @@
       "type": "file",
       "file": "run.md",
       "x": 1600,
-      "y": 3280,
+      "y": 2780,
       "width": 180,
       "height": 60
     },
@@ -4248,7 +4315,7 @@
       "type": "file",
       "file": "shell.md",
       "x": 1200,
-      "y": 3360,
+      "y": 2860,
       "width": 180,
       "height": 60
     },
@@ -4257,7 +4324,7 @@
       "type": "file",
       "file": "steps.md",
       "x": 1400,
-      "y": 3360,
+      "y": 2860,
       "width": 180,
       "height": 60
     },
@@ -4266,7 +4333,7 @@
       "type": "file",
       "file": "steps_1.md",
       "x": 1600,
-      "y": 3360,
+      "y": 2860,
       "width": 180,
       "height": 60
     },
@@ -4275,7 +4342,7 @@
       "type": "file",
       "file": "uses.md",
       "x": 1200,
-      "y": 3440,
+      "y": 2940,
       "width": 180,
       "height": 60
     },
@@ -4283,18 +4350,18 @@
       "id": "g22",
       "type": "group",
       "label": "Community 22",
-      "x": 3020,
-      "y": 3200,
+      "x": 2800,
+      "y": 2700,
       "width": 660,
       "height": 400,
-      "color": "5"
+      "color": "6"
     },
     {
       "id": "n_github_workflows_release_on",
       "type": "file",
       "file": "on.md",
-      "x": 3040,
-      "y": 3280,
+      "x": 2820,
+      "y": 2780,
       "width": 180,
       "height": 60
     },
@@ -4302,8 +4369,8 @@
       "id": "n_github_workflows_release_on_pull_request",
       "type": "file",
       "file": "pull_request.md",
-      "x": 3240,
-      "y": 3280,
+      "x": 3020,
+      "y": 2780,
       "width": 180,
       "height": 60
     },
@@ -4311,8 +4378,8 @@
       "id": "n_github_workflows_release_on_push",
       "type": "file",
       "file": "push.md",
-      "x": 3440,
-      "y": 3280,
+      "x": 3220,
+      "y": 2780,
       "width": 180,
       "height": 60
     },
@@ -4320,8 +4387,8 @@
       "id": "n_github_workflows_release_push_tags",
       "type": "file",
       "file": "tags.md",
-      "x": 3040,
-      "y": 3360,
+      "x": 2820,
+      "y": 2860,
       "width": 180,
       "height": 60
     },
@@ -4329,8 +4396,8 @@
       "id": "n_github_workflows_release_on_workflow_dispatch",
       "type": "file",
       "file": "workflow_dispatch.md",
-      "x": 3240,
-      "y": 3360,
+      "x": 3020,
+      "y": 2860,
       "width": 180,
       "height": 60
     },
@@ -4338,18 +4405,18 @@
       "id": "g24",
       "type": "group",
       "label": "Community 24",
-      "x": 4420,
-      "y": 3200,
+      "x": 4640,
+      "y": 2700,
       "width": 600,
       "height": 400,
-      "color": "6"
+      "color": "1"
     },
     {
       "id": "n_github_workflows_release_concurrency_cancel_in_progress",
       "type": "file",
       "file": "cancel-in-progress.md",
-      "x": 4440,
-      "y": 3280,
+      "x": 4660,
+      "y": 2780,
       "width": 180,
       "height": 60
     },
@@ -4357,8 +4424,8 @@
       "id": "n_github_workflows_release_concurrency",
       "type": "file",
       "file": "concurrency.md",
-      "x": 4640,
-      "y": 3280,
+      "x": 4860,
+      "y": 2780,
       "width": 180,
       "height": 60
     },
@@ -4366,8 +4433,8 @@
       "id": "n_github_workflows_release_concurrency_group",
       "type": "file",
       "file": "group.md",
-      "x": 4440,
-      "y": 3360,
+      "x": 4660,
+      "y": 2860,
       "width": 180,
       "height": 60
     }
@@ -4383,96 +4450,6 @@
       "id": "e_src_updates_src_updates_updatestate",
       "fromNode": "n_src_updates",
       "toNode": "n_src_updates_updatestate",
-      "label": "contains [EXTRACTED]"
-    },
-    {
-      "id": "e_src_ai_src_ai_aiprovidersstate",
-      "fromNode": "n_src_ai",
-      "toNode": "n_src_ai_aiprovidersstate",
-      "label": "contains [EXTRACTED]"
-    },
-    {
-      "id": "e_src_screens_chat_src_ai_chatmessageparam",
-      "fromNode": "n_src_screens_chat",
-      "toNode": "n_src_ai_chatmessageparam",
-      "label": "imports [EXTRACTED]"
-    },
-    {
-      "id": "e_src_ai_src_ai_chatmessageparam",
-      "fromNode": "n_src_ai",
-      "toNode": "n_src_ai_chatmessageparam",
-      "label": "contains [EXTRACTED]"
-    },
-    {
-      "id": "e_src_ai_src_ai_chatreply",
-      "fromNode": "n_src_ai",
-      "toNode": "n_src_ai_chatreply",
-      "label": "contains [EXTRACTED]"
-    },
-    {
-      "id": "e_src_ai_src_ai_desktopaiapi",
-      "fromNode": "n_src_ai",
-      "toNode": "n_src_ai_desktopaiapi",
-      "label": "contains [EXTRACTED]"
-    },
-    {
-      "id": "e_src_ai_src_ai_providermethod",
-      "fromNode": "n_src_ai",
-      "toNode": "n_src_ai_providermethod",
-      "label": "contains [EXTRACTED]"
-    },
-    {
-      "id": "e_src_ai_src_ai_providermodelinfo",
-      "fromNode": "n_src_ai",
-      "toNode": "n_src_ai_providermodelinfo",
-      "label": "contains [EXTRACTED]"
-    },
-    {
-      "id": "e_src_screens_models_src_ai_providerpublicstate",
-      "fromNode": "n_src_screens_models",
-      "toNode": "n_src_ai_providerpublicstate",
-      "label": "imports [EXTRACTED]"
-    },
-    {
-      "id": "e_src_ai_src_ai_providerpublicstate",
-      "fromNode": "n_src_ai",
-      "toNode": "n_src_ai_providerpublicstate",
-      "label": "contains [EXTRACTED]"
-    },
-    {
-      "id": "e_src_ai_src_data_providerid",
-      "fromNode": "n_src_ai",
-      "toNode": "n_src_data_providerid",
-      "label": "imports [EXTRACTED]"
-    },
-    {
-      "id": "e_src_screens_chat_src_data_providerid",
-      "fromNode": "n_src_screens_chat",
-      "toNode": "n_src_data_providerid",
-      "label": "imports [EXTRACTED]"
-    },
-    {
-      "id": "e_src_screens_models_src_data_providerid",
-      "fromNode": "n_src_screens_models",
-      "toNode": "n_src_data_providerid",
-      "label": "imports [EXTRACTED]"
-    },
-    {
-      "id": "e_src_data_src_data_providerid",
-      "fromNode": "n_src_data",
-      "toNode": "n_src_data_providerid",
-      "label": "contains [EXTRACTED]"
-    },
-    {
-      "id": "e_src_screens_chat_src_screens_chat_msg",
-      "fromNode": "n_src_screens_chat",
-      "toNode": "n_src_screens_chat_msg",
-      "label": "contains [EXTRACTED]"
-    },
-    {
-      "id": "e_src_screens_chat_src_screens_chat_saved",
-      "fromNode": "n_src_screens_chat",
-      "toNode": "n_src_screens_chat_saved",
       "label": "contains [EXTRACTED]"
     },
     {
@@ -4496,12 +4473,6 @@
     {
       "id": "e_src_screens_projects_src_data_agent",
       "fromNode": "n_src_screens_projects",
-      "toNode": "n_src_data_agent",
-      "label": "imports [EXTRACTED]"
-    },
-    {
-      "id": "e_src_screens_routines_src_data_agent",
-      "fromNode": "n_src_screens_routines",
       "toNode": "n_src_data_agent",
       "label": "imports [EXTRACTED]"
     },
@@ -4596,6 +4567,60 @@
       "label": "contains [EXTRACTED]"
     },
     {
+      "id": "e_src_ai_src_ai_aiprovidersstate",
+      "fromNode": "n_src_ai",
+      "toNode": "n_src_ai_aiprovidersstate",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_src_store_src_ai_chatmessageparam",
+      "fromNode": "n_src_store",
+      "toNode": "n_src_ai_chatmessageparam",
+      "label": "imports [EXTRACTED]"
+    },
+    {
+      "id": "e_src_ai_src_ai_chatmessageparam",
+      "fromNode": "n_src_ai",
+      "toNode": "n_src_ai_chatmessageparam",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_src_ai_src_ai_chatreply",
+      "fromNode": "n_src_ai",
+      "toNode": "n_src_ai_chatreply",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_src_ai_src_ai_desktopaiapi",
+      "fromNode": "n_src_ai",
+      "toNode": "n_src_ai_desktopaiapi",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_src_ai_src_ai_providermethod",
+      "fromNode": "n_src_ai",
+      "toNode": "n_src_ai_providermethod",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_src_ai_src_ai_providermodelinfo",
+      "fromNode": "n_src_ai",
+      "toNode": "n_src_ai_providermodelinfo",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_src_screens_models_src_ai_providerpublicstate",
+      "fromNode": "n_src_screens_models",
+      "toNode": "n_src_ai_providerpublicstate",
+      "label": "imports [EXTRACTED]"
+    },
+    {
+      "id": "e_src_ai_src_ai_providerpublicstate",
+      "fromNode": "n_src_ai",
+      "toNode": "n_src_ai_providerpublicstate",
+      "label": "contains [EXTRACTED]"
+    },
+    {
       "id": "e_src_store_src_data_approval",
       "fromNode": "n_src_store",
       "toNode": "n_src_data_approval",
@@ -4680,6 +4705,42 @@
       "label": "contains [EXTRACTED]"
     },
     {
+      "id": "e_src_ai_src_data_providerid",
+      "fromNode": "n_src_ai",
+      "toNode": "n_src_data_providerid",
+      "label": "imports [EXTRACTED]"
+    },
+    {
+      "id": "e_src_screens_chat_src_data_providerid",
+      "fromNode": "n_src_screens_chat",
+      "toNode": "n_src_data_providerid",
+      "label": "imports [EXTRACTED]"
+    },
+    {
+      "id": "e_src_screens_models_src_data_providerid",
+      "fromNode": "n_src_screens_models",
+      "toNode": "n_src_data_providerid",
+      "label": "imports [EXTRACTED]"
+    },
+    {
+      "id": "e_src_data_src_data_providerid",
+      "fromNode": "n_src_data",
+      "toNode": "n_src_data_providerid",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_src_screens_routines_src_data_routine",
+      "fromNode": "n_src_screens_routines",
+      "toNode": "n_src_data_routine",
+      "label": "imports [EXTRACTED]"
+    },
+    {
+      "id": "e_src_store_src_data_routine",
+      "fromNode": "n_src_store",
+      "toNode": "n_src_data_routine",
+      "label": "imports [EXTRACTED]"
+    },
+    {
       "id": "e_src_data_src_data_routine",
       "fromNode": "n_src_data",
       "toNode": "n_src_data_routine",
@@ -4728,6 +4789,12 @@
       "label": "contains [EXTRACTED]"
     },
     {
+      "id": "e_src_screens_chat_src_screens_chat_msg",
+      "fromNode": "n_src_screens_chat",
+      "toNode": "n_src_screens_chat_msg",
+      "label": "contains [EXTRACTED]"
+    },
+    {
       "id": "e_src_store_src_store_aicontroller",
       "fromNode": "n_src_store",
       "toNode": "n_src_store_aicontroller",
@@ -4752,40 +4819,22 @@
       "label": "contains [EXTRACTED]"
     },
     {
+      "id": "e_src_screens_chat_src_store_savedmsg",
+      "fromNode": "n_src_screens_chat",
+      "toNode": "n_src_store_savedmsg",
+      "label": "imports [EXTRACTED]"
+    },
+    {
+      "id": "e_src_store_src_store_savedmsg",
+      "fromNode": "n_src_store",
+      "toNode": "n_src_store_savedmsg",
+      "label": "contains [EXTRACTED]"
+    },
+    {
       "id": "e_src_store_src_store_usage",
       "fromNode": "n_src_store",
       "toNode": "n_src_store_usage",
       "label": "contains [EXTRACTED]"
-    },
-    {
-      "id": "e_scripts_release_assets_checkfolder_scripts_release_assets_expectedassets",
-      "fromNode": "n_scripts_release_assets_checkfolder",
-      "toNode": "n_scripts_release_assets_expectedassets",
-      "label": "calls [EXTRACTED]"
-    },
-    {
-      "id": "e_scripts_release_test_scripts_release_assets_checkfolder",
-      "fromNode": "n_scripts_release_test",
-      "toNode": "n_scripts_release_assets_checkfolder",
-      "label": "imports [EXTRACTED]"
-    },
-    {
-      "id": "e_scripts_release_assets_scripts_release_assets_checkfolder",
-      "fromNode": "n_scripts_release_assets",
-      "toNode": "n_scripts_release_assets_checkfolder",
-      "label": "indirect_call [INFERRED]"
-    },
-    {
-      "id": "e_scripts_release_test_scripts_release_assets_expectedassets",
-      "fromNode": "n_scripts_release_test",
-      "toNode": "n_scripts_release_assets_expectedassets",
-      "label": "imports [EXTRACTED]"
-    },
-    {
-      "id": "e_scripts_release_assets_scripts_release_assets_expectedassets",
-      "fromNode": "n_scripts_release_assets",
-      "toNode": "n_scripts_release_assets_expectedassets",
-      "label": "indirect_call [INFERRED]"
     },
     {
       "id": "e_src_screens_settings_settings_src_screens_settings_row",
@@ -4797,6 +4846,48 @@
       "id": "e_src_screens_settings_src_screens_settings_row",
       "fromNode": "n_src_screens_settings",
       "toNode": "n_src_screens_settings_row",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_src_screens_settings_savedselect_src_screens_settings_usesetting",
+      "fromNode": "n_src_screens_settings_savedselect",
+      "toNode": "n_src_screens_settings_usesetting",
+      "label": "calls [EXTRACTED]"
+    },
+    {
+      "id": "e_src_screens_settings_settings_src_screens_settings_savedselect",
+      "fromNode": "n_src_screens_settings_settings",
+      "toNode": "n_src_screens_settings_savedselect",
+      "label": "calls [EXTRACTED]"
+    },
+    {
+      "id": "e_src_screens_settings_src_screens_settings_savedselect",
+      "fromNode": "n_src_screens_settings",
+      "toNode": "n_src_screens_settings_savedselect",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_src_screens_settings_savedtoggle_src_screens_settings_usesetting",
+      "fromNode": "n_src_screens_settings_savedtoggle",
+      "toNode": "n_src_screens_settings_usesetting",
+      "label": "calls [EXTRACTED]"
+    },
+    {
+      "id": "e_src_screens_settings_savedtoggle_src_ui_toggle",
+      "fromNode": "n_src_screens_settings_savedtoggle",
+      "toNode": "n_src_ui_toggle",
+      "label": "calls [EXTRACTED]"
+    },
+    {
+      "id": "e_src_screens_settings_settings_src_screens_settings_savedtoggle",
+      "fromNode": "n_src_screens_settings_settings",
+      "toNode": "n_src_screens_settings_savedtoggle",
+      "label": "calls [EXTRACTED]"
+    },
+    {
+      "id": "e_src_screens_settings_src_screens_settings_savedtoggle",
+      "fromNode": "n_src_screens_settings",
+      "toNode": "n_src_screens_settings_savedtoggle",
       "label": "contains [EXTRACTED]"
     },
     {
@@ -4830,12 +4921,6 @@
       "label": "calls [EXTRACTED]"
     },
     {
-      "id": "e_src_screens_settings_settings_src_ui_toggle",
-      "fromNode": "n_src_screens_settings_settings",
-      "toNode": "n_src_ui_toggle",
-      "label": "calls [EXTRACTED]"
-    },
-    {
       "id": "e_src_screens_settings_settings_src_updates_updateline",
       "fromNode": "n_src_screens_settings_settings",
       "toNode": "n_src_updates_updateline",
@@ -4860,6 +4945,12 @@
       "label": "calls [EXTRACTED]"
     },
     {
+      "id": "e_src_screens_settings_settings_src_ui_toggle",
+      "fromNode": "n_src_screens_settings_settings",
+      "toNode": "n_src_ui_toggle",
+      "label": "calls [EXTRACTED]"
+    },
+    {
       "id": "e_src_screens_settings_src_screens_settings_settings",
       "fromNode": "n_src_screens_settings",
       "toNode": "n_src_screens_settings_settings",
@@ -4870,6 +4961,18 @@
       "fromNode": "n_src_app",
       "toNode": "n_src_screens_settings_settings",
       "label": "indirect_call [INFERRED]"
+    },
+    {
+      "id": "e_src_screens_settings_usesetting_src_data_savedpref",
+      "fromNode": "n_src_screens_settings_usesetting",
+      "toNode": "n_src_data_savedpref",
+      "label": "calls [EXTRACTED]"
+    },
+    {
+      "id": "e_src_screens_settings_src_screens_settings_usesetting",
+      "fromNode": "n_src_screens_settings",
+      "toNode": "n_src_screens_settings_usesetting",
+      "label": "contains [EXTRACTED]"
     },
     {
       "id": "e_src_updates_downloadprogress_src_ui_progress",
@@ -4971,336 +5074,6 @@
       "id": "e_src_updates_src_updates_useupdates",
       "fromNode": "n_src_updates",
       "toNode": "n_src_updates_useupdates",
-      "label": "contains [EXTRACTED]"
-    },
-    {
-      "id": "e_src_ai_ismodelreadyforchat_src_ai_canchat",
-      "fromNode": "n_src_ai_ismodelreadyforchat",
-      "toNode": "n_src_ai_canchat",
-      "label": "calls [EXTRACTED]"
-    },
-    {
-      "id": "e_src_screens_chat_modelpicker_src_ai_canchat",
-      "fromNode": "n_src_screens_chat_modelpicker",
-      "toNode": "n_src_ai_canchat",
-      "label": "calls [EXTRACTED]"
-    },
-    {
-      "id": "e_src_screens_connections_aiproviderssummary_src_ai_canchat",
-      "fromNode": "n_src_screens_connections_aiproviderssummary",
-      "toNode": "n_src_ai_canchat",
-      "label": "calls [EXTRACTED]"
-    },
-    {
-      "id": "e_src_screens_models_models_src_ai_canchat",
-      "fromNode": "n_src_screens_models_models",
-      "toNode": "n_src_ai_canchat",
-      "label": "calls [EXTRACTED]"
-    },
-    {
-      "id": "e_src_screens_chat_src_ai_canchat",
-      "fromNode": "n_src_screens_chat",
-      "toNode": "n_src_ai_canchat",
-      "label": "imports [EXTRACTED]"
-    },
-    {
-      "id": "e_src_screens_connections_src_ai_canchat",
-      "fromNode": "n_src_screens_connections",
-      "toNode": "n_src_ai_canchat",
-      "label": "imports [EXTRACTED]"
-    },
-    {
-      "id": "e_src_screens_models_src_ai_canchat",
-      "fromNode": "n_src_screens_models",
-      "toNode": "n_src_ai_canchat",
-      "label": "imports [EXTRACTED]"
-    },
-    {
-      "id": "e_src_ai_src_ai_canchat",
-      "fromNode": "n_src_ai",
-      "toNode": "n_src_ai_canchat",
-      "label": "contains [EXTRACTED]"
-    },
-    {
-      "id": "e_src_ai_src_ai_fallbackprovider",
-      "fromNode": "n_src_ai",
-      "toNode": "n_src_ai_fallbackprovider",
-      "label": "contains [EXTRACTED]"
-    },
-    {
-      "id": "e_src_screens_chat_chat_src_ai_formatipcerror",
-      "fromNode": "n_src_screens_chat_chat",
-      "toNode": "n_src_ai_formatipcerror",
-      "label": "calls [EXTRACTED]"
-    },
-    {
-      "id": "e_src_screens_chat_modelpicker_src_ai_formatipcerror",
-      "fromNode": "n_src_screens_chat_modelpicker",
-      "toNode": "n_src_ai_formatipcerror",
-      "label": "calls [EXTRACTED]"
-    },
-    {
-      "id": "e_src_screens_models_models_src_ai_formatipcerror",
-      "fromNode": "n_src_screens_models_models",
-      "toNode": "n_src_ai_formatipcerror",
-      "label": "calls [EXTRACTED]"
-    },
-    {
-      "id": "e_src_screens_models_providerkeydialog_src_ai_formatipcerror",
-      "fromNode": "n_src_screens_models_providerkeydialog",
-      "toNode": "n_src_ai_formatipcerror",
-      "label": "calls [EXTRACTED]"
-    },
-    {
-      "id": "e_src_screens_chat_src_ai_formatipcerror",
-      "fromNode": "n_src_screens_chat",
-      "toNode": "n_src_ai_formatipcerror",
-      "label": "imports [EXTRACTED]"
-    },
-    {
-      "id": "e_src_screens_models_src_ai_formatipcerror",
-      "fromNode": "n_src_screens_models",
-      "toNode": "n_src_ai_formatipcerror",
-      "label": "imports [EXTRACTED]"
-    },
-    {
-      "id": "e_src_ai_src_ai_formatipcerror",
-      "fromNode": "n_src_ai",
-      "toNode": "n_src_ai_formatipcerror",
-      "label": "contains [EXTRACTED]"
-    },
-    {
-      "id": "e_src_ai_ismodelreadyforchat_src_ai_providerformodel",
-      "fromNode": "n_src_ai_ismodelreadyforchat",
-      "toNode": "n_src_ai_providerformodel",
-      "label": "calls [EXTRACTED]"
-    },
-    {
-      "id": "e_src_screens_chat_modelpicker_src_ai_ismodelreadyforchat",
-      "fromNode": "n_src_screens_chat_modelpicker",
-      "toNode": "n_src_ai_ismodelreadyforchat",
-      "label": "calls [EXTRACTED]"
-    },
-    {
-      "id": "e_src_screens_chat_src_ai_ismodelreadyforchat",
-      "fromNode": "n_src_screens_chat",
-      "toNode": "n_src_ai_ismodelreadyforchat",
-      "label": "imports [EXTRACTED]"
-    },
-    {
-      "id": "e_src_ai_src_ai_ismodelreadyforchat",
-      "fromNode": "n_src_ai",
-      "toNode": "n_src_ai_ismodelreadyforchat",
-      "label": "contains [EXTRACTED]"
-    },
-    {
-      "id": "e_src_ai_src_ai_providerformodel",
-      "fromNode": "n_src_ai",
-      "toNode": "n_src_ai_providerformodel",
-      "label": "contains [EXTRACTED]"
-    },
-    {
-      "id": "e_src_screens_chat_chat_src_data_threadsfor",
-      "fromNode": "n_src_screens_chat_chat",
-      "toNode": "n_src_data_threadsfor",
-      "label": "calls [EXTRACTED]"
-    },
-    {
-      "id": "e_src_shell_sidebar_src_data_threadsfor",
-      "fromNode": "n_src_shell_sidebar",
-      "toNode": "n_src_data_threadsfor",
-      "label": "calls [EXTRACTED]"
-    },
-    {
-      "id": "e_src_screens_chat_src_data_threadsfor",
-      "fromNode": "n_src_screens_chat",
-      "toNode": "n_src_data_threadsfor",
-      "label": "imports [EXTRACTED]"
-    },
-    {
-      "id": "e_src_shell_src_data_threadsfor",
-      "fromNode": "n_src_shell",
-      "toNode": "n_src_data_threadsfor",
-      "label": "imports [EXTRACTED]"
-    },
-    {
-      "id": "e_src_data_src_data_threadsfor",
-      "fromNode": "n_src_data",
-      "toNode": "n_src_data_threadsfor",
-      "label": "contains [EXTRACTED]"
-    },
-    {
-      "id": "e_src_screens_chat_chat_src_store_chatkey",
-      "fromNode": "n_src_screens_chat_chat",
-      "toNode": "n_src_store_chatkey",
-      "label": "calls [EXTRACTED]"
-    },
-    {
-      "id": "e_src_screens_chat_chat_src_ui_agentdot",
-      "fromNode": "n_src_screens_chat_chat",
-      "toNode": "n_src_ui_agentdot",
-      "label": "calls [EXTRACTED]"
-    },
-    {
-      "id": "e_src_screens_chat_chat_src_screens_chat_modelpicker",
-      "fromNode": "n_src_screens_chat_chat",
-      "toNode": "n_src_screens_chat_modelpicker",
-      "label": "calls [EXTRACTED]"
-    },
-    {
-      "id": "e_src_screens_chat_chat_src_ui_iconbtn",
-      "fromNode": "n_src_screens_chat_chat",
-      "toNode": "n_src_ui_iconbtn",
-      "label": "calls [EXTRACTED]"
-    },
-    {
-      "id": "e_src_screens_chat_chat_src_screens_chat_contextpanel",
-      "fromNode": "n_src_screens_chat_chat",
-      "toNode": "n_src_screens_chat_contextpanel",
-      "label": "calls [EXTRACTED]"
-    },
-    {
-      "id": "e_src_screens_chat_chat_src_store_useapp",
-      "fromNode": "n_src_screens_chat_chat",
-      "toNode": "n_src_store_useapp",
-      "label": "calls [EXTRACTED]"
-    },
-    {
-      "id": "e_src_screens_chat_chat_src_screens_chat_load",
-      "fromNode": "n_src_screens_chat_chat",
-      "toNode": "n_src_screens_chat_load",
-      "label": "calls [EXTRACTED]"
-    },
-    {
-      "id": "e_src_screens_chat_chat_src_screens_chat_save",
-      "fromNode": "n_src_screens_chat_chat",
-      "toNode": "n_src_screens_chat_save",
-      "label": "calls [EXTRACTED]"
-    },
-    {
-      "id": "e_src_screens_chat_chat_src_store_go",
-      "fromNode": "n_src_screens_chat_chat",
-      "toNode": "n_src_store_go",
-      "label": "calls [EXTRACTED]"
-    },
-    {
-      "id": "e_src_screens_chat_chat_src_ui_btn",
-      "fromNode": "n_src_screens_chat_chat",
-      "toNode": "n_src_ui_btn",
-      "label": "calls [EXTRACTED]"
-    },
-    {
-      "id": "e_src_screens_chat_src_screens_chat_chat",
-      "fromNode": "n_src_screens_chat",
-      "toNode": "n_src_screens_chat_chat",
-      "label": "contains [EXTRACTED]"
-    },
-    {
-      "id": "e_src_app_src_screens_chat_chat",
-      "fromNode": "n_src_app",
-      "toNode": "n_src_screens_chat_chat",
-      "label": "indirect_call [INFERRED]"
-    },
-    {
-      "id": "e_src_screens_chat_contextpanel_src_store_useapp",
-      "fromNode": "n_src_screens_chat_contextpanel",
-      "toNode": "n_src_store_useapp",
-      "label": "calls [EXTRACTED]"
-    },
-    {
-      "id": "e_src_screens_chat_contextpanel_src_store_go",
-      "fromNode": "n_src_screens_chat_contextpanel",
-      "toNode": "n_src_store_go",
-      "label": "calls [EXTRACTED]"
-    },
-    {
-      "id": "e_src_screens_chat_contextpanel_src_ui_iconbtn",
-      "fromNode": "n_src_screens_chat_contextpanel",
-      "toNode": "n_src_ui_iconbtn",
-      "label": "calls [EXTRACTED]"
-    },
-    {
-      "id": "e_src_screens_chat_contextpanel_src_screens_chat_minibrowser",
-      "fromNode": "n_src_screens_chat_contextpanel",
-      "toNode": "n_src_screens_chat_minibrowser",
-      "label": "calls [EXTRACTED]"
-    },
-    {
-      "id": "e_src_screens_chat_contextpanel_src_ui_agentdot",
-      "fromNode": "n_src_screens_chat_contextpanel",
-      "toNode": "n_src_ui_agentdot",
-      "label": "calls [EXTRACTED]"
-    },
-    {
-      "id": "e_src_screens_chat_src_screens_chat_contextpanel",
-      "fromNode": "n_src_screens_chat",
-      "toNode": "n_src_screens_chat_contextpanel",
-      "label": "contains [EXTRACTED]"
-    },
-    {
-      "id": "e_src_screens_chat_load_src_store_chatkey",
-      "fromNode": "n_src_screens_chat_load",
-      "toNode": "n_src_store_chatkey",
-      "label": "calls [EXTRACTED]"
-    },
-    {
-      "id": "e_src_screens_chat_src_screens_chat_load",
-      "fromNode": "n_src_screens_chat",
-      "toNode": "n_src_screens_chat_load",
-      "label": "contains [EXTRACTED]"
-    },
-    {
-      "id": "e_src_screens_chat_src_screens_chat_minibrowser",
-      "fromNode": "n_src_screens_chat",
-      "toNode": "n_src_screens_chat_minibrowser",
-      "label": "contains [EXTRACTED]"
-    },
-    {
-      "id": "e_src_screens_chat_modelpicker_src_store_useapp",
-      "fromNode": "n_src_screens_chat_modelpicker",
-      "toNode": "n_src_store_useapp",
-      "label": "calls [EXTRACTED]"
-    },
-    {
-      "id": "e_src_screens_chat_modelpicker_src_store_go",
-      "fromNode": "n_src_screens_chat_modelpicker",
-      "toNode": "n_src_store_go",
-      "label": "calls [EXTRACTED]"
-    },
-    {
-      "id": "e_src_screens_chat_src_screens_chat_modelpicker",
-      "fromNode": "n_src_screens_chat",
-      "toNode": "n_src_screens_chat_modelpicker",
-      "label": "contains [EXTRACTED]"
-    },
-    {
-      "id": "e_src_screens_chat_save_src_store_chatkey",
-      "fromNode": "n_src_screens_chat_save",
-      "toNode": "n_src_store_chatkey",
-      "label": "calls [EXTRACTED]"
-    },
-    {
-      "id": "e_src_screens_chat_src_screens_chat_save",
-      "fromNode": "n_src_screens_chat",
-      "toNode": "n_src_screens_chat_save",
-      "label": "contains [EXTRACTED]"
-    },
-    {
-      "id": "e_src_store_useappstate_src_store_chatkey",
-      "fromNode": "n_src_store_useappstate",
-      "toNode": "n_src_store_chatkey",
-      "label": "calls [EXTRACTED]"
-    },
-    {
-      "id": "e_src_screens_chat_src_store_chatkey",
-      "fromNode": "n_src_screens_chat",
-      "toNode": "n_src_store_chatkey",
-      "label": "imports [EXTRACTED]"
-    },
-    {
-      "id": "e_src_store_src_store_chatkey",
-      "fromNode": "n_src_store",
-      "toNode": "n_src_store_chatkey",
       "label": "contains [EXTRACTED]"
     },
     {
@@ -5430,6 +5203,186 @@
       "label": "indirect_call [INFERRED]"
     },
     {
+      "id": "e_electron_ai_providers_setupaiproviders_electron_ai_providers_createcredentialstore",
+      "fromNode": "n_electron_ai_providers_setupaiproviders",
+      "toNode": "n_electron_ai_providers_createcredentialstore",
+      "label": "calls [EXTRACTED]"
+    },
+    {
+      "id": "e_scripts_ai_providers_test_electron_ai_providers_createcredentialstore",
+      "fromNode": "n_scripts_ai_providers_test",
+      "toNode": "n_electron_ai_providers_createcredentialstore",
+      "label": "imports [EXTRACTED]"
+    },
+    {
+      "id": "e_electron_ai_providers_createcredentialstore_electron_ai_providers_createcredentialstore_readraw",
+      "fromNode": "n_electron_ai_providers_createcredentialstore",
+      "toNode": "n_electron_ai_providers_createcredentialstore_readraw",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_electron_ai_providers_createcredentialstore_electron_ai_providers_createcredentialstore_writeraw",
+      "fromNode": "n_electron_ai_providers_createcredentialstore",
+      "toNode": "n_electron_ai_providers_createcredentialstore_writeraw",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_electron_ai_providers_createcredentialstore_electron_ai_providers_createcredentialstore_encryptsecret",
+      "fromNode": "n_electron_ai_providers_createcredentialstore",
+      "toNode": "n_electron_ai_providers_createcredentialstore_encryptsecret",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_electron_ai_providers_createcredentialstore_electron_ai_providers_createcredentialstore_decryptsecret",
+      "fromNode": "n_electron_ai_providers_createcredentialstore",
+      "toNode": "n_electron_ai_providers_createcredentialstore_decryptsecret",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_electron_ai_providers_createcredentialstore_electron_ai_providers_createcredentialstore_updateentry",
+      "fromNode": "n_electron_ai_providers_createcredentialstore",
+      "toNode": "n_electron_ai_providers_createcredentialstore_updateentry",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_electron_ai_providers_electron_ai_providers_createcredentialstore",
+      "fromNode": "n_electron_ai_providers",
+      "toNode": "n_electron_ai_providers_createcredentialstore",
+      "label": "indirect_call [INFERRED]"
+    },
+    {
+      "id": "e_electron_ai_providers_createcredentialstore_electron_ai_providers_createcredentialstore_getentry",
+      "fromNode": "n_electron_ai_providers_createcredentialstore",
+      "toNode": "n_electron_ai_providers_createcredentialstore_getentry",
+      "label": "indirect_call [INFERRED]"
+    },
+    {
+      "id": "e_electron_ai_providers_createcredentialstore_electron_ai_providers_createcredentialstore_getapikey",
+      "fromNode": "n_electron_ai_providers_createcredentialstore",
+      "toNode": "n_electron_ai_providers_createcredentialstore_getapikey",
+      "label": "indirect_call [INFERRED]"
+    },
+    {
+      "id": "e_electron_ai_providers_createcredentialstore_electron_ai_providers_createcredentialstore_saveapikey",
+      "fromNode": "n_electron_ai_providers_createcredentialstore",
+      "toNode": "n_electron_ai_providers_createcredentialstore_saveapikey",
+      "label": "indirect_call [INFERRED]"
+    },
+    {
+      "id": "e_electron_ai_providers_createcredentialstore_electron_ai_providers_createcredentialstore_removeapikey",
+      "fromNode": "n_electron_ai_providers_createcredentialstore",
+      "toNode": "n_electron_ai_providers_createcredentialstore_removeapikey",
+      "label": "indirect_call [INFERRED]"
+    },
+    {
+      "id": "e_electron_ai_providers_createcredentialstore_electron_ai_providers_createcredentialstore_setsubscriptionstate",
+      "fromNode": "n_electron_ai_providers_createcredentialstore",
+      "toNode": "n_electron_ai_providers_createcredentialstore_setsubscriptionstate",
+      "label": "indirect_call [INFERRED]"
+    },
+    {
+      "id": "e_electron_ai_providers_createcredentialstore_electron_ai_providers_createcredentialstore_recordtestresult",
+      "fromNode": "n_electron_ai_providers_createcredentialstore",
+      "toNode": "n_electron_ai_providers_createcredentialstore_recordtestresult",
+      "label": "indirect_call [INFERRED]"
+    },
+    {
+      "id": "e_electron_ai_providers_createcredentialstore_electron_ai_providers_createcredentialstore_listpublicstate",
+      "fromNode": "n_electron_ai_providers_createcredentialstore",
+      "toNode": "n_electron_ai_providers_createcredentialstore_listpublicstate",
+      "label": "indirect_call [INFERRED]"
+    },
+    {
+      "id": "e_electron_ai_providers_createcredentialstore_getapikey_electron_ai_providers_createcredentialstore_decryptsecret",
+      "fromNode": "n_electron_ai_providers_createcredentialstore_getapikey",
+      "toNode": "n_electron_ai_providers_createcredentialstore_decryptsecret",
+      "label": "calls [EXTRACTED]"
+    },
+    {
+      "id": "e_electron_ai_providers_createcredentialstore_saveapikey_electron_ai_providers_createcredentialstore_encryptsecret",
+      "fromNode": "n_electron_ai_providers_createcredentialstore_saveapikey",
+      "toNode": "n_electron_ai_providers_createcredentialstore_encryptsecret",
+      "label": "calls [EXTRACTED]"
+    },
+    {
+      "id": "e_electron_ai_providers_createcredentialstore_getapikey_electron_ai_providers_createcredentialstore_getentry",
+      "fromNode": "n_electron_ai_providers_createcredentialstore_getapikey",
+      "toNode": "n_electron_ai_providers_createcredentialstore_getentry",
+      "label": "calls [EXTRACTED]"
+    },
+    {
+      "id": "e_electron_ai_providers_createcredentialstore_getentry_electron_ai_providers_createcredentialstore_readraw",
+      "fromNode": "n_electron_ai_providers_createcredentialstore_getentry",
+      "toNode": "n_electron_ai_providers_createcredentialstore_readraw",
+      "label": "calls [EXTRACTED]"
+    },
+    {
+      "id": "e_electron_ai_providers_createcredentialstore_saveapikey_electron_ai_providers_createcredentialstore_getentry",
+      "fromNode": "n_electron_ai_providers_createcredentialstore_saveapikey",
+      "toNode": "n_electron_ai_providers_createcredentialstore_getentry",
+      "label": "calls [EXTRACTED]"
+    },
+    {
+      "id": "e_electron_ai_providers_createcredentialstore_listpublicstate_electron_ai_providers_createcredentialstore_readraw",
+      "fromNode": "n_electron_ai_providers_createcredentialstore_listpublicstate",
+      "toNode": "n_electron_ai_providers_createcredentialstore_readraw",
+      "label": "calls [EXTRACTED]"
+    },
+    {
+      "id": "e_electron_ai_providers_createcredentialstore_updateentry_electron_ai_providers_createcredentialstore_readraw",
+      "fromNode": "n_electron_ai_providers_createcredentialstore_updateentry",
+      "toNode": "n_electron_ai_providers_createcredentialstore_readraw",
+      "label": "calls [EXTRACTED]"
+    },
+    {
+      "id": "e_electron_ai_providers_createcredentialstore_recordtestresult_electron_ai_providers_createcredentialstore_updateentry",
+      "fromNode": "n_electron_ai_providers_createcredentialstore_recordtestresult",
+      "toNode": "n_electron_ai_providers_createcredentialstore_updateentry",
+      "label": "calls [EXTRACTED]"
+    },
+    {
+      "id": "e_electron_ai_providers_createcredentialstore_removeapikey_electron_ai_providers_createcredentialstore_updateentry",
+      "fromNode": "n_electron_ai_providers_createcredentialstore_removeapikey",
+      "toNode": "n_electron_ai_providers_createcredentialstore_updateentry",
+      "label": "calls [EXTRACTED]"
+    },
+    {
+      "id": "e_electron_ai_providers_createcredentialstore_saveapikey_electron_ai_providers_normalizebaseurl",
+      "fromNode": "n_electron_ai_providers_createcredentialstore_saveapikey",
+      "toNode": "n_electron_ai_providers_normalizebaseurl",
+      "label": "calls [EXTRACTED]"
+    },
+    {
+      "id": "e_electron_ai_providers_createcredentialstore_saveapikey_electron_ai_providers_sanitizemodelid",
+      "fromNode": "n_electron_ai_providers_createcredentialstore_saveapikey",
+      "toNode": "n_electron_ai_providers_sanitizemodelid",
+      "label": "calls [EXTRACTED]"
+    },
+    {
+      "id": "e_electron_ai_providers_createcredentialstore_saveapikey_electron_ai_providers_createcredentialstore_updateentry",
+      "fromNode": "n_electron_ai_providers_createcredentialstore_saveapikey",
+      "toNode": "n_electron_ai_providers_createcredentialstore_updateentry",
+      "label": "calls [EXTRACTED]"
+    },
+    {
+      "id": "e_electron_ai_providers_createcredentialstore_saveapikey_electron_ai_providers_maskkey",
+      "fromNode": "n_electron_ai_providers_createcredentialstore_saveapikey",
+      "toNode": "n_electron_ai_providers_maskkey",
+      "label": "calls [EXTRACTED]"
+    },
+    {
+      "id": "e_electron_ai_providers_createcredentialstore_setsubscriptionstate_electron_ai_providers_createcredentialstore_updateentry",
+      "fromNode": "n_electron_ai_providers_createcredentialstore_setsubscriptionstate",
+      "toNode": "n_electron_ai_providers_createcredentialstore_updateentry",
+      "label": "calls [EXTRACTED]"
+    },
+    {
+      "id": "e_electron_ai_providers_createcredentialstore_updateentry_electron_ai_providers_createcredentialstore_writeraw",
+      "fromNode": "n_electron_ai_providers_createcredentialstore_updateentry",
+      "toNode": "n_electron_ai_providers_createcredentialstore_writeraw",
+      "label": "calls [EXTRACTED]"
+    },
+    {
       "id": "e_electron_ai_providers_verifyproviderapi_electron_ai_providers_extractapierror",
       "fromNode": "n_electron_ai_providers_verifyproviderapi",
       "toNode": "n_electron_ai_providers_extractapierror",
@@ -5460,10 +5413,16 @@
       "label": "indirect_call [INFERRED]"
     },
     {
-      "id": "e_electron_ai_providers_createcredentialstore_saveapikey_electron_ai_providers_normalizebaseurl",
-      "fromNode": "n_electron_ai_providers_createcredentialstore_saveapikey",
-      "toNode": "n_electron_ai_providers_normalizebaseurl",
-      "label": "calls [EXTRACTED]"
+      "id": "e_scripts_ai_providers_test_electron_ai_providers_maskkey",
+      "fromNode": "n_scripts_ai_providers_test",
+      "toNode": "n_electron_ai_providers_maskkey",
+      "label": "imports [EXTRACTED]"
+    },
+    {
+      "id": "e_electron_ai_providers_electron_ai_providers_maskkey",
+      "fromNode": "n_electron_ai_providers",
+      "toNode": "n_electron_ai_providers_maskkey",
+      "label": "indirect_call [INFERRED]"
     },
     {
       "id": "e_electron_ai_providers_verifyproviderapi_electron_ai_providers_normalizebaseurl",
@@ -5490,22 +5449,10 @@
       "label": "contains [EXTRACTED]"
     },
     {
-      "id": "e_electron_ai_providers_createcredentialstore_saveapikey_electron_ai_providers_sanitizemodelid",
-      "fromNode": "n_electron_ai_providers_createcredentialstore_saveapikey",
-      "toNode": "n_electron_ai_providers_sanitizemodelid",
-      "label": "calls [EXTRACTED]"
-    },
-    {
       "id": "e_electron_ai_providers_electron_ai_providers_sanitizemodelid",
       "fromNode": "n_electron_ai_providers",
       "toNode": "n_electron_ai_providers_sanitizemodelid",
       "label": "contains [EXTRACTED]"
-    },
-    {
-      "id": "e_electron_ai_providers_setupaiproviders_electron_ai_providers_createcredentialstore",
-      "fromNode": "n_electron_ai_providers_setupaiproviders",
-      "toNode": "n_electron_ai_providers_createcredentialstore",
-      "label": "calls [EXTRACTED]"
     },
     {
       "id": "e_electron_ai_providers_setupaiproviders_electron_ai_providers_verifyproviderapi",
@@ -5571,6 +5518,126 @@
       "id": "e_electron_ai_providers_electron_ai_providers_tokens",
       "fromNode": "n_electron_ai_providers",
       "toNode": "n_electron_ai_providers_tokens",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_electron_ai_providers_electron_ai_providers_transcript",
+      "fromNode": "n_electron_ai_providers",
+      "toNode": "n_electron_ai_providers_transcript",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_scripts_ai_providers_test_electron_ai_providers_trimmessages",
+      "fromNode": "n_scripts_ai_providers_test",
+      "toNode": "n_electron_ai_providers_trimmessages",
+      "label": "imports [EXTRACTED]"
+    },
+    {
+      "id": "e_electron_ai_providers_electron_ai_providers_trimmessages",
+      "fromNode": "n_electron_ai_providers",
+      "toNode": "n_electron_ai_providers_trimmessages",
+      "label": "indirect_call [INFERRED]"
+    },
+    {
+      "id": "e_scripts_ai_providers_test_electron_ai_providers_verifyproviderapi",
+      "fromNode": "n_scripts_ai_providers_test",
+      "toNode": "n_electron_ai_providers_verifyproviderapi",
+      "label": "imports [EXTRACTED]"
+    },
+    {
+      "id": "e_electron_ai_providers_electron_ai_providers_verifyproviderapi",
+      "fromNode": "n_electron_ai_providers",
+      "toNode": "n_electron_ai_providers_verifyproviderapi",
+      "label": "indirect_call [INFERRED]"
+    },
+    {
+      "id": "e_electron_main_createwindow_electron_main_startmcpserver",
+      "fromNode": "n_electron_main_createwindow",
+      "toNode": "n_electron_main_startmcpserver",
+      "label": "calls [EXTRACTED]"
+    },
+    {
+      "id": "e_electron_main_createwindow_electron_updater_setupupdates",
+      "fromNode": "n_electron_main_createwindow",
+      "toNode": "n_electron_updater_setupupdates",
+      "label": "calls [EXTRACTED]"
+    },
+    {
+      "id": "e_electron_main_electron_main_createwindow",
+      "fromNode": "n_electron_main",
+      "toNode": "n_electron_main_createwindow",
+      "label": "indirect_call [INFERRED]"
+    },
+    {
+      "id": "e_electron_main_electron_main_startmcpserver",
+      "fromNode": "n_electron_main",
+      "toNode": "n_electron_main_startmcpserver",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_electron_updater_setupupdates_electron_updater_explain",
+      "fromNode": "n_electron_updater_setupupdates",
+      "toNode": "n_electron_updater_explain",
+      "label": "calls [EXTRACTED]"
+    },
+    {
+      "id": "e_electron_updater_electron_updater_explain",
+      "fromNode": "n_electron_updater",
+      "toNode": "n_electron_updater_explain",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_electron_updater_electron_updater_machasdeveloperid",
+      "fromNode": "n_electron_updater",
+      "toNode": "n_electron_updater_machasdeveloperid",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_electron_updater_setupupdates_electron_updater_manualhint",
+      "fromNode": "n_electron_updater_setupupdates",
+      "toNode": "n_electron_updater_manualhint",
+      "label": "calls [EXTRACTED]"
+    },
+    {
+      "id": "e_scripts_release_test_electron_updater_manualhint",
+      "fromNode": "n_scripts_release_test",
+      "toNode": "n_electron_updater_manualhint",
+      "label": "imports [EXTRACTED]"
+    },
+    {
+      "id": "e_electron_updater_electron_updater_manualhint",
+      "fromNode": "n_electron_updater",
+      "toNode": "n_electron_updater_manualhint",
+      "label": "indirect_call [INFERRED]"
+    },
+    {
+      "id": "e_electron_updater_readauto_electron_updater_prefsfile",
+      "fromNode": "n_electron_updater_readauto",
+      "toNode": "n_electron_updater_prefsfile",
+      "label": "calls [EXTRACTED]"
+    },
+    {
+      "id": "e_electron_updater_setupupdates_electron_updater_prefsfile",
+      "fromNode": "n_electron_updater_setupupdates",
+      "toNode": "n_electron_updater_prefsfile",
+      "label": "calls [EXTRACTED]"
+    },
+    {
+      "id": "e_electron_updater_electron_updater_prefsfile",
+      "fromNode": "n_electron_updater",
+      "toNode": "n_electron_updater_prefsfile",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_electron_updater_setupupdates_electron_updater_readauto",
+      "fromNode": "n_electron_updater_setupupdates",
+      "toNode": "n_electron_updater_readauto",
+      "label": "calls [EXTRACTED]"
+    },
+    {
+      "id": "e_electron_updater_electron_updater_readauto",
+      "fromNode": "n_electron_updater",
+      "toNode": "n_electron_updater_readauto",
       "label": "contains [EXTRACTED]"
     }
   ]

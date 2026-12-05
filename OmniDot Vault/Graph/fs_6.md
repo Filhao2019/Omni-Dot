@@ -1,17 +1,17 @@
 ---
-source_file: "scripts/ai-providers.test.cjs"
+source_file: "scripts/smoke-packaged.cjs"
 type: "code"
-community: "Community 19"
-location: "L5"
+community: "Community 15"
+location: "L4"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_19
+  - community/Community_15
 ---
 
 # fs
 
 ## Connections
-- [[ai-providers.test.cjs]] - `contains` [EXTRACTED]
+- [[smoke-packaged.cjs]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_19
+#graphify/code #graphify/EXTRACTED #community/Community_15

@@ -1,12 +1,12 @@
 ---
 source_file: "src/screens/Chat.tsx"
 type: "code"
-community: "Community 13"
-location: "L23"
+community: "Community 4"
+location: "L14"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_13
+  - community/Community_4
 ---
 
 # Chat()
@@ -24,7 +24,9 @@ tags:
 - [[go()]] - `calls` [EXTRACTED]
 - [[load()]] - `calls` [EXTRACTED]
 - [[save()]] - `calls` [EXTRACTED]
+- [[systemPromptFor()]] - `calls` [EXTRACTED]
 - [[threadsFor()]] - `calls` [EXTRACTED]
+- [[toParams()]] - `calls` [EXTRACTED]
 - [[useApp()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_13
+#graphify/code #graphify/EXTRACTED #community/Community_4

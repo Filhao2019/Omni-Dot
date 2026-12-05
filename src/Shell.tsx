@@ -3,7 +3,7 @@ import {
   House, Activity, ShieldCheck, FolderKanban, Users, Repeat, Brain, Monitor, Plug, Cpu, Settings,
   Search, Plus, CircleHelp, LogOut, Sparkles, X, Mic, MessageCircle, Square, Menu, Play,
 } from 'lucide-react'
-import { TASKS, ROUTINES, threadsFor } from './data'
+import { TASKS, threadsFor } from './data'
 import { useApp, go } from './store'
 import { AgentDot, Btn, Logo, IconBtn } from './ui'
 
@@ -185,12 +185,12 @@ export function DeleteBotDialog({ id }: { id: string }) {
 }
 
 export function StopAllDialog() {
-  const { stopAllOpen, setStopAllOpen, setPaused } = useApp()
+  const { stopAllOpen, setStopAllOpen, setPaused, routines: all } = useApp()
   const ref = useRef<HTMLDialogElement>(null)
   useEffect(() => { stopAllOpen ? ref.current?.showModal() : ref.current?.close() }, [stopAllOpen])
   const running = TASKS.filter(t => ['running', 'queued', 'input', 'approval'].includes(t.state))
   const done = TASKS.filter(t => t.state === 'completed')
-  const routines = ROUTINES.filter(r => r.active).length
+  const routines = all.filter(r => r.active).length
   return (
     <dialog ref={ref} onClose={() => setStopAllOpen(false)} aria-labelledby="stop-title"
       className="m-auto w-[min(480px,calc(100%-32px))] rounded-3xl p-0 backdrop:bg-black/30 backdrop:backdrop-blur-[2px] shadow-2xl">

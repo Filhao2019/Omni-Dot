@@ -25,5 +25,6 @@ tags:
 - [[go()]] - `calls` [EXTRACTED]
 - [[greeting()]] - `calls` [EXTRACTED]
 - [[useApp()]] - `calls` [EXTRACTED]
+- [[when()]] - `calls` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_3
