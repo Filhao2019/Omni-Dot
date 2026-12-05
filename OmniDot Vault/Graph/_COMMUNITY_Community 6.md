@@ -19,7 +19,7 @@ members: 14
 - [[noUnusedParameters]] - code - tsconfig.json
 - [[skipLibCheck]] - code - tsconfig.json
 - [[strict]] - code - tsconfig.json
-- [[target]] - code - tsconfig.json
+- [[target_1]] - code - tsconfig.json
 - [[tsconfig.json]] - code - tsconfig.json
 - [[types]] - code - tsconfig.json
 

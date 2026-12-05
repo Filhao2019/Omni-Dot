@@ -1,12 +1,12 @@
 ---
 source_file: "src/data.ts"
 type: "code"
-community: "Community 7"
-location: "L23"
+community: "Community 3"
+location: "L29"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_7
+  - community/Community_3
 ---
 
 # agent()
@@ -19,7 +19,6 @@ tags:
 - [[Approvals.tsx]] - `imports` [EXTRACTED]
 - [[Chat()]] - `calls` [EXTRACTED]
 - [[Chat.tsx]] - `imports` [EXTRACTED]
-- [[Handoff()]] - `calls` [EXTRACTED]
 - [[Home()]] - `calls` [EXTRACTED]
 - [[Home.tsx]] - `imports` [EXTRACTED]
 - [[Projects()]] - `calls` [EXTRACTED]
@@ -29,4 +28,4 @@ tags:
 - [[data.ts]] - `contains` [EXTRACTED]
 - [[ui.tsx]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_7
+#graphify/code #graphify/EXTRACTED #community/Community_3

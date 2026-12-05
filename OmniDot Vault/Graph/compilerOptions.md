@@ -21,7 +21,7 @@ tags:
 - [[noUnusedParameters]] - `contains` [EXTRACTED]
 - [[skipLibCheck]] - `contains` [EXTRACTED]
 - [[strict]] - `contains` [EXTRACTED]
-- [[target]] - `contains` [EXTRACTED]
+- [[target_1]] - `contains` [EXTRACTED]
 - [[tsconfig.json]] - `contains` [EXTRACTED]
 - [[types]] - `contains` [EXTRACTED]
 

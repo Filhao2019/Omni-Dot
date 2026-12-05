@@ -12,7 +12,6 @@ tags:
 # Models.tsx
 
 ## Connections
-- [[AGENTS]] - `imports` [EXTRACTED]
 - [[AgentDot()]] - `imports` [EXTRACTED]
 - [[App.tsx]] - `imports_from` [EXTRACTED]
 - [[Btn()]] - `imports` [EXTRACTED]

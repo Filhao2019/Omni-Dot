@@ -27,7 +27,7 @@ export default function Home() {
           <div className="flex-1">
             <h1 className="text-[34px] md:text-[40px] leading-[1.05] font-bold tracking-[-0.03em]">{greeting()}.</h1>
             <p className="mt-1.5 text-[17px] text-muted">
-              {paused ? `${assistantName} and the team are stopped.` : `${assistantName} is working on ${running.length} tasks with ${new Set(running.map(t => t.owner)).size} Dots.`}
+              {paused ? `${assistantName} and the team are stopped.` : running.length ? `${assistantName} is working on ${running.length} tasks with ${new Set(running.map(t => t.owner)).size} Dots.` : 'Nothing is running. Give a goal to get started.'}
               {approvals.length > 0 && <> {approvals.length} things need your OK.</>}
             </p>
           </div>
@@ -42,6 +42,7 @@ export default function Home() {
         <div className="grid gap-x-10 lg:grid-cols-[1.35fr_1fr]">
           <div>
             <Section title="Active goals">
+              {!GOALS.length && <p className="text-sm text-muted">No goals yet.</p>}
               <ul className="space-y-3">
                 {GOALS.map(g => (
                   <li key={g.id}>
@@ -61,7 +62,8 @@ export default function Home() {
             </Section>
 
             <Section title="Running now" action={<a href="#/activity" className="text-sm text-cobalt">All activity</a>}>
-              <ul className="divide-y divide-line rounded-3xl border border-line">
+              {!TASKS.length && <p className="text-sm text-muted">No bots are working.</p>}
+              <ul className="divide-y divide-line rounded-3xl border border-line empty:hidden">
                 {TASKS.filter(t => ['running', 'queued', 'paused', 'failed'].includes(t.state)).map(t => (
                   <li key={t.id} className="flex items-center gap-3 px-4 py-3">
                     <AgentDot id={t.owner} size={28} blink={false} />
@@ -91,6 +93,7 @@ export default function Home() {
             </Section>
 
             <Section title="Scheduled">
+              {!ROUTINES.some(r => r.active) && <p className="text-sm text-muted">Nothing scheduled.</p>}
               <ul className="space-y-3">
                 {ROUTINES.filter(r => r.active).map(r => (
                   <li key={r.id} className="flex gap-3 text-sm"><Clock size={16} className="mt-0.5 text-mint" /><span><span className="block font-medium">{r.name}</span><span className="text-muted">{r.when}</span></span></li>
@@ -111,8 +114,8 @@ export default function Home() {
 
             <Section title="Spending today">
               <div className="rounded-3xl border border-line p-5">
-                <div className="flex items-baseline gap-2"><Wallet size={16} className="text-muted self-center" /><span className="text-2xl font-bold tracking-tight">$1.84</span><span className="text-muted text-sm">of $4.00 daily limit</span></div>
-                <div className="mt-3"><Progress value={46} hue="mint" /></div>
+                <div className="flex items-baseline gap-2"><Wallet size={16} className="text-muted self-center" /><span className="text-2xl font-bold tracking-tight">$0.00</span><span className="text-muted text-sm">of $4.00 daily limit</span></div>
+                <div className="mt-3"><Progress value={0} hue="mint" /></div>
                 <p className="mt-2 text-[12px] text-faint">Estimated from model usage. Set limits in Settings.</p>
               </div>
             </Section>

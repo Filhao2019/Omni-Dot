@@ -1,12 +1,12 @@
 ---
 source_file: "src/screens/Chat.tsx"
 type: "code"
-community: "Community 7"
-location: "L127"
+community: "Community 4"
+location: "L116"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_7
+  - community/Community_4
 ---
 
 # ContextPanel()
@@ -15,9 +15,9 @@ tags:
 - [[AgentDot()]] - `calls` [EXTRACTED]
 - [[Chat()]] - `calls` [EXTRACTED]
 - [[Chat.tsx]] - `contains` [EXTRACTED]
-- [[Chip()]] - `calls` [EXTRACTED]
 - [[IconBtn()]] - `calls` [EXTRACTED]
 - [[MiniBrowser()]] - `calls` [EXTRACTED]
 - [[go()]] - `calls` [EXTRACTED]
+- [[useApp()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_7
+#graphify/code #graphify/EXTRACTED #community/Community_4

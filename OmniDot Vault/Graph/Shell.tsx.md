@@ -22,6 +22,7 @@ tags:
 - [[MobileBar()]] - `contains` [EXTRACTED]
 - [[NAV]] - `contains` [EXTRACTED]
 - [[PausedBanner()]] - `contains` [EXTRACTED]
+- [[ROUTINES]] - `imports` [EXTRACTED]
 - [[Sidebar()]] - `contains` [EXTRACTED]
 - [[StopAllDialog()]] - `contains` [EXTRACTED]
 - [[TASKS]] - `imports` [EXTRACTED]

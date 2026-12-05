@@ -1,12 +1,12 @@
 ---
 source_file: "src/ui.tsx"
 type: "code"
-community: "Community 0"
+community: "Community 4"
 location: "L5"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_0
+  - community/Community_4
 ---
 
 # Dot()
@@ -16,6 +16,7 @@ tags:
 - [[Empty()]] - `calls` [EXTRACTED]
 - [[Home()]] - `calls` [EXTRACTED]
 - [[Home.tsx]] - `imports` [EXTRACTED]
+- [[Layout]] - `references` [INFERRED]
 - [[Settings()]] - `calls` [EXTRACTED]
 - [[Settings.tsx]] - `imports` [EXTRACTED]
 - [[Shell.tsx]] - `imports` [EXTRACTED]
@@ -26,4 +27,4 @@ tags:
 - [[Welcome.tsx]] - `imports` [EXTRACTED]
 - [[ui.tsx]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_0
+#graphify/code #graphify/EXTRACTED #community/Community_4

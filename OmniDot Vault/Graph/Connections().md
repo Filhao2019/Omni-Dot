@@ -15,6 +15,7 @@ tags:
 - [[App.tsx]] - `indirect_call` [INFERRED]
 - [[Btn()]] - `calls` [EXTRACTED]
 - [[Chip()]] - `calls` [EXTRACTED]
+- [[ConnectYourAI()]] - `calls` [EXTRACTED]
 - [[Connections.tsx]] - `contains` [EXTRACTED]
 - [[Page()]] - `calls` [EXTRACTED]
 - [[Section()]] - `calls` [EXTRACTED]

@@ -1,11 +1,11 @@
 import { useState } from 'react'
 import { KeyRound, Check, Plus, HardDrive, Sparkles } from 'lucide-react'
-import { AGENTS, MODELS } from '../data'
+import { MODELS } from '../data'
 import { useApp } from '../store'
 import { AgentDot, Btn, Chip, Page, Section } from '../ui'
 
 export default function Models() {
-  const { model, setModel } = useApp()
+  const { model, setModel, bots, setBotModel } = useApp()
   const [models, setModels] = useState(MODELS)
   const [keyFor, setKeyFor] = useState<string | null>(null)
   const [key, setKey] = useState('')
@@ -29,11 +29,11 @@ export default function Models() {
               </select>
             </div>
           </li>
-          {AGENTS.map(a => (
+          {bots.map(a => (
             <li key={a.id} className="flex items-center gap-3 rounded-3xl bg-side px-4 py-3">
               <AgentDot id={a.id} size={30} blink={false} />
               <div className="flex-1 min-w-0"><p className="font-medium text-sm">{a.name} <span className="text-faint font-normal">· {a.role}</span></p>
-                <select defaultValue={a.model} aria-label={`${a.name} model`} className="mt-0.5 w-full bg-transparent text-[13px] text-muted outline-none cursor-pointer">
+                <select value={a.model} onChange={e => setBotModel(a.id, e.target.value)} aria-label={`${a.name} model`} className="mt-0.5 w-full bg-transparent text-[13px] text-muted outline-none cursor-pointer">
                   {[a.model, ...usable.map(m => m.name).filter(n => n !== a.model)].map(n => <option key={n}>{n}</option>)}
                 </select>
               </div>

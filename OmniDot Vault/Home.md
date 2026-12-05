@@ -14,6 +14,8 @@ One app that joins the ideas behind **Grok Bot** (a team of specialist bots) and
 - [[2026-12-04 Session 1]]: app scaffolded, full UI for every feature, Figma polish
 - [[2026-12-04 Session 2]]: Windows desktop app and installer
 - [[2026-12-04 Session 3]]: v1.0.0 release on GitHub
+- [[2026-12-04 Session 4]]: Defender/SmartScreen block diagnosed, v1.0.1 release
+- [[2026-12-04 Session 5]]: fresh start with no bots working, Create bot with model by job size, Connect your AI (local MCP server)
 
 ## Links
 - Repo: https://github.com/Filhao2019/Omni-Dot

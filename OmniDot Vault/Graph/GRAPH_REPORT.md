@@ -1,75 +1,100 @@
 # Graph Report - OmniDot  (2026-12-04)
 
 ## Corpus Check
-- 24 files · ~12,882 words
+- 27 files · ~14,100 words
 - Verdict: corpus is large enough that graph structure adds value.
-- Unclassified: 4 file(s) not represented in the graph (top: (none) 3, .css 1)
+- Unclassified: 5 file(s) not represented in the graph (top: (none) 4, .css 1)
 
 ## Summary
-- 160 nodes · 539 edges · 7 communities (6 shown, 1 thin omitted)
-- Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 11 edges (avg confidence: 0.85)
+- 204 nodes · 588 edges · 11 communities (10 shown, 1 thin omitted)
+- Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 13 edges (avg confidence: 0.86)
 - Token cost: 0 input · 0 output
+
+## Graph Freshness
+- Built from commit: `1495a059`
+- Run `git rev-parse HEAD` and compare to check if the graph is stale.
+- Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
 - data.ts
 - package.json
+- build
 - AgentDot
 - App.tsx
+- Omni-Dot
 - compilerOptions
-- Chat.tsx
+- react
+- OmniDot: session rules
+- main.cjs
 
 ## God Nodes (most connected - your core abstractions)
-1. `AgentDot()` - 27 edges
-2. `Btn()` - 26 edges
-3. `Chip()` - 21 edges
+1. `Btn()` - 26 edges
+2. `AgentDot()` - 26 edges
+3. `useApp()` - 23 edges
 4. `Page()` - 21 edges
 5. `react` - 20 edges
-6. `useApp()` - 20 edges
+6. `Chip()` - 19 edges
 7. `Section()` - 19 edges
-8. `agent()` - 16 edges
+8. `agent()` - 15 edges
 9. `lucide-react` - 15 edges
-10. `Home()` - 13 edges
+10. `Dot()` - 14 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `App()` --calls--> `go()`  [EXTRACTED]
-  src/App.tsx → src/store.ts
-- `Sidebar()` --calls--> `go()`  [EXTRACTED]
-  src/Shell.tsx → src/store.ts
+- `Layout` --references--> `Dot()`  [INFERRED]
+  README.md → src/ui.tsx
 - `Sidebar()` --calls--> `AgentDot()`  [EXTRACTED]
   src/Shell.tsx → src/ui.tsx
 - `Sidebar()` --calls--> `Btn()`  [EXTRACTED]
   src/Shell.tsx → src/ui.tsx
-- `Sidebar()` --calls--> `IconBtn()`  [EXTRACTED]
+- `StopAllDialog()` --calls--> `AgentDot()`  [EXTRACTED]
+  src/Shell.tsx → src/ui.tsx
+- `StopAllDialog()` --calls--> `Btn()`  [EXTRACTED]
   src/Shell.tsx → src/ui.tsx
 
 ## Import Cycles
 - None detected.
 
-## Communities (7 total, 1 thin omitted)
+## Communities (11 total, 1 thin omitted)
 
 ### Community 0 - "data.ts"
 Cohesion: 0.10
-Nodes (30): AGENTS, Connection, CONNECTIONS, Event, EVENTS, Goal, GOALS, Hue (+22 more)
+Nodes (27): Approval, APPROVALS, Connection, CONNECTIONS, Event, EVENTS, Goal, Hue (+19 more)
 
 ### Community 1 - "package.json"
 Cohesion: 0.08
-Nodes (30): dependencies, lucide-react@^1.87.0, react@^19.3.1, react-dom@^19.3.1, devDependencies, tailwindcss@^4.3.5, @tailwindcss/vite@^4.3.5, @types/react@^19.3.3 (+22 more)
+Nodes (33): author, description, devDependencies, electron@^45.6.1, electron-builder@^26.18.0, tailwindcss@^4.3.5, @tailwindcss/vite@^4.3.5, @types/react@^19.3.3 (+25 more)
+
+### Community 2 - "build"
+Cohesion: 0.15
+Nodes (13): build, appId, directories, files, nsis, productName, win, output (+5 more)
 
 ### Community 3 - "AgentDot"
-Cohesion: 0.26
-Nodes (20): lucide-react, MEMORIES, Memory, Activity(), Approvals(), RULES, Computer(), STEPS (+12 more)
+Cohesion: 0.19
+Nodes (35): lucide-react, Agent, agent(), GOALS, HUES, PROJECTS, TaskState, Activity() (+27 more)
 
 ### Community 4 - "App.tsx"
-Cohesion: 0.18
-Nodes (19): App(), SCREENS, Approval, APPROVALS, THREADS, Welcome(), MobileBar(), NAV (+11 more)
+Cohesion: 0.15
+Nodes (28): App(), SCREENS, AGENTS, ROUTINES, THREADS, Chat(), ContextPanel(), MiniBrowser() (+20 more)
+
+### Community 5 - "Omni-Dot"
+Cohesion: 0.22
+Nodes (8): Connect your AI, Design, Install on Windows, Layout, Next, Omni-Dot, Run it, Status: UI preview
 
 ### Community 6 - "compilerOptions"
 Cohesion: 0.14
 Nodes (13): compilerOptions, jsx, lib, module, moduleResolution, noEmit, noUnusedLocals, noUnusedParameters (+5 more)
 
-### Community 7 - "Chat.tsx"
-Cohesion: 0.21
-Nodes (24): Agent, agent(), PROJECTS, ROUTINES, Artifact(), Chat(), Choice(), ContextPanel() (+16 more)
+### Community 7 - "react"
+Cohesion: 0.20
+Nodes (9): dependencies, lucide-react@^1.87.0, react@^19.3.1, react-dom@^19.3.1, react, react-dom, MEMORIES, Memory (+1 more)
+
+### Community 9 - "OmniDot: session rules"
+Cohesion: 0.50
+Nodes (3): At the start of every session (before any other work), Before ending every session, OmniDot: session rules
+
+### Community 10 - "main.cjs"
+Cohesion: 0.25
+Nodes (6): { app, BrowserWindow, shell }, createWindow(), http, path, startMcpServer(), TOOLS
 
 ## Knowledge Gaps
 - **1 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
@@ -77,13 +102,15 @@ Nodes (24): Agent, agent(), PROJECTS, ROUTINES, Artifact(), Chat(), Choice(), Co
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `react` connect `package.json` to `data.ts`, `AgentDot`, `App.tsx`, `Chat.tsx`?**
-  _High betweenness centrality (0.181) - this node is a cross-community bridge._
+- **Why does `react` connect `react` to `data.ts`, `package.json`, `AgentDot`, `App.tsx`?**
+  _High betweenness centrality (0.236) - this node is a cross-community bridge._
 - **Should `data.ts` be split into smaller, more focused modules?**
-  _Cohesion score 0.0990990990990991 - nodes in this community are weakly interconnected._
-- **Why does `lucide-react` connect `AgentDot` to `data.ts`, `package.json`, `App.tsx`, `Chat.tsx`?**
-  _High betweenness centrality (0.104) - this node is a cross-community bridge._
+  _Cohesion score 0.10483870967741936 - nodes in this community are weakly interconnected._
+- **Why does `lucide-react` connect `AgentDot` to `data.ts`, `package.json`, `App.tsx`, `react`?**
+  _High betweenness centrality (0.134) - this node is a cross-community bridge._
 - **Should `package.json` be split into smaller, more focused modules?**
-  _Cohesion score 0.0846774193548387 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.07563025210084033 - nodes in this community are weakly interconnected._
+- **Why does `build` connect `build` to `package.json`?**
+  _High betweenness centrality (0.103) - this node is a cross-community bridge._
 - **Should `compilerOptions` be split into smaller, more focused modules?**
   _Cohesion score 0.14285714285714285 - nodes in this community are weakly interconnected._

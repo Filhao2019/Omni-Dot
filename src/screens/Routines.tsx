@@ -5,7 +5,7 @@ import { AgentDot, Btn, Chip, Page, Toggle, Empty } from '../ui'
 
 export default function Routines() {
   const [routines, setRoutines] = useState(ROUTINES)
-  const [id, setId] = useState(ROUTINES[0].id)
+  const [id, setId] = useState(ROUTINES[0]?.id ?? '')
   const [testing, setTesting] = useState(false)
   const r = routines.find(x => x.id === id)
   const update = (patch: Partial<(typeof ROUTINES)[number]>) => setRoutines(rs => rs.map(x => x.id === id ? { ...x, ...patch } : x))

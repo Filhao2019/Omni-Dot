@@ -1,12 +1,12 @@
 ---
 source_file: "src/store.ts"
 type: "code"
-community: "Community 7"
-location: "L42"
+community: "Community 4"
+location: "L108"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_7
+  - community/Community_4
 ---
 
 # go()
@@ -21,9 +21,8 @@ tags:
 - [[ModelPicker()]] - `calls` [EXTRACTED]
 - [[Shell.tsx]] - `imports` [EXTRACTED]
 - [[Sidebar()]] - `calls` [EXTRACTED]
-- [[TaskCard()]] - `calls` [EXTRACTED]
 - [[Welcome()]] - `calls` [EXTRACTED]
 - [[Welcome.tsx]] - `imports` [EXTRACTED]
 - [[store.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_7
+#graphify/code #graphify/EXTRACTED #community/Community_4

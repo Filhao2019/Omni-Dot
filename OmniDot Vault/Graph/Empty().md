@@ -21,6 +21,8 @@ tags:
 - [[Memory.tsx]] - `imports` [EXTRACTED]
 - [[Routines()]] - `calls` [EXTRACTED]
 - [[Routines.tsx]] - `imports` [EXTRACTED]
+- [[Team()]] - `calls` [EXTRACTED]
+- [[Team.tsx]] - `imports` [EXTRACTED]
 - [[ui.tsx]] - `contains` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_3

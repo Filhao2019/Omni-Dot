@@ -1,7 +1,7 @@
 {
   "name": "omnidot",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.0.1",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -34,7 +34,7 @@
     "appId": "com.omnidot.app",
     "productName": "OmniDot",
     "directories": {
-      "output": "release"
+      "output": "${env.LOCALAPPDATA}/OmniDot-release"
     },
     "files": [
       "dist/**",

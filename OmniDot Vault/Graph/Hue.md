@@ -16,6 +16,7 @@ tags:
 - [[Team.tsx]] - `imports` [EXTRACTED]
 - [[Welcome.tsx]] - `imports` [EXTRACTED]
 - [[data.ts]] - `contains` [EXTRACTED]
+- [[store.ts]] - `imports` [EXTRACTED]
 - [[ui.tsx]] - `imports` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_0

@@ -1,21 +1,19 @@
 ---
 source_file: "src/data.ts"
 type: "code"
-community: "Community 0"
-location: "L16"
+community: "Community 4"
+location: "L25"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_0
+  - community/Community_4
 ---
 
 # AGENTS
 
 ## Connections
-- [[Chat.tsx]] - `imports` [EXTRACTED]
-- [[Models.tsx]] - `imports` [EXTRACTED]
 - [[Shell.tsx]] - `imports` [EXTRACTED]
-- [[Team.tsx]] - `imports` [EXTRACTED]
 - [[data.ts]] - `contains` [EXTRACTED]
+- [[store.ts]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_0
+#graphify/code #graphify/EXTRACTED #community/Community_4
