@@ -1,0 +1,23 @@
+---
+source_file: "README.md"
+type: "document"
+community: "Community 5"
+location: "L1"
+tags:
+  - graphify/document
+  - graphify/EXTRACTED
+  - community/Community_5
+---
+
+# Omni-Dot
+
+## Connections
+- [[Design]] - `contains` [EXTRACTED]
+- [[Install on Windows]] - `contains` [EXTRACTED]
+- [[Layout]] - `contains` [EXTRACTED]
+- [[Next]] - `contains` [EXTRACTED]
+- [[README]] - `contains` [EXTRACTED]
+- [[Run it]] - `contains` [EXTRACTED]
+- [[Status UI preview]] - `contains` [EXTRACTED]
+
+#graphify/document #graphify/EXTRACTED #community/Community_5

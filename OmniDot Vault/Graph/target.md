@@ -1,17 +1,17 @@
 ---
-source_file: "tsconfig.json"
+source_file: "package.json"
 type: "code"
-community: "Community 6"
-location: "L3"
+community: "Community 2"
+location: "L44"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_6
+  - community/Community_2
 ---
 
 # target
 
 ## Connections
-- [[compilerOptions]] - `contains` [EXTRACTED]
+- [[win]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_6
+#graphify/code #graphify/EXTRACTED #community/Community_2

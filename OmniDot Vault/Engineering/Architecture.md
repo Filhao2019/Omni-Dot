@@ -18,8 +18,9 @@ Electron wraps the same built web app; there is no separate desktop code path.
 - `electron/main.cjs`: opens a window on `dist/index.html`; outside links go to the default browser. `electron/icon.png` is the logo.
 - `vite.config.ts` uses `base: './'` so the build loads from `file://`.
 - `npm run desktop`: build and open the desktop app.
-- `npm run dist:win`: build the installer `release/OmniDot Setup <version>.exe` (git-ignored). Unsigned, so Windows SmartScreen warns on first install ("More info" → "Run anyway").
-- Releases: bump `version` in `package.json`, build, then `gh release create v<version>` with the `.exe`, `.blockmap` and `latest.yml`. Build output outside OneDrive (see [[Bugs and Fixes]]).
+- `npm run dist:win`: build the installer `%LOCALAPPDATA%\OmniDot-release\OmniDot Setup <version>.exe` (`directories.output` is `${env.LOCALAPPDATA}/OmniDot-release`, outside OneDrive; see [[Bugs and Fixes]]). Unsigned, so Windows SmartScreen warns on first install ("More info" → "Run anyway"); every new version starts with zero reputation.
+- Releases: bump `version` in `package.json`, `npm run dist:win`, then `gh release create v<version>` with the `.exe`, `.blockmap` and `latest.yml`, and put the installer's SHA-256 in the notes.
+- Check a build: `MpCmdRun.exe -Scan -ScanType 3 -File <exe> -DisableRemediation` (copy to `%TEMP%` first; scans under `%LOCALAPPDATA%\OmniDot-release` fail with 0x80508023).
 - Saved data (localStorage) lives in `%APPDATA%\OmniDot`, separate from the browser's.
 - Fonts load from Google Fonts, so offline the app falls back to system fonts.
 

@@ -14,7 +14,9 @@ tags:
 ## Connections
 - [[build]] - `contains` [EXTRACTED]
 - [[check]] - `contains` [EXTRACTED]
+- [[desktop]] - `contains` [EXTRACTED]
 - [[dev]] - `contains` [EXTRACTED]
+- [[distwin]] - `contains` [EXTRACTED]
 - [[package.json]] - `contains` [EXTRACTED]
 - [[preview]] - `contains` [EXTRACTED]
 
