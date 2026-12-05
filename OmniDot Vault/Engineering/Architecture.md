@@ -13,6 +13,15 @@ scripts/smoke-routes.js  console smoke check for every route
 - Stack: Vite 8, React 19, TypeScript 7, Tailwind 4, lucide-react icons. No router or state library: hash routing + one context.
 - `npm run dev` to run, `npm run build` to typecheck and build.
 
+## Desktop app (Windows)
+Electron wraps the same built web app; there is no separate desktop code path.
+- `electron/main.cjs`: opens a window on `dist/index.html`; outside links go to the default browser. `electron/icon.png` is the logo.
+- `vite.config.ts` uses `base: './'` so the build loads from `file://`.
+- `npm run desktop`: build and open the desktop app.
+- `npm run dist:win`: build the installer `release/OmniDot Setup <version>.exe` (git-ignored). Unsigned, so Windows SmartScreen warns on first install ("More info" → "Run anyway").
+- Saved data (localStorage) lives in `%APPDATA%\OmniDot`, separate from the browser's.
+- Fonts load from Google Fonts, so offline the app falls back to system fonts.
+
 ## Not built yet (from research §8)
 API, orchestrator, model gateway, workers, policy engine, scheduler, memory store, connector gateway. See [[Roadmap]].
 
