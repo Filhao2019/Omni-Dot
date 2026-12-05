@@ -1,6 +1,7 @@
 import { useState } from 'react'
-import { CircleAlert, RefreshCw, Unplug, Plus, ShieldCheck, Copy, Check, Bot } from 'lucide-react'
+import { CircleAlert, RefreshCw, Unplug, Plus, ShieldCheck, Copy, Check, Bot, KeyRound, Globe } from 'lucide-react'
 import { CONNECTIONS, HUES, type Connection } from '../data'
+import { useApp, go } from '../store'
 import { Btn, Chip, Page, Section } from '../ui'
 
 export default function Connections() {
@@ -12,6 +13,7 @@ export default function Connections() {
     <Page title="Connections" sub="Apps, channels and tools your Dots can use. Each one shows exactly what it can see and do."
       actions={<Btn variant="primary"><Plus size={16} /> Add connection</Btn>}>
       <ConnectYourAI />
+      <AiProvidersSummary />
       {groups.map(([kind, title]) => (
         <Section key={kind} title={title}>
           <div className="grid gap-3 sm:grid-cols-2">
@@ -52,6 +54,26 @@ export default function Connections() {
 const MCP_URL = 'http://127.0.0.1:7457/mcp'
 const PROMPT = `Connect to OmniDot. It is an MCP server running on this computer: type "http", url ${MCP_URL}. Setup steps and the tool list are at http://127.0.0.1:7457/llms.txt. After connecting, call get_status.`
 const CLAUDE_CODE = `claude mcp add --transport http omnidot ${MCP_URL}`
+
+function AiProvidersSummary() {
+  const { ai } = useApp()
+  const any = ai.state.providers.some(p => p.hasApiKey || p.hasLocal || p.hasSubscription)
+  return (
+    <Section title="AI providers" action={<Btn size="sm" variant="outline" onClick={() => go('models')}><KeyRound size={13} /> {any ? 'Manage' : 'Connect'}</Btn>}>
+      <div className="flex flex-wrap gap-2">
+        {ai.state.providers.map(p => {
+          const live = p.hasApiKey || p.hasLocal
+          return (
+            <Chip key={p.id} tone={live ? 'good' : p.hasSubscription ? 'info' : 'plain'}>
+              {p.hasSubscription && !live && <Globe size={11} />}
+              {p.label}: {live ? (p.id === 'local' ? 'Ready' : 'API key') : p.hasSubscription ? 'Web session' : 'Off'}
+            </Chip>
+          )
+        })}
+      </div>
+    </Section>
+  )
+}
 
 function ConnectYourAI() {
   const [copied, setCopied] = useState('')

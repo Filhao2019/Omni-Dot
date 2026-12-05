@@ -21,7 +21,7 @@ members: 18
 - [[Releasing]] - document - README.md
 - [[Run it]] - document - README.md
 - [[Signing]] - document - README.md
-- [[Status UI preview]] - document - README.md
+- [[Status UI preview + AI provider connections]] - document - README.md
 - [[Updates_1]] - document - README.md
 - [[Where your data lives]] - document - README.md
 - [[Windows]] - document - README.md

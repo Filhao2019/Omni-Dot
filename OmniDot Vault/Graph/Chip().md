@@ -14,6 +14,7 @@ tags:
 ## Connections
 - [[Activity()]] - `calls` [EXTRACTED]
 - [[Activity.tsx]] - `imports` [EXTRACTED]
+- [[AiProvidersSummary()]] - `calls` [EXTRACTED]
 - [[Approvals()]] - `calls` [EXTRACTED]
 - [[Approvals.tsx]] - `imports` [EXTRACTED]
 - [[Computer()]] - `calls` [EXTRACTED]
@@ -22,6 +23,8 @@ tags:
 - [[Connections.tsx]] - `imports` [EXTRACTED]
 - [[Memory()]] - `calls` [EXTRACTED]
 - [[Memory.tsx]] - `imports` [EXTRACTED]
+- [[Models()]] - `calls` [EXTRACTED]
+- [[Models.tsx]] - `imports` [EXTRACTED]
 - [[Projects()]] - `calls` [EXTRACTED]
 - [[Projects.tsx]] - `imports` [EXTRACTED]
 - [[Routines()]] - `calls` [EXTRACTED]

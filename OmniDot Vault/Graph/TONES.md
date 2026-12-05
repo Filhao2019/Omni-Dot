@@ -1,17 +1,18 @@
 ---
-source_file: "src/screens/Settings.tsx"
+source_file: "src/store.ts"
 type: "code"
-community: "Community 11"
-location: "L8"
+community: "Community 4"
+location: "L28"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_11
+  - community/Community_4
 ---
 
 # TONES
 
 ## Connections
-- [[Settings.tsx]] - `contains` [EXTRACTED]
+- [[Settings.tsx]] - `imports` [EXTRACTED]
+- [[store.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_11
+#graphify/code #graphify/EXTRACTED #community/Community_4

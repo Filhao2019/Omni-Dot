@@ -28,6 +28,7 @@ tags:
 - [[Team.tsx]] - `imports_from` [EXTRACTED]
 - [[Updates.tsx]] - `imports_from` [EXTRACTED]
 - [[Welcome.tsx]] - `imports_from` [EXTRACTED]
+- [[ai.ts]] - `imports_from` [EXTRACTED]
 - [[main.tsx]] - `imports_from` [EXTRACTED]
 - [[package.json]] - `imports` [EXTRACTED]
 - [[react@19.3.1]] - `declares` [EXTRACTED]

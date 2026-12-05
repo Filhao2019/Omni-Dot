@@ -1,20 +1,18 @@
 ---
 type: community
-members: 15
+members: 13
 ---
 
 # Community 11
 
-**Members:** 15 nodes
+**Members:** 13 nodes
 
 ## Members
 - [[DownloadProgress()]] - code - src/Updates.tsx
 - [[OFFER]] - code - src/Updates.tsx
 - [[Row()]] - code - src/screens/Settings.tsx
-- [[SHAPES]] - code - src/screens/Settings.tsx
 - [[Settings()]] - code - src/screens/Settings.tsx
 - [[Settings.tsx]] - code - src/screens/Settings.tsx
-- [[TONES]] - code - src/screens/Settings.tsx
 - [[UpdateActions()]] - code - src/Updates.tsx
 - [[UpdateBanner()]] - code - src/Updates.tsx
 - [[UpdateState]] - code - src/Updates.tsx
@@ -32,9 +30,9 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 19 edges to [[_COMMUNITY_Community 3]]
+- 22 edges to [[_COMMUNITY_Community 3]]
 - 7 edges to [[_COMMUNITY_Community 13]]
-- 4 edges to [[_COMMUNITY_Community 4]]
+- 3 edges to [[_COMMUNITY_Community 4]]
 
 ## Top bridge nodes
 - [[Settings.tsx]] - degree 24, connects to 3 communities

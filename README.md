@@ -1,8 +1,10 @@
 # Omni-Dot
 Bring your own AI subscriptions and switch between any LLM on the fly. OmniDot (WIP) blends Grok-inspired features with ChatGPT-style "dots" in one clean, unified workspace.
 
-## Status: UI preview
-Chat returns a labeled preview reply. Goals entered on Home or Welcome open as editable chat drafts. Model choices and specialist profiles are saved locally. Agent team supports creating, editing, pausing, resuming and deleting specialists. Other screens still contain sample data.
+## Status: UI preview + AI provider connections
+Desktop chat sends live replies through any connected AI provider (Anthropic, OpenAI, xAI, Google Gemini, DeepSeek via API key, or local Ollama), and supports isolated subscription sign-in windows for provider web accounts. Omni and every specialist have their own chat, saved on this device, and each uses its own model (light jobs get Claude Haiku, so they cost little). Your Dot's look, tone and reply language are saved and used in every reply. Home counts the tokens used today. Agent team supports creating, editing, pausing, resuming and deleting specialists. Fresh installs start empty: no sample projects, memories or accounts.
+
+Token use is kept low without hurting answers: each message sends only the recent conversation (up to 24 turns), Claude requests cache the conversation so follow-ups re-read it at a tenth of the price, thinking effort follows the job size, and replies are asked to lead with the answer.
 
 Screens: Welcome, Home, Chat (with model picker, task cards, handoffs, memory notes, voice bar), Projects, Agent team, Activity, Cloud computer (takeover and teach-by-showing), Routines, Memory, Connections, Approvals, Models, Settings, and a Stop-all control. Phones get a bottom tab bar.
 

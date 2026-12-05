@@ -3,9 +3,9 @@ import {
   House, Activity, ShieldCheck, FolderKanban, Users, Repeat, Brain, Monitor, Plug, Cpu, Settings,
   Search, Plus, CircleHelp, LogOut, Sparkles, X, Mic, MessageCircle, Square, Menu, Play,
 } from 'lucide-react'
-import { AGENTS, THREADS, TASKS, ROUTINES } from './data'
+import { TASKS, ROUTINES, threadsFor } from './data'
 import { useApp, go } from './store'
-import { AgentDot, Btn, Logo, IconBtn, Dot } from './ui'
+import { AgentDot, Btn, Logo, IconBtn } from './ui'
 
 const NAV = [
   { id: 'home', label: 'Home', icon: House },
@@ -21,11 +21,12 @@ const NAV = [
 ]
 
 export function Sidebar({ route, onNavigate }: { route: string[]; onNavigate?: () => void }) {
-  const { approvals, paused, setStopAllOpen, setPaused } = useApp()
+  const { approvals, paused, setStopAllOpen, setPaused, bots, assistantName } = useApp()
   const [q, setQ] = useState('')
   const [menu, setMenu] = useState(false)
-  const groups = [...new Set(THREADS.map(t => t.group))]
-  const threads = THREADS.filter(t => (t.title + t.preview).toLowerCase().includes(q.toLowerCase()))
+  const all = threadsFor(bots, assistantName)
+  const groups = [...new Set(all.map(t => t.group))]
+  const threads = all.filter(t => (t.title + t.preview).toLowerCase().includes(q.toLowerCase()))
   const running = TASKS.filter(t => t.state === 'running').length
   const link = (path: string) => () => { go(path); onNavigate?.() }
 
@@ -75,11 +76,10 @@ export function Sidebar({ route, onNavigate }: { route: string[]; onNavigate?: (
                     <li key={t.id}>
                       <a href={`#/chat/${t.id}`} onClick={onNavigate} aria-current={active ? 'page' : undefined}
                         className={`flex gap-3 rounded-2xl px-2.5 py-2 transition-colors ${active ? 'bg-[#e9eaed]' : 'hover:bg-black/4'}`}>
-                        <AgentDot id={t.agentId} size={38} blink={active} />
+                        <AgentDot id={t.id} size={38} blink={active} />
                         <span className="min-w-0 flex-1">
                           <span className="flex items-baseline justify-between gap-2">
-                            <span className={`truncate text-[14px] ${t.unread ? 'font-bold' : 'font-medium'}`}>{t.title}</span>
-                            <span className="shrink-0 text-[12px] text-faint">{t.time}</span>
+                            <span className="truncate text-[14px] font-medium">{t.title}</span>
                           </span>
                           <span className="block truncate text-[13px] text-muted">{t.preview}</span>
                         </span>
@@ -243,7 +243,7 @@ export function VoiceBar() {
   return (
     <div role="dialog" aria-label="Voice conversation" className="fixed z-40 bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 w-[min(520px,calc(100%-24px))] rounded-[28px] bg-white shadow-[0_20px_60px_rgb(0_0_0/.18)] border border-line">
       <div className="flex items-center gap-3 p-3 pl-4">
-        <Dot shape="orb" hue={AGENTS[0].hue} size={40} />
+        <AgentDot id="omni" size={40} />
         <div className="flex items-center gap-[3px] h-8 flex-1" aria-hidden>
           {Array.from({ length: 22 }, (_, i) => (
             <span key={i} className={`w-[4px] rounded-full bg-cobalt ${muted ? 'h-1.5 opacity-40' : 'h-full animate-wave'}`} style={{ animationDelay: `${(i % 7) * 0.12}s` }} />

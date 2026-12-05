@@ -1,11 +1,11 @@
 ---
 type: community
-members: 25
+members: 10
 ---
 
 # Community 12
 
-**Members:** 25 nodes
+**Members:** 10 nodes
 
 ## Members
 - [[APPLE_APP_SPECIFIC_PASSWORD]] - code - .github/workflows/release.yml
@@ -17,22 +17,7 @@ members: 25
 - [[MAC_CSC_LINK]] - code - .github/workflows/release.yml
 - [[WIN_CSC_KEY_PASSWORD]] - code - .github/workflows/release.yml
 - [[WIN_CSC_LINK]] - code - .github/workflows/release.yml
-- [[cache]] - code - .github/workflows/release.yml
 - [[env]] - code - .github/workflows/release.yml
-- [[if]] - code - .github/workflows/release.yml
-- [[if-no-files-found]] - code - .github/workflows/release.yml
-- [[merge-multiple]] - code - .github/workflows/release.yml
-- [[name_5]] - code - .github/workflows/release.yml
-- [[name_6]] - code - .github/workflows/release.yml
-- [[node-version]] - code - .github/workflows/release.yml
-- [[path_6]] - code - .github/workflows/release.yml
-- [[retention-days]] - code - .github/workflows/release.yml
-- [[run]] - code - .github/workflows/release.yml
-- [[shell]] - code - .github/workflows/release.yml
-- [[steps]] - code - .github/workflows/release.yml
-- [[steps_1]] - code - .github/workflows/release.yml
-- [[uses]] - code - .github/workflows/release.yml
-- [[with]] - code - .github/workflows/release.yml
 
 ## Live Query (requires Dataview plugin)
 
@@ -42,8 +27,7 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 2 edges to [[_COMMUNITY_Community 0]]
+- 2 edges to [[_COMMUNITY_Community 21]]
 
 ## Top bridge nodes
-- [[steps]] - degree 8, connects to 1 community
-- [[steps_1]] - degree 7, connects to 1 community
+- [[env]] - degree 11, connects to 1 community

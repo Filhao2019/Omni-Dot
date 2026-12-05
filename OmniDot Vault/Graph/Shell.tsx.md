@@ -12,12 +12,10 @@ tags:
 # Shell.tsx
 
 ## Connections
-- [[AGENTS]] - `imports` [EXTRACTED]
 - [[AgentDot()]] - `imports` [EXTRACTED]
 - [[App.tsx]] - `imports_from` [EXTRACTED]
 - [[Btn()]] - `imports` [EXTRACTED]
 - [[DeleteBotDialog()]] - `contains` [EXTRACTED]
-- [[Dot()]] - `imports` [EXTRACTED]
 - [[IconBtn()]] - `imports` [EXTRACTED]
 - [[Logo()]] - `imports` [EXTRACTED]
 - [[MobileBar()]] - `contains` [EXTRACTED]
@@ -27,7 +25,6 @@ tags:
 - [[Sidebar()]] - `contains` [EXTRACTED]
 - [[StopAllDialog()]] - `contains` [EXTRACTED]
 - [[TASKS]] - `imports` [EXTRACTED]
-- [[THREADS]] - `imports` [EXTRACTED]
 - [[UserMenu()]] - `contains` [EXTRACTED]
 - [[VoiceBar()]] - `contains` [EXTRACTED]
 - [[data.ts]] - `imports_from` [EXTRACTED]
@@ -35,6 +32,7 @@ tags:
 - [[lucide-react]] - `imports_from` [EXTRACTED]
 - [[react]] - `imports_from` [EXTRACTED]
 - [[store.ts]] - `imports_from` [EXTRACTED]
+- [[threadsFor()]] - `imports` [EXTRACTED]
 - [[ui.tsx]] - `imports_from` [EXTRACTED]
 - [[useApp()]] - `imports` [EXTRACTED]
 

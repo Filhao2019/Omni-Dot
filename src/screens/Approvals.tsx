@@ -14,7 +14,7 @@ const RULES = [
 
 export default function Approvals() {
   const { approvals, decide } = useApp()
-  const [history, setHistory] = useState<{ title: string; ok: boolean }[]>([{ title: 'Post release notes to #game-dev', ok: true }, { title: 'Buy domain donutclicker.gg ($12)', ok: false }])
+  const [history, setHistory] = useState<{ title: string; ok: boolean }[]>([])
   const [rules, setRules] = useState(RULES.map(() => true))
   const act = (id: string, title: string, ok: boolean) => { decide(id); setHistory(h => [{ title, ok }, ...h]) }
 

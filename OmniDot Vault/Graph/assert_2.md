@@ -1,17 +1,17 @@
 ---
-source_file: "scripts/check-specialists.cjs"
+source_file: "scripts/check-desktop.cjs"
 type: "code"
-community: "Community 7"
+community: "Community 16"
 location: "L2"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_7
+  - community/Community_16
 ---
 
 # assert
 
 ## Connections
-- [[check-specialists.cjs]] - `contains` [EXTRACTED]
+- [[check-desktop.cjs]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_7
+#graphify/code #graphify/EXTRACTED #community/Community_16

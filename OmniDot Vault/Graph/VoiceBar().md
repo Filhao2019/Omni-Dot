@@ -12,9 +12,9 @@ tags:
 # VoiceBar()
 
 ## Connections
+- [[AgentDot()]] - `calls` [EXTRACTED]
 - [[App()]] - `calls` [EXTRACTED]
 - [[App.tsx]] - `imports` [EXTRACTED]
-- [[Dot()]] - `calls` [EXTRACTED]
 - [[IconBtn()]] - `calls` [EXTRACTED]
 - [[Shell.tsx]] - `contains` [EXTRACTED]
 - [[useApp()]] - `calls` [EXTRACTED]

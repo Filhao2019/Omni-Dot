@@ -12,14 +12,14 @@ tags:
 # release.test.cjs
 
 ## Connections
-- [[assert_1]] - `contains` [EXTRACTED]
+- [[assert]] - `contains` [EXTRACTED]
 - [[checkFolder()]] - `imports` [EXTRACTED]
 - [[expectedAssets()]] - `imports` [EXTRACTED]
-- [[fs_3]] - `contains` [EXTRACTED]
+- [[fs_1]] - `contains` [EXTRACTED]
 - [[manualHint()]] - `imports` [EXTRACTED]
-- [[os_2]] - `contains` [EXTRACTED]
+- [[os_1]] - `contains` [EXTRACTED]
 - [[package.json]] - `imports_from` [EXTRACTED]
-- [[path_4]] - `contains` [EXTRACTED]
+- [[path_1]] - `contains` [EXTRACTED]
 - [[ref_node_assert]] - `imports_from` [EXTRACTED]
 - [[ref_node_fs]] - `imports_from` [EXTRACTED]
 - [[ref_node_os]] - `imports_from` [EXTRACTED]

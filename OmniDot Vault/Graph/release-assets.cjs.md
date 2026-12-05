@@ -14,8 +14,8 @@ tags:
 ## Connections
 - [[checkFolder()]] - `indirect_call` [INFERRED]
 - [[expectedAssets()]] - `indirect_call` [INFERRED]
-- [[fs_2]] - `contains` [EXTRACTED]
-- [[path_3]] - `contains` [EXTRACTED]
+- [[fs]] - `contains` [EXTRACTED]
+- [[path]] - `contains` [EXTRACTED]
 - [[ref_node_fs]] - `imports_from` [EXTRACTED]
 - [[ref_node_path]] - `imports_from` [EXTRACTED]
 - [[release.test.cjs]] - `imports_from` [EXTRACTED]

@@ -2,7 +2,7 @@
 source_file: "src/screens/Welcome.tsx"
 type: "code"
 community: "Community 13"
-location: "L16"
+location: "L15"
 tags:
   - graphify/code
   - graphify/EXTRACTED

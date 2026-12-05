@@ -2,7 +2,7 @@
 source_file: "src/store.ts"
 type: "code"
 community: "Community 13"
-location: "L22"
+location: "L41"
 tags:
   - graphify/code
   - graphify/EXTRACTED
@@ -12,10 +12,12 @@ tags:
 # useApp()
 
 ## Connections
+- [[AiProvidersSummary()]] - `calls` [EXTRACTED]
 - [[Approvals()]] - `calls` [EXTRACTED]
 - [[Approvals.tsx]] - `imports` [EXTRACTED]
 - [[Chat()]] - `calls` [EXTRACTED]
 - [[Chat.tsx]] - `imports` [EXTRACTED]
+- [[Connections.tsx]] - `imports` [EXTRACTED]
 - [[ContextPanel()]] - `calls` [EXTRACTED]
 - [[DeleteBotDialog()]] - `calls` [EXTRACTED]
 - [[Home()]] - `calls` [EXTRACTED]
@@ -25,6 +27,7 @@ tags:
 - [[Models()]] - `calls` [EXTRACTED]
 - [[Models.tsx]] - `imports` [EXTRACTED]
 - [[PausedBanner()]] - `calls` [EXTRACTED]
+- [[ProviderKeyDialog()]] - `calls` [EXTRACTED]
 - [[Settings()]] - `calls` [EXTRACTED]
 - [[Settings.tsx]] - `imports` [EXTRACTED]
 - [[Shell.tsx]] - `imports` [EXTRACTED]

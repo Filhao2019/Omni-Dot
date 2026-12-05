@@ -2,7 +2,7 @@
 source_file: "src/screens/Connections.tsx"
 type: "code"
 community: "Community 3"
-location: "L6"
+location: "L7"
 tags:
   - graphify/code
   - graphify/EXTRACTED
@@ -12,6 +12,7 @@ tags:
 # Connections()
 
 ## Connections
+- [[AiProvidersSummary()]] - `calls` [EXTRACTED]
 - [[App.tsx]] - `indirect_call` [INFERRED]
 - [[Btn()]] - `calls` [EXTRACTED]
 - [[Chip()]] - `calls` [EXTRACTED]

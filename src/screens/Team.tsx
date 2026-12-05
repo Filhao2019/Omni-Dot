@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
-import { Plus, Pencil, Trash2 } from 'lucide-react'
+import { Plus, Pencil, Trash2, MessageCircle } from 'lucide-react'
 import { JOB_SIZES, MODELS, type Agent, type Shape, type Hue, type JobSize } from '../data'
-import { useApp, type NewBot } from '../store'
+import { useApp, go, type NewBot } from '../store'
 import { AgentDot, Btn, Chip, Dot, Empty, Page, Section } from '../ui'
 
 const TEMPLATES: { name: string; role: string; shape: Shape; hue: Hue; desc: string; size: JobSize }[] = [
@@ -57,6 +57,7 @@ export default function Team() {
                 {a.tools.length > 0 && <div className="mt-3 flex flex-wrap gap-1.5">{a.tools.map(t => <Chip key={t}>{t}</Chip>)}</div>}
                 <p className="mt-3 text-[13px] text-muted">{a.model} · {a.budget}</p>
                 <div className="mt-4 pt-3 border-t border-line flex flex-wrap items-center gap-1">
+                  <Btn size="sm" variant="primary" onClick={() => go(`chat/${a.id}`)}><MessageCircle size={14} /> Chat</Btn>
                   <Btn size="sm" variant="outline" onClick={() => {
                     const size = (Object.keys(JOB_SIZES) as JobSize[]).find(k => a.role === `${JOB_SIZES[k].label} job`) ?? 'light'
                     setDraft({ original: a, name: a.name, job: a.blurb, size, model: a.model })

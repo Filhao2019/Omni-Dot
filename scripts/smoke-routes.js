@@ -7,7 +7,7 @@
   console.error = (...a) => { errs.push(a.join(' ').slice(0, 200)); oe(...a) }
   const onError = e => errs.push(e.message)
   addEventListener('error', onError)
-  const routes = ['home', 'chat/omni', 'chat/donut', 'projects', 'team', 'activity', 'computer', 'routines', 'memory', 'connections', 'approvals', 'models', 'settings', 'welcome', 'home']
+  const routes = ['home', 'chat/omni', 'chat/unknown', 'projects', 'team', 'activity', 'computer', 'routines', 'memory', 'connections', 'approvals', 'models', 'settings', 'welcome', 'home']
   const empty = []
   for (const r of routes) {
     location.hash = '/' + r

@@ -1,12 +1,12 @@
 ---
 source_file: "electron/main.cjs"
 type: "code"
-community: "Community 10"
-location: "L37"
+community: "Community 17"
+location: "L38"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_10
+  - community/Community_17
 ---
 
 # startMcpServer()
@@ -15,4 +15,4 @@ tags:
 - [[createWindow()]] - `calls` [EXTRACTED]
 - [[main.cjs]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_10
+#graphify/code #graphify/EXTRACTED #community/Community_17

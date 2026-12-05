@@ -1,12 +1,12 @@
 ---
 source_file: "src/data.ts"
 type: "code"
-community: "Community 4"
+community: "Community 3"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_4
+  - community/Community_3
 ---
 
 # data.ts
@@ -39,26 +39,31 @@ tags:
 - [[Model]] - `contains` [EXTRACTED]
 - [[Models.tsx]] - `imports_from` [EXTRACTED]
 - [[PROJECTS]] - `contains` [EXTRACTED]
+- [[Project]] - `contains` [EXTRACTED]
 - [[Projects.tsx]] - `imports_from` [EXTRACTED]
+- [[ProviderId]] - `contains` [EXTRACTED]
 - [[ROUTINES]] - `contains` [EXTRACTED]
 - [[Routine]] - `contains` [EXTRACTED]
 - [[Routines.tsx]] - `imports_from` [EXTRACTED]
+- [[SHAPES]] - `contains` [EXTRACTED]
 - [[STATE_LABEL]] - `contains` [EXTRACTED]
 - [[Settings.tsx]] - `imports_from` [EXTRACTED]
 - [[Shape]] - `contains` [EXTRACTED]
 - [[Shell.tsx]] - `imports_from` [EXTRACTED]
 - [[TASKS]] - `contains` [EXTRACTED]
-- [[THREADS]] - `contains` [EXTRACTED]
 - [[Task]] - `contains` [EXTRACTED]
 - [[TaskState]] - `contains` [EXTRACTED]
 - [[Team.tsx]] - `imports_from` [EXTRACTED]
 - [[Thread]] - `contains` [EXTRACTED]
 - [[Welcome.tsx]] - `imports_from` [EXTRACTED]
 - [[agent()]] - `contains` [EXTRACTED]
+- [[ai.ts]] - `imports_from` [EXTRACTED]
 - [[readProfiles()]] - `contains` [EXTRACTED]
 - [[savedModel()]] - `contains` [EXTRACTED]
+- [[savedPref()]] - `contains` [EXTRACTED]
 - [[savedProfiles]] - `contains` [EXTRACTED]
 - [[store.ts]] - `imports_from` [EXTRACTED]
+- [[threadsFor()]] - `contains` [EXTRACTED]
 - [[ui.tsx]] - `imports_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_4
+#graphify/code #graphify/EXTRACTED #community/Community_3

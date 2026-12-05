@@ -4,6 +4,7 @@ const path = require('node:path')
 const http = require('node:http')
 const { randomUUID } = require('node:crypto')
 const { setupUpdates } = require('./updater.cjs')
+const { setupAiProviders } = require('./ai-providers.cjs')
 
 // Local MCP server so any AI (Claude Code, Claude Desktop, Cursor...) can connect to OmniDot. Only this computer can reach it.
 const PORT = 7457
@@ -50,7 +51,8 @@ function startMcpServer(win) {
       if (!msg || typeof msg !== 'object' || Array.isArray(msg)) return send(res, 400, { jsonrpc: '2.0', id: null, error: { code: -32600, message: 'Invalid request' } })
       if (msg.id === undefined) return send(res, 202, '')  // notification
       const reply = result => send(res, 200, { jsonrpc: '2.0', id: msg.id, result })
-      if (msg.method === 'initialize') return reply({ protocolVersion: msg.params?.protocolVersion ?? '2025-06-18', capabilities: { tools: {} }, serverInfo: { name: 'omnidot', version: app.getVersion() }, instructions: GUIDE })
+      // Tool descriptions already arrive with tools/list; repeating the guide here would cost the client tokens.
+      if (msg.method === 'initialize') return reply({ protocolVersion: msg.params?.protocolVersion ?? '2025-06-18', capabilities: { tools: {} }, serverInfo: { name: 'omnidot', version: app.getVersion() }, instructions: 'Manage the OmniDot bot team. Start with get_status.' })
       if (msg.method === 'ping') return reply({})
       if (msg.method === 'tools/list') return reply({ tools: TOOLS })
       if (msg.method === 'tools/call') {
@@ -64,7 +66,7 @@ function startMcpServer(win) {
           // Errors are caught in the page: Electron hides the message of an error thrown from executeJavaScript.
           const out = await win.webContents.executeJavaScript(`(async () => { try { return { ok: await window.omnidot.call(${JSON.stringify(name)}, ${JSON.stringify(args)}, ${JSON.stringify(token)}) } } catch (e) { return { error: String(e.message ?? e) } } })()`)
           if (out.error) return reply({ content: [{ type: 'text', text: out.error }], isError: true })
-          return reply({ content: [{ type: 'text', text: JSON.stringify(out.ok, null, 2) }] })
+          return reply({ content: [{ type: 'text', text: JSON.stringify(out.ok) }] })
         } catch (e) {
           return reply({ content: [{ type: 'text', text: String(e.message ?? e) }], isError: true })
         } finally {
@@ -93,6 +95,7 @@ function createWindow() {
   win.loadFile(path.join(__dirname, '..', 'dist', 'index.html'))
   startMcpServer(win)
   setupUpdates(win)
+  setupAiProviders(win)
 
   // External links open in the user's browser; the app window never leaves the app.
   const openOutside = url => { if (/^https?:/.test(url)) shell.openExternal(url) }

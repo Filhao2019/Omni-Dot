@@ -1,12 +1,12 @@
 ---
 source_file: "electron/updater.cjs"
 type: "code"
-community: "Community 10"
+community: "Community 15"
 location: "L42"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_10
+  - community/Community_15
 ---
 
 # explain()
@@ -15,4 +15,4 @@ tags:
 - [[setupUpdates()]] - `calls` [EXTRACTED]
 - [[updater.cjs]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_10
+#graphify/code #graphify/EXTRACTED #community/Community_15

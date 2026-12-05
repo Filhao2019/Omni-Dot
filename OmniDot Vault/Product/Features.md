@@ -1,13 +1,13 @@
 # Features → screens
 
-Source: research doc in project root. ✅ = UI built (preview data). Nothing is wired to a backend yet.
+Source: research doc in project root. ✅ = UI built. Fresh installs start empty (v1.1.0: no sample memories, projects or accounts).
 
 | Feature | From | Screen | Status |
 |---|---|---|---|
 | Persistent assistant, goals, next steps | Dots | Home, Chat | ✅ UI |
-| Personalization (name, look, tone, language) | Dots | Welcome, Settings | ✅ UI |
+| Personalization (name, look, tone, language) | Dots | Welcome, Settings | Saved (v1.1.0); tone and language shape every reply |
 | Onboarding, explain access, first goal | Dots | Welcome (`#/welcome`) | ✅ UI |
-| Chat with task cards, choices, artifacts, handoffs | Both | Chat | ✅ UI, placeholder replies |
+| Chat with task cards, choices, artifacts, handoffs | Both | Chat | Live replies on desktop. One saved chat per Dot, each with its own model (v1.1.0). Clear chat button. |
 | First goal (§6.1–6.2) | Dots | Welcome, Home, Chat | Editable draft carried into chat. Send produces a preview reply. |
 | Multiple specialists + coordinator | Grok Bot | Agent team | ✅ UI. Fresh install: Omni only, idle |
 | Create bot, model picked by job size (light = Haiku, medium = Sonnet, heavy = Opus), override | OmniDot | Agent team, Models | ✅ saved locally (`omnidot.bots`) |
@@ -30,9 +30,9 @@ Source: research doc in project root. ✅ = UI built (preview data). Nothing is 
 | Approvals: exact preview, action hash, expiry | Both | Approvals, Home | ✅ UI |
 | Rules (always ask before sending/buying/deleting) | Dots | Approvals | ✅ UI |
 | Stop all, with "already done" list | Dots | Sidebar, dialog | ✅ UI |
-| Budget / spending | Spec | Home, Settings, Agent team | ✅ UI |
+| Budget / spending | Spec | Home, Settings, Agent team | Home shows tokens used today (v1.1.0); dollar limits are UI only |
 | Voice conversation with notice | Both | Voice bar (Chat) | ✅ UI |
-| Model preferences and provider connections (§8) | OmniDot | Models, Chat model picker | Local preferences work for chat, Omni and specialists. Live providers and credential storage are planned. |
+| Model preferences and provider connections (§8) | OmniDot | Models, Connections, Chat | ✅ Desktop: API keys (OS-keychain encrypted via `safeStorage`) + isolated subscription web sign-in windows for Anthropic, OpenAI, xAI, Google Gemini, DeepSeek, plus local Ollama; live chat wired for connected API/local providers. |
 | Mobile: chat, progress, results, approvals | Spec | Bottom tab bar | ✅ UI |
 | In-app updates (desktop) | OmniDot | New Update banner, Settings → Updates | ✅ Self-updates on Windows (Session 9) and Linux AppImage (Session 10, configured, not tested on a real install). Unsigned macOS, .deb and .rpm check and open the download page (manual mode, Session 10). Browser preview shows a note. |
 | Desktop app on Windows, macOS and Linux | OmniDot | Releases page, README | Session 10: Windows x64; macOS x64 + arm64 (.dmg); Linux x64 + arm64 (AppImage, .deb, .rpm), all built by CI on every tag. |

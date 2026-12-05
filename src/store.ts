@@ -1,13 +1,19 @@
 import { createContext, useContext, useEffect, useRef, useState } from 'react'
-import { AGENTS, APPROVALS, JOB_SIZES, MODELS, TASKS, savedModel, savedProfiles, type Agent, type Approval, type Hue, type JobSize, type Shape } from './data'
+import { AGENTS, APPROVALS, JOB_SIZES, MODELS, TASKS, savedPref, savedProfiles, type Agent, type Approval, type Hue, type JobSize, type Shape } from './data'
+import { useAiProviders } from './ai'
+
+export type AiController = ReturnType<typeof useAiProviders>
 
 export type AppState = {
   paused: boolean; setPaused: (v: boolean) => void
   stopAllOpen: boolean; setStopAllOpen: (v: boolean) => void
   voice: boolean; setVoice: (v: boolean) => void
   approvals: Approval[]; decide: (id: string) => void
-  model: string; setModel: (v: string) => boolean
   assistantName: string; setAssistantName: (v: string) => void
+  setLook: (look: { shape?: Shape; hue?: Hue }) => void
+  tone: string; setTone: (v: string) => void
+  language: string; setLanguage: (v: string) => void
+  usage: Usage; addUsage: (u: { input: number; output: number }) => void
   storageError: string; completeOnboarding: () => boolean
   draft: string; setDraft: (text: string) => void
   bots: Agent[]; addBot: (b: NewBot) => Promise<Agent>; setBotModel: (id: string, model: string) => Promise<void>
@@ -15,8 +21,21 @@ export type AppState = {
   setBotPaused: (id: string, paused: boolean) => Promise<void>
   removeBot: (id: string) => Promise<boolean>
   deletionId: string | null; finishDeletion: (confirmed: boolean) => Promise<void>
+  ai: AiController
 }
 export type NewBot = { name: string; job: string; size: JobSize; model?: string }
+export type Usage = { day: string; input: number; output: number }
+export const TONES = ['Warm', 'Direct', 'Playful', 'Formal']
+export const LANGUAGES = ['English', 'Português', 'Español', 'Français']
+export const chatKey = (threadId: string) => `omnidot.chat.${threadId}`
+const today = () => new Date().toISOString().slice(0, 10)
+function readUsage(): Usage {
+  try {
+    const u = JSON.parse(localStorage.getItem('omnidot.usage') ?? '')
+    if (u.day === today() && Number.isFinite(u.input) && Number.isFinite(u.output)) return u
+  } catch { /* missing or damaged: start the day at zero */ }
+  return { day: today(), input: 0, output: 0 }
+}
 
 export const AppCtx = createContext<AppState | null>(null)
 export const useApp = () => useContext(AppCtx)!
@@ -48,7 +67,12 @@ function withProfileLock(write: () => void): Promise<void> {
 }
 
 export function useAppState(): AppState {
-  const [paused, setPaused] = useState(false)
+  const ai = useAiProviders()
+  const [paused, setPausedRaw] = useState(false)
+  const setPaused = (v: boolean) => {
+    setPausedRaw(v)
+    if (v) void ai.abortAll()
+  }
   const [stopAllOpen, setStopAllOpen] = useState(false)
   const [voice, setVoice] = useState(false)
   const [approvals, setApprovals] = useState(APPROVALS)
@@ -63,20 +87,31 @@ export function useAppState(): AppState {
       return false
     }
   }
-  const [model, setChatModel] = useState(() => savedModel('omnidot.chatModel'))
-  const setModel = (name: string) => {
-    if (!persistPreference('omnidot.chatModel', name)) return false
-    setChatModel(name)
-    return true
+  // A text preference saved on this device; the screen keeps the old value if saving fails.
+  const usePref = (key: string, fallback: string, allowed?: readonly string[]) => {
+    const [value, setValue] = useState(() => savedPref(key, fallback, allowed))
+    return [value, (v: string) => { if (persistPreference(key, v)) setValue(v) }] as const
   }
+  const [tone, setTone] = usePref('omnidot.tone', 'Warm', TONES)
+  const [language, setLanguage] = usePref('omnidot.language', 'English', LANGUAGES)
+  const [usage, setUsage] = useState(readUsage)
+  const addUsage = ({ input, output }: { input: number; output: number }) => setUsage(prev => {
+    const base = prev.day === today() ? prev : { day: today(), input: 0, output: 0 }
+    const next = { ...base, input: base.input + input, output: base.output + output }
+    try { localStorage.setItem('omnidot.usage', JSON.stringify(next)) } catch { /* the count is informational */ }
+    return next
+  })
   const [draft, setDraft] = useState('')
   const [deletionId, setDeletionId] = useState<string | null>(null)
   const pending = useRef<{ id: string; token?: string; resolve: (deleted: boolean) => void } | null>(null)
-  const [assistantName, updateName] = useState(() => localStorage.getItem('omnidot.name') ?? 'Omni')
-  const setAssistantName = (value: string) => {
-    if (persistPreference('omnidot.name', value)) updateName(value)
-  }
+  const [assistantName, setAssistantName] = usePref('omnidot.name', 'Omni')
   const [bots, setBots] = useState(AGENTS)
+  const setLook = (look: { shape?: Shape; hue?: Hue }) => {
+    if (look.shape && !persistPreference('omnidot.shape', look.shape)) return
+    if (look.hue && !persistPreference('omnidot.hue', look.hue)) return
+    AGENTS[0] = { ...AGENTS[0], ...look }
+    setBots([...AGENTS])
+  }
 
   // shortcut: AGENTS is updated in place so agent()/AgentDot see new bots; move to a real store with the backend.
   const saveBots = (change: () => Agent[], onSaved?: () => void) => withProfileLock(() => {
@@ -131,6 +166,7 @@ export function useAppState(): AppState {
     const request = pending.current
     if (!request) return
     const settle = () => {
+      if (confirmed) localStorage.removeItem(chatKey(request.id))
       pending.current = null
       setDeletionId(null)
       request.resolve(confirmed)
@@ -171,7 +207,7 @@ export function useAppState(): AppState {
         ...(savedProfiles.error && { warning: savedProfiles.error }),
         bots: AGENTS.map(({ id, name, blurb, model, status }) => ({ id, name, job: blurb, model, status })),
         running_tasks: TASKS.filter(t => t.state === 'running').length,
-        models: MODELS.map(m => m.name), job_sizes: JOB_SIZES,
+        models: MODELS.map(m => m.name),
       }),
       create_bot: async a => {
         const size = a.size as JobSize
@@ -208,9 +244,10 @@ export function useAppState(): AppState {
   return {
     paused, setPaused, stopAllOpen, setStopAllOpen, voice, setVoice,
     approvals, decide: id => setApprovals(a => a.filter(x => x.id !== id)),
-    model, setModel, assistantName, setAssistantName, storageError,
+    assistantName, setAssistantName, setLook, tone, setTone, language, setLanguage, usage, addUsage, storageError,
     completeOnboarding: () => persistPreference('omnidot.onboarded', '1'),
     draft, setDraft, bots, addBot, editBot, setBotPaused, removeBot, deletionId, finishDeletion, setBotModel,
+    ai,
   }
 }
 
