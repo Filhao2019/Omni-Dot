@@ -1,17 +1,17 @@
 ---
-source_file: "electron/updater.cjs"
+source_file: "scripts/smoke-packaged.cjs"
 type: "code"
 community: "Community 10"
-location: "L4"
+location: "L11"
 tags:
   - graphify/code
   - graphify/EXTRACTED
   - community/Community_10
 ---
 
-# { app, ipcMain }
+# post()
 
 ## Connections
-- [[updater.cjs]] - `contains` [EXTRACTED]
+- [[smoke-packaged.cjs]] - `contains` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_10

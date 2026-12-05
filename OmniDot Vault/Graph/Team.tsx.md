@@ -1,12 +1,12 @@
 ---
 source_file: "src/screens/Team.tsx"
 type: "code"
-community: "Community 0"
+community: "Community 4"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_0
+  - community/Community_4
 ---
 
 # Team.tsx
@@ -37,4 +37,4 @@ tags:
 - [[ui.tsx]] - `imports_from` [EXTRACTED]
 - [[useApp()]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_0
+#graphify/code #graphify/EXTRACTED #community/Community_4

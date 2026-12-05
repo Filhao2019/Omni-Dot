@@ -32,9 +32,9 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 17 edges to [[_COMMUNITY_Community 3]]
-- 9 edges to [[_COMMUNITY_Community 4]]
-- 4 edges to [[_COMMUNITY_Community 0]]
+- 19 edges to [[_COMMUNITY_Community 3]]
+- 7 edges to [[_COMMUNITY_Community 13]]
+- 4 edges to [[_COMMUNITY_Community 4]]
 
 ## Top bridge nodes
 - [[Settings.tsx]] - degree 24, connects to 3 communities

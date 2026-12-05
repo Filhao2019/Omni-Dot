@@ -2,7 +2,7 @@
 source_file: "package.json"
 type: "concept"
 community: "Community 1"
-location: "L26"
+location: "L29"
 tags:
   - graphify/concept
   - graphify/EXTRACTED

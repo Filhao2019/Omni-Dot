@@ -12,12 +12,15 @@ tags:
 # scripts
 
 ## Connections
-- [[build]] - `contains` [EXTRACTED]
+- [[build_1]] - `contains` [EXTRACTED]
 - [[check]] - `contains` [EXTRACTED]
 - [[desktop]] - `contains` [EXTRACTED]
 - [[dev]] - `contains` [EXTRACTED]
+- [[distlinux]] - `contains` [EXTRACTED]
+- [[distmac]] - `contains` [EXTRACTED]
 - [[distwin]] - `contains` [EXTRACTED]
 - [[package.json]] - `contains` [EXTRACTED]
 - [[preview]] - `contains` [EXTRACTED]
+- [[testrelease]] - `contains` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_1

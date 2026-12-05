@@ -1,17 +1,20 @@
 ---
-source_file: "tsconfig.json"
+source_file: ".github/workflows/release.yml"
 type: "code"
-community: "Community 6"
-location: "L15"
+community: "Community 0"
+location: "L28"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_6
+  - community/Community_0
 ---
 
 # include
 
 ## Connections
-- [[tsconfig.json]] - `contains` [EXTRACTED]
+- [[args]] - `contains` [EXTRACTED]
+- [[matrix]] - `contains` [EXTRACTED]
+- [[name_1]] - `contains` [EXTRACTED]
+- [[os]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_6
+#graphify/code #graphify/EXTRACTED #community/Community_0

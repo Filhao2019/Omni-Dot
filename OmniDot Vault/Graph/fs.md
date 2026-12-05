@@ -2,7 +2,7 @@
 source_file: "electron/updater.cjs"
 type: "code"
 community: "Community 10"
-location: "L5"
+location: "L7"
 tags:
   - graphify/code
   - graphify/EXTRACTED

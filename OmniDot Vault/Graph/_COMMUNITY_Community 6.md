@@ -9,7 +9,7 @@ members: 14
 
 ## Members
 - [[compilerOptions]] - code - tsconfig.json
-- [[include]] - code - tsconfig.json
+- [[include_1]] - code - tsconfig.json
 - [[jsx]] - code - tsconfig.json
 - [[lib]] - code - tsconfig.json
 - [[module]] - code - tsconfig.json
@@ -19,7 +19,7 @@ members: 14
 - [[noUnusedParameters]] - code - tsconfig.json
 - [[skipLibCheck]] - code - tsconfig.json
 - [[strict]] - code - tsconfig.json
-- [[target_1]] - code - tsconfig.json
+- [[target_3]] - code - tsconfig.json
 - [[tsconfig.json]] - code - tsconfig.json
 - [[types]] - code - tsconfig.json
 

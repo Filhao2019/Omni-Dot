@@ -2,7 +2,7 @@
 source_file: "package.json"
 type: "code"
 community: "Community 2"
-location: "L48"
+location: "L80"
 tags:
   - graphify/code
   - graphify/EXTRACTED
@@ -13,7 +13,8 @@ tags:
 
 ## Connections
 - [[allowToChangeInstallationDirectory]] - `contains` [EXTRACTED]
-- [[build_1]] - `contains` [EXTRACTED]
+- [[artifactName_4]] - `contains` [EXTRACTED]
+- [[build_2]] - `contains` [EXTRACTED]
 - [[createDesktopShortcut]] - `contains` [EXTRACTED]
 - [[oneClick]] - `contains` [EXTRACTED]
 

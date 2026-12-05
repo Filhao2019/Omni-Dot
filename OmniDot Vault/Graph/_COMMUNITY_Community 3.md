@@ -25,6 +25,7 @@ members: 49
 - [[Connections()]] - code - src/screens/Connections.tsx
 - [[Connections.tsx]] - code - src/screens/Connections.tsx
 - [[DECISION]] - code - src/screens/Activity.tsx
+- [[Dot()]] - code - src/ui.tsx
 - [[Empty()]] - code - src/ui.tsx
 - [[FILTERS]] - code - src/screens/Activity.tsx
 - [[GOALS]] - code - src/data.ts
@@ -45,10 +46,9 @@ members: 49
 - [[Routines.tsx]] - code - src/screens/Routines.tsx
 - [[SCOPES]] - code - src/screens/Memory.tsx
 - [[STATE_STYLE]] - code - src/ui.tsx
-- [[STEPS]] - code - src/screens/Computer.tsx
+- [[STEPS_2]] - code - src/screens/Computer.tsx
 - [[Section()]] - code - src/ui.tsx
 - [[StateBadge()]] - code - src/ui.tsx
-- [[TASKS]] - code - src/data.ts
 - [[TaskState]] - code - src/data.ts
 - [[Team()]] - code - src/screens/Team.tsx
 - [[Toggle()]] - code - src/ui.tsx
@@ -66,14 +66,15 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 71 edges to [[_COMMUNITY_Community 4]]
-- 44 edges to [[_COMMUNITY_Community 0]]
-- 17 edges to [[_COMMUNITY_Community 11]]
+- 65 edges to [[_COMMUNITY_Community 13]]
+- 49 edges to [[_COMMUNITY_Community 4]]
+- 19 edges to [[_COMMUNITY_Community 11]]
 - 4 edges to [[_COMMUNITY_Community 1]]
+- 1 edge to [[_COMMUNITY_Community 5]]
 
 ## Top bridge nodes
 - [[react]] - degree 21, connects to 4 communities
+- [[Dot()]] - degree 14, connects to 4 communities
 - [[ui.tsx]] - degree 39, connects to 3 communities
 - [[Btn()]] - degree 29, connects to 3 communities
 - [[lucide-react]] - degree 15, connects to 3 communities
-- [[HUES]] - degree 6, connects to 3 communities

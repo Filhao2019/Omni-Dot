@@ -2,7 +2,7 @@
 source_file: "electron/updater.cjs"
 type: "code"
 community: "Community 10"
-location: "L26"
+location: "L52"
 tags:
   - graphify/code
   - graphify/EXTRACTED
@@ -16,6 +16,7 @@ tags:
 - [[electron-updater]] - `imports_from` [EXTRACTED]
 - [[explain()]] - `calls` [EXTRACTED]
 - [[main.cjs]] - `imports` [EXTRACTED]
+- [[manualHint()]] - `calls` [EXTRACTED]
 - [[prefsFile()]] - `calls` [EXTRACTED]
 - [[readAuto()]] - `calls` [EXTRACTED]
 - [[updater.cjs]] - `indirect_call` [INFERRED]

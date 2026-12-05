@@ -14,7 +14,7 @@ tags:
 ## Connections
 - [[Connect your AI]] - `contains` [EXTRACTED]
 - [[Design]] - `contains` [EXTRACTED]
-- [[Install on Windows]] - `contains` [EXTRACTED]
+- [[Install]] - `contains` [EXTRACTED]
 - [[Layout]] - `contains` [EXTRACTED]
 - [[Next]] - `contains` [EXTRACTED]
 - [[README]] - `contains` [EXTRACTED]

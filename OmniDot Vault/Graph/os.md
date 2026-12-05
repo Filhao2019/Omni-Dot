@@ -1,17 +1,17 @@
 ---
-source_file: "scripts/check-desktop.cjs"
+source_file: ".github/workflows/release.yml"
 type: "code"
-community: "Community 10"
-location: "L4"
+community: "Community 0"
+location: "L29"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_10
+  - community/Community_0
 ---
 
 # os
 
 ## Connections
-- [[check-desktop.cjs]] - `contains` [EXTRACTED]
+- [[include]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_10
+#graphify/code #graphify/EXTRACTED #community/Community_0

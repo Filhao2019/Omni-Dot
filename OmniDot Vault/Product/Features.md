@@ -34,6 +34,7 @@ Source: research doc in project root. ✅ = UI built (preview data). Nothing is 
 | Voice conversation with notice | Both | Voice bar (Chat) | ✅ UI |
 | Model preferences and provider connections (§8) | OmniDot | Models, Chat model picker | Local preferences work for chat, Omni and specialists. Live providers and credential storage are planned. |
 | Mobile: chat, progress, results, approvals | Spec | Bottom tab bar | ✅ UI |
-| In-app updates (desktop) | OmniDot | New Update banner, Settings → Updates | ✅ Works in the installed Windows app (Session 9). Browser preview shows a note. |
+| In-app updates (desktop) | OmniDot | New Update banner, Settings → Updates | ✅ Self-updates on Windows (Session 9) and Linux AppImage (Session 10, configured, not tested on a real install). Unsigned macOS, .deb and .rpm check and open the download page (manual mode, Session 10). Browser preview shows a note. |
+| Desktop app on Windows, macOS and Linux | OmniDot | Releases page, README | Session 10: Windows x64; macOS x64 + arm64 (.dmg); Linux x64 + arm64 (AppImage, .deb, .rpm), all built by CI on every tag. |
 
 Related: [[Design System]], [[Roadmap]]

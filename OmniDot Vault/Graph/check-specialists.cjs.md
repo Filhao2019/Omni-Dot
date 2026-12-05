@@ -12,7 +12,7 @@ tags:
 # check-specialists.cjs
 
 ## Connections
-- [[assert_1]] - `contains` [EXTRACTED]
+- [[assert_2]] - `contains` [EXTRACTED]
 - [[button()]] - `contains` [EXTRACTED]
 - [[closed()]] - `contains` [EXTRACTED]
 - [[concurrentCreates()]] - `contains` [EXTRACTED]
@@ -20,7 +20,7 @@ tags:
 - [[dialog()]] - `contains` [EXTRACTED]
 - [[drawer()]] - `contains` [EXTRACTED]
 - [[failedModel()]] - `contains` [EXTRACTED]
-- [[fs_2]] - `contains` [EXTRACTED]
+- [[fs_5]] - `contains` [EXTRACTED]
 - [[fullStorage()]] - `contains` [EXTRACTED]
 - [[heading()]] - `contains` [EXTRACTED]
 - [[invalidModels()]] - `contains` [EXTRACTED]
