@@ -99,3 +99,4 @@
 - **A damaged `ai-providers.json` was overwritten on the next save.** *Fix:* a copy is kept as `ai-providers.json.damaged`.
 - **Network failures showed "fetch failed".** *Fix:* "Could not reach <provider>" message.
 - *Guards:* `scripts/ai-providers.test.cjs` (history budget, Anthropic request shape, refusal); `scripts/check-specialists.cjs` updated for the per-Dot model.
+- **Release tests cancelled on CI (Node 22).** The Session 12 timeout test waited on `AbortSignal.timeout`, whose timer does not keep Node 22 alive, so the run exited and cancelled the next tests. Local Node 26 passed. *Fix:* a ref'd keep-alive timer in that test. *Guard:* run `npx -y node@22 --test scripts/*.test.cjs` before tagging (CI uses Node 22).

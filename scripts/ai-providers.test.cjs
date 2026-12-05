@@ -162,10 +162,13 @@ test('verifyProviderApi times out instead of hanging', async () => {
   const hang = (_url, init) => new Promise((_, reject) => init.signal.addEventListener('abort', () => reject(init.signal.reason)))
   const realTimeout = AbortSignal.timeout
   AbortSignal.timeout = () => realTimeout.call(AbortSignal, 10)
+  // AbortSignal.timeout's timer does not keep Node 22 alive, so the run would exit and cancel the rest.
+  const keepAlive = setTimeout(() => {}, 5000)
   try {
     await assert.rejects(() => verifyProviderApi({ providerId: 'openai', apiKey: 'k', fetchImpl: hang }), /did not answer within/)
   } finally {
     AbortSignal.timeout = realTimeout
+    clearTimeout(keepAlive)
   }
 })
 
