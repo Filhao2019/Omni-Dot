@@ -17,9 +17,11 @@ tags:
 - [[electron]] - `imports_from` [EXTRACTED]
 - [[http]] - `contains` [EXTRACTED]
 - [[path]] - `contains` [EXTRACTED]
+- [[ref_node_crypto]] - `imports_from` [EXTRACTED]
 - [[ref_node_http]] - `imports_from` [EXTRACTED]
 - [[ref_node_path]] - `imports_from` [EXTRACTED]
 - [[startMcpServer()]] - `contains` [EXTRACTED]
 - [[{ app, BrowserWindow, shell }]] - `contains` [EXTRACTED]
+- [[{ randomUUID }]] - `contains` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_10

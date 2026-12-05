@@ -11,6 +11,7 @@ tags:
 # ref_node_path
 
 ## Connections
+- [[check-desktop.cjs]] - `imports_from` [EXTRACTED]
 - [[main.cjs]] - `imports_from` [EXTRACTED]
 
 #graphify/concept #graphify/EXTRACTED #community/Community_10

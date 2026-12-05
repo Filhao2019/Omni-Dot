@@ -51,3 +51,17 @@
 - **Cause.** Selection read the first ID unconditionally and looked up details without checking for a match.
 - **Fix.** Projects renders an empty state before reading project-specific data.
 - **Guard.** Verified the route with its in-memory project list emptied in a disposable browser profile.
+
+## 2026-12-05 · Specialist writes and storage failures
+
+- Two tabs could both acknowledge a create after reading the same list and retain only one bot. The store now serializes the comparison and write. A stale tab reports a conflict. An open Team editor also rejects a save if MCP changed the profile underneath it.
+- Invalid JSON, a non-array list or a malformed entry could blank the app. Startup validates the complete list, explains the failure and preserves the original bytes. Missing data still starts with Omni alone.
+- Writing the assistant name on mount could crash a full profile before the user reached Team. Name, onboarding and chat preference writes now report failure and preserve the prior state. Unknown chat and coordinator preferences fall back to the default. An older specialist model remains visible and survives an unrelated edit.
+- Reading bot storage inside a ref initializer repeated the read on every app render. The initial snapshot now comes from the same read that loads the profiles. Typing twenty characters in Chat went from forty profile reads to zero in development Strict Mode at both widths.
+- **Guards.** The browser checks overlap two real tabs, edit while a model change lands, inject failed writes, load malformed records, compare Team, Models and tool output, and count reads during typing.
+
+## 2026-12-05 · Canceled requests and keyboard navigation
+
+- A disconnected MCP client left an actionable deletion dialog and blocked later requests. The main process now withdraws its own pending request. Curl checks cover Escape, overlap, disconnect, disconnect while a confirmed write waits, and successful deletion.
+- The skip link replaced the hash route with `#main`. It now focuses the main landmark on the current route. A native mobile menu dialog keeps background page controls out of the tab order and returns focus to More on Escape. Team focuses Create bot after React removes a confirmed deletion dialog.
+- **Guards.** The production-browser checks use Tab, Enter and Escape, verify the hash and active element, and check focus after both canceled and confirmed deletion.

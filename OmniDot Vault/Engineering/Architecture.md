@@ -16,6 +16,10 @@ scripts/smoke-routes.js  console smoke check for every route
 - Home and Welcome put the first goal in the shared chat draft. It survives navigation within the current page. Chat messages still live in screen state.
 - Specialist IDs stay stable through profile edits. Team edits reuse the creation form and read the job size from the saved role, including Session 5 profiles. Pause and resume update the same record read by Models and MCP. Chat and coordinator model preferences use `omnidot.chatModel` and `omnidot.omniModel`.
 - Both Team and MCP call `removeBot(id)`. The store allows one pending deletion. A native HTML dialog is mounted above the current route, including Welcome. Confirmation saves the list before reporting success. A failed write leaves the dialog open. Cancel or Escape keeps the profile.
+- The store loads and validates the specialist list once. An invalid list remains in storage byte-for-byte and blocks specialist writes. The parsed profiles and the stale-write comparison come from the same read.
+- Each specialist write takes an origin-wide Web Lock before checking the saved list, applying its change, and updating React and `AGENTS`. Plain HTTP previews without Web Locks use an exclusive IndexedDB transaction for the lock. Profile data stays in localStorage. An open editor also checks the original profile object before saving over a same-window MCP change.
+- Each desktop deletion gets a private request token. Closing its HTTP response early cancels the matching pending confirmation, including a confirmation waiting on the storage lock.
+- Regression commands use Chrome and an externally installed `playwright-core`. Set `PLAYWRIGHT_CORE` to its module directory if it is outside Node's search path. Run `node scripts/check-specialists.cjs` with Vite running, or set `OMNIDOT_URL` to the preview server. It runs `scripts/smoke-routes.js` at both widths. On Windows, run `npm run build` then `node scripts/check-desktop.cjs` with port 7457 free. The scripts create disposable profiles.
 
 ## Desktop app (Windows)
 Electron wraps the same built web app; there is no separate desktop code path.

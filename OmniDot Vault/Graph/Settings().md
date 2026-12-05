@@ -1,12 +1,12 @@
 ---
 source_file: "src/screens/Settings.tsx"
 type: "code"
-community: "Community 0"
+community: "Community 4"
 location: "L20"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_0
+  - community/Community_4
 ---
 
 # Settings()
@@ -21,4 +21,4 @@ tags:
 - [[Toggle()]] - `calls` [EXTRACTED]
 - [[useApp()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_0
+#graphify/code #graphify/EXTRACTED #community/Community_4

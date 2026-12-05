@@ -12,7 +12,6 @@ tags:
 # Memory()
 
 ## Connections
-- [[App.tsx]] - `indirect_call` [INFERRED]
 - [[Btn()]] - `calls` [EXTRACTED]
 - [[Chip()]] - `calls` [EXTRACTED]
 - [[Empty()]] - `calls` [EXTRACTED]

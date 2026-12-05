@@ -1,12 +1,12 @@
 ---
 source_file: "src/data.ts"
 type: "code"
-community: "Community 3"
-location: "L80"
+community: "Community 0"
+location: "L94"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_3
+  - community/Community_0
 ---
 
 # Event
@@ -15,4 +15,4 @@ tags:
 - [[Activity.tsx]] - `imports` [EXTRACTED]
 - [[data.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_3
+#graphify/code #graphify/EXTRACTED #community/Community_0

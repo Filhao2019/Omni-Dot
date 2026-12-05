@@ -1,23 +1,37 @@
 ---
 type: community
-members: 10
+members: 24
 ---
 
 # Community 7
 
-**Members:** 10 nodes
+**Members:** 24 nodes
 
 ## Members
-- [[MEMORIES]] - code - src/data.ts
-- [[Memory]] - code - src/data.ts
-- [[Memory.tsx]] - code - src/screens/Memory.tsx
-- [[SCOPES]] - code - src/screens/Memory.tsx
-- [[dependencies]] - code - package.json
-- [[lucide-react@1.87.0]] - code - package.json
-- [[react]] - concept - package.json
-- [[react-dom]] - concept - package.json
-- [[react-dom@19.3.1]] - code - package.json
-- [[react@19.3.1]] - code - package.json
+- [[assert_1]] - code - scripts/check-specialists.cjs
+- [[button()]] - code - scripts/check-specialists.cjs
+- [[check-specialists.cjs]] - code - scripts/check-specialists.cjs
+- [[closed()]] - code - scripts/check-specialists.cjs
+- [[concurrentCreates()]] - code - scripts/check-specialists.cjs
+- [[damaged()]] - code - scripts/check-specialists.cjs
+- [[dialog()]] - code - scripts/check-specialists.cjs
+- [[drawer()]] - code - scripts/check-specialists.cjs
+- [[failedModel()]] - code - scripts/check-specialists.cjs
+- [[fs_1]] - code - scripts/check-specialists.cjs
+- [[fullStorage()]] - code - scripts/check-specialists.cjs
+- [[heading()]] - code - scripts/check-specialists.cjs
+- [[invalidModels()]] - code - scripts/check-specialists.cjs
+- [[journey()]] - code - scripts/check-specialists.cjs
+- [[legacyModel()]] - code - scripts/check-specialists.cjs
+- [[navigate()]] - code - scripts/check-specialists.cjs
+- [[overlappingEdit()]] - code - scripts/check-specialists.cjs
+- [[profileReads()]] - code - scripts/check-specialists.cjs
+- [[raw()]] - code - scripts/check-specialists.cjs
+- [[run()_1]] - code - scripts/check-specialists.cjs
+- [[skip()]] - code - scripts/check-specialists.cjs
+- [[status()]] - code - scripts/check-specialists.cjs
+- [[welcomeWrite()]] - code - scripts/check-specialists.cjs
+- [[{ chromium }]] - code - scripts/check-specialists.cjs
 
 ## Live Query (requires Dataview plugin)
 
@@ -27,14 +41,7 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 18 edges to [[_COMMUNITY_Community 3]]
-- 7 edges to [[_COMMUNITY_Community 0]]
-- 7 edges to [[_COMMUNITY_Community 4]]
-- 3 edges to [[_COMMUNITY_Community 1]]
+- 2 edges to [[_COMMUNITY_Community 10]]
 
 ## Top bridge nodes
-- [[react]] - degree 20, connects to 4 communities
-- [[Memory.tsx]] - degree 15, connects to 3 communities
-- [[react-dom]] - degree 3, connects to 2 communities
-- [[dependencies]] - degree 4, connects to 1 community
-- [[Memory]] - degree 2, connects to 1 community
+- [[check-specialists.cjs]] - degree 25, connects to 1 community

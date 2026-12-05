@@ -6,7 +6,7 @@
       "label": "Community 0",
       "x": 0,
       "y": 0,
-      "width": 1320,
+      "width": 1540,
       "height": 720,
       "color": "1"
     },
@@ -56,10 +56,19 @@
       "height": 60
     },
     {
+      "id": "n_src_ui_btnprops",
+      "type": "file",
+      "file": "BtnProps.md",
+      "x": 1020,
+      "y": 80,
+      "width": 180,
+      "height": 60
+    },
+    {
       "id": "n_src_data_connections",
       "type": "file",
       "file": "CONNECTIONS.md",
-      "x": 1020,
+      "x": 1220,
       "y": 80,
       "width": 180,
       "height": 60
@@ -74,10 +83,19 @@
       "height": 60
     },
     {
-      "id": "n_src_ui_dot",
+      "id": "n_src_data_events",
       "type": "file",
-      "file": "Dot().md",
+      "file": "EVENTS.md",
       "x": 220,
+      "y": 160,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_src_data_event",
+      "type": "file",
+      "file": "Event.md",
+      "x": 420,
       "y": 160,
       "width": 180,
       "height": 60
@@ -86,15 +104,6 @@
       "id": "n_src_screens_welcome_float",
       "type": "file",
       "file": "FLOAT.md",
-      "x": 420,
-      "y": 160,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_src_data_goals",
-      "type": "file",
-      "file": "GOALS.md",
       "x": 620,
       "y": 160,
       "width": 180,
@@ -122,8 +131,8 @@
       "id": "n_src_data_hue",
       "type": "file",
       "file": "Hue.md",
-      "x": 20,
-      "y": 240,
+      "x": 1220,
+      "y": 160,
       "width": 180,
       "height": 60
     },
@@ -131,7 +140,7 @@
       "id": "n_src_data_job_sizes",
       "type": "file",
       "file": "JOB_SIZES.md",
-      "x": 220,
+      "x": 20,
       "y": 240,
       "width": 180,
       "height": 60
@@ -140,6 +149,15 @@
       "id": "n_src_data_jobsize",
       "type": "file",
       "file": "JobSize.md",
+      "x": 220,
+      "y": 240,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_src_data_memories",
+      "type": "file",
+      "file": "MEMORIES.md",
       "x": 420,
       "y": 240,
       "width": 180,
@@ -155,10 +173,19 @@
       "height": 60
     },
     {
+      "id": "n_src_data_memory",
+      "type": "file",
+      "file": "Memory.md",
+      "x": 820,
+      "y": 240,
+      "width": 180,
+      "height": 60
+    },
+    {
       "id": "n_src_data_model",
       "type": "file",
       "file": "Model.md",
-      "x": 820,
+      "x": 1020,
       "y": 240,
       "width": 180,
       "height": 60
@@ -167,7 +194,7 @@
       "id": "n_src_store_newbot",
       "type": "file",
       "file": "NewBot.md",
-      "x": 1020,
+      "x": 1220,
       "y": 240,
       "width": 180,
       "height": 60
@@ -182,46 +209,28 @@
       "height": 60
     },
     {
-      "id": "n_src_screens_settings_row",
+      "id": "n_src_screens_welcome_shapes",
       "type": "file",
-      "file": "Row().md",
+      "file": "SHAPES.md",
       "x": 220,
       "y": 320,
       "width": 180,
       "height": 60
     },
     {
-      "id": "n_src_screens_settings_shapes",
+      "id": "n_src_data_state_label",
       "type": "file",
-      "file": "SHAPES.md",
+      "file": "STATE_LABEL.md",
       "x": 420,
       "y": 320,
       "width": 180,
       "height": 60
     },
     {
-      "id": "n_src_screens_welcome_shapes",
+      "id": "n_src_ui_state_style",
       "type": "file",
-      "file": "SHAPES_1.md",
+      "file": "STATE_STYLE.md",
       "x": 620,
-      "y": 320,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_src_screens_settings_settings",
-      "type": "file",
-      "file": "Settings().md",
-      "x": 820,
-      "y": 320,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_src_screens_settings",
-      "type": "file",
-      "file": "Settings.tsx.md",
-      "x": 1020,
       "y": 320,
       "width": 180,
       "height": 60
@@ -230,8 +239,8 @@
       "id": "n_src_data_shape",
       "type": "file",
       "file": "Shape.md",
-      "x": 20,
-      "y": 400,
+      "x": 820,
+      "y": 320,
       "width": 180,
       "height": 60
     },
@@ -239,17 +248,8 @@
       "id": "n_src_screens_team_templates",
       "type": "file",
       "file": "TEMPLATES.md",
-      "x": 220,
-      "y": 400,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_src_screens_settings_tones",
-      "type": "file",
-      "file": "TONES.md",
-      "x": 420,
-      "y": 400,
+      "x": 1020,
+      "y": 320,
       "width": 180,
       "height": 60
     },
@@ -257,7 +257,16 @@
       "id": "n_src_data_task",
       "type": "file",
       "file": "Task.md",
-      "x": 620,
+      "x": 1220,
+      "y": 320,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_src_data_taskstate",
+      "type": "file",
+      "file": "TaskState.md",
+      "x": 20,
       "y": 400,
       "width": 180,
       "height": 60
@@ -266,7 +275,7 @@
       "id": "n_src_screens_team",
       "type": "file",
       "file": "Team.tsx.md",
-      "x": 820,
+      "x": 220,
       "y": 400,
       "width": 180,
       "height": 60
@@ -275,7 +284,7 @@
       "id": "n_src_data_thread",
       "type": "file",
       "file": "Thread.md",
-      "x": 1020,
+      "x": 420,
       "y": 400,
       "width": 180,
       "height": 60
@@ -284,8 +293,8 @@
       "id": "n_src_screens_welcome",
       "type": "file",
       "file": "Welcome.tsx.md",
-      "x": 20,
-      "y": 480,
+      "x": 620,
+      "y": 400,
       "width": 180,
       "height": 60
     },
@@ -293,6 +302,42 @@
       "id": "n_src_data",
       "type": "file",
       "file": "data.ts.md",
+      "x": 820,
+      "y": 400,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_src_data_readprofiles",
+      "type": "file",
+      "file": "readProfiles().md",
+      "x": 1020,
+      "y": 400,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_src_store_savepreference",
+      "type": "file",
+      "file": "savePreference().md",
+      "x": 1220,
+      "y": 400,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_src_data_savedmodel",
+      "type": "file",
+      "file": "savedModel().md",
+      "x": 20,
+      "y": 480,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_src_data_savedprofiles",
+      "type": "file",
+      "file": "savedProfiles.md",
       "x": 220,
       "y": 480,
       "width": 180,
@@ -308,12 +353,39 @@
       "height": 60
     },
     {
+      "id": "n_src_ui",
+      "type": "file",
+      "file": "ui.tsx.md",
+      "x": 620,
+      "y": 480,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_src_store_useappstate",
+      "type": "file",
+      "file": "useAppState().md",
+      "x": 820,
+      "y": 480,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_src_store_withprofilelock",
+      "type": "file",
+      "file": "withProfileLock().md",
+      "x": 1020,
+      "y": 480,
+      "width": 180,
+      "height": 60
+    },
+    {
       "id": "g1",
       "type": "group",
       "label": "Community 1",
-      "x": 1400,
+      "x": 1620,
       "y": 0,
-      "width": 1320,
+      "width": 1540,
       "height": 720,
       "color": "2"
     },
@@ -321,7 +393,7 @@
       "id": "n_ref_tailwindcss_vite",
       "type": "file",
       "file": "@tailwindcssvite.md",
-      "x": 1420,
+      "x": 1640,
       "y": 80,
       "width": 180,
       "height": 60
@@ -330,7 +402,7 @@
       "id": "n_package_devdependencies_tailwindcss_vite",
       "type": "file",
       "file": "@tailwindcssvite@4.3.5.md",
-      "x": 1620,
+      "x": 1840,
       "y": 80,
       "width": 180,
       "height": 60
@@ -339,7 +411,7 @@
       "id": "n_ref_types_react",
       "type": "file",
       "file": "@typesreact.md",
-      "x": 1820,
+      "x": 2040,
       "y": 80,
       "width": 180,
       "height": 60
@@ -348,7 +420,7 @@
       "id": "n_ref_types_react_dom",
       "type": "file",
       "file": "@typesreact-dom.md",
-      "x": 2020,
+      "x": 2240,
       "y": 80,
       "width": 180,
       "height": 60
@@ -357,7 +429,7 @@
       "id": "n_package_devdependencies_types_react_dom",
       "type": "file",
       "file": "@typesreact-dom@19.3.0.md",
-      "x": 2220,
+      "x": 2440,
       "y": 80,
       "width": 180,
       "height": 60
@@ -366,7 +438,7 @@
       "id": "n_package_devdependencies_types_react",
       "type": "file",
       "file": "@typesreact@19.3.3.md",
-      "x": 2420,
+      "x": 2640,
       "y": 80,
       "width": 180,
       "height": 60
@@ -375,8 +447,8 @@
       "id": "n_ref_vitejs_plugin_react",
       "type": "file",
       "file": "@vitejsplugin-react.md",
-      "x": 1420,
-      "y": 160,
+      "x": 2840,
+      "y": 80,
       "width": 180,
       "height": 60
     },
@@ -384,7 +456,7 @@
       "id": "n_package_devdependencies_vitejs_plugin_react",
       "type": "file",
       "file": "@vitejsplugin-react@6.3.1.md",
-      "x": 1620,
+      "x": 1640,
       "y": 160,
       "width": 180,
       "height": 60
@@ -393,7 +465,7 @@
       "id": "n_package_author",
       "type": "file",
       "file": "author.md",
-      "x": 1820,
+      "x": 1840,
       "y": 160,
       "width": 180,
       "height": 60
@@ -402,7 +474,7 @@
       "id": "n_package_scripts_build",
       "type": "file",
       "file": "build.md",
-      "x": 2020,
+      "x": 2040,
       "y": 160,
       "width": 180,
       "height": 60
@@ -411,7 +483,16 @@
       "id": "n_package_scripts_check",
       "type": "file",
       "file": "check.md",
-      "x": 2220,
+      "x": 2240,
+      "y": 160,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_package_dependencies",
+      "type": "file",
+      "file": "dependencies.md",
+      "x": 2440,
       "y": 160,
       "width": 180,
       "height": 60
@@ -420,7 +501,7 @@
       "id": "n_package_description",
       "type": "file",
       "file": "description.md",
-      "x": 2420,
+      "x": 2640,
       "y": 160,
       "width": 180,
       "height": 60
@@ -429,8 +510,8 @@
       "id": "n_package_scripts_desktop",
       "type": "file",
       "file": "desktop.md",
-      "x": 1420,
-      "y": 240,
+      "x": 2840,
+      "y": 160,
       "width": 180,
       "height": 60
     },
@@ -438,7 +519,7 @@
       "id": "n_package_scripts_dev",
       "type": "file",
       "file": "dev.md",
-      "x": 1620,
+      "x": 1640,
       "y": 240,
       "width": 180,
       "height": 60
@@ -447,7 +528,7 @@
       "id": "n_package_devdependencies",
       "type": "file",
       "file": "devDependencies.md",
-      "x": 1820,
+      "x": 1840,
       "y": 240,
       "width": 180,
       "height": 60
@@ -456,7 +537,7 @@
       "id": "n_package_scripts_dist_win",
       "type": "file",
       "file": "distwin.md",
-      "x": 2020,
+      "x": 2040,
       "y": 240,
       "width": 180,
       "height": 60
@@ -465,7 +546,7 @@
       "id": "n_ref_electron",
       "type": "file",
       "file": "electron.md",
-      "x": 2220,
+      "x": 2240,
       "y": 240,
       "width": 180,
       "height": 60
@@ -474,7 +555,7 @@
       "id": "n_ref_electron_builder",
       "type": "file",
       "file": "electron-builder.md",
-      "x": 2420,
+      "x": 2440,
       "y": 240,
       "width": 180,
       "height": 60
@@ -483,8 +564,8 @@
       "id": "n_package_devdependencies_electron_builder",
       "type": "file",
       "file": "electron-builder@26.18.0.md",
-      "x": 1420,
-      "y": 320,
+      "x": 2640,
+      "y": 240,
       "width": 180,
       "height": 60
     },
@@ -492,7 +573,16 @@
       "id": "n_package_devdependencies_electron",
       "type": "file",
       "file": "electron@45.6.1.md",
-      "x": 1620,
+      "x": 2840,
+      "y": 240,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_package_dependencies_lucide_react",
+      "type": "file",
+      "file": "lucide-react@1.87.0.md",
+      "x": 1640,
       "y": 320,
       "width": 180,
       "height": 60
@@ -501,7 +591,7 @@
       "id": "n_package_main",
       "type": "file",
       "file": "main.md",
-      "x": 1820,
+      "x": 1840,
       "y": 320,
       "width": 180,
       "height": 60
@@ -510,7 +600,7 @@
       "id": "n_package_name",
       "type": "file",
       "file": "name.md",
-      "x": 2020,
+      "x": 2040,
       "y": 320,
       "width": 180,
       "height": 60
@@ -519,7 +609,7 @@
       "id": "n_package",
       "type": "file",
       "file": "package.json.md",
-      "x": 2220,
+      "x": 2240,
       "y": 320,
       "width": 180,
       "height": 60
@@ -528,7 +618,7 @@
       "id": "n_package_scripts_preview",
       "type": "file",
       "file": "preview.md",
-      "x": 2420,
+      "x": 2440,
       "y": 320,
       "width": 180,
       "height": 60
@@ -537,7 +627,34 @@
       "id": "n_package_private",
       "type": "file",
       "file": "private.md",
-      "x": 1420,
+      "x": 2640,
+      "y": 320,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_ref_react_dom",
+      "type": "file",
+      "file": "react-dom.md",
+      "x": 2840,
+      "y": 320,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_package_dependencies_react_dom",
+      "type": "file",
+      "file": "react-dom@19.3.1.md",
+      "x": 1640,
+      "y": 400,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_package_dependencies_react",
+      "type": "file",
+      "file": "react@19.3.1.md",
+      "x": 1840,
       "y": 400,
       "width": 180,
       "height": 60
@@ -546,7 +663,7 @@
       "id": "n_package_scripts",
       "type": "file",
       "file": "scripts.md",
-      "x": 1620,
+      "x": 2040,
       "y": 400,
       "width": 180,
       "height": 60
@@ -555,7 +672,7 @@
       "id": "n_ref_tailwindcss",
       "type": "file",
       "file": "tailwindcss.md",
-      "x": 1820,
+      "x": 2240,
       "y": 400,
       "width": 180,
       "height": 60
@@ -564,7 +681,7 @@
       "id": "n_package_devdependencies_tailwindcss",
       "type": "file",
       "file": "tailwindcss@4.3.5.md",
-      "x": 2020,
+      "x": 2440,
       "y": 400,
       "width": 180,
       "height": 60
@@ -573,7 +690,7 @@
       "id": "n_package_type",
       "type": "file",
       "file": "type.md",
-      "x": 2220,
+      "x": 2640,
       "y": 400,
       "width": 180,
       "height": 60
@@ -582,7 +699,7 @@
       "id": "n_ref_typescript",
       "type": "file",
       "file": "typescript.md",
-      "x": 2420,
+      "x": 2840,
       "y": 400,
       "width": 180,
       "height": 60
@@ -591,7 +708,7 @@
       "id": "n_package_devdependencies_typescript",
       "type": "file",
       "file": "typescript@7.0.2.md",
-      "x": 1420,
+      "x": 1640,
       "y": 480,
       "width": 180,
       "height": 60
@@ -600,7 +717,7 @@
       "id": "n_package_version",
       "type": "file",
       "file": "version.md",
-      "x": 1620,
+      "x": 1840,
       "y": 480,
       "width": 180,
       "height": 60
@@ -609,7 +726,7 @@
       "id": "n_ref_vite",
       "type": "file",
       "file": "vite.md",
-      "x": 1820,
+      "x": 2040,
       "y": 480,
       "width": 180,
       "height": 60
@@ -618,7 +735,7 @@
       "id": "n_vite_config",
       "type": "file",
       "file": "vite.config.ts.md",
-      "x": 2020,
+      "x": 2240,
       "y": 480,
       "width": 180,
       "height": 60
@@ -627,7 +744,7 @@
       "id": "n_package_devdependencies_vite",
       "type": "file",
       "file": "vite@8.4.1.md",
-      "x": 2220,
+      "x": 2440,
       "y": 480,
       "width": 180,
       "height": 60
@@ -636,7 +753,7 @@
       "id": "g2",
       "type": "group",
       "label": "Community 2",
-      "x": 2800,
+      "x": 3240,
       "y": 0,
       "width": 880,
       "height": 520,
@@ -646,7 +763,7 @@
       "id": "n_package_nsis_allowtochangeinstallationdirectory",
       "type": "file",
       "file": "allowToChangeInstallationDirectory.md",
-      "x": 2820,
+      "x": 3260,
       "y": 80,
       "width": 180,
       "height": 60
@@ -655,7 +772,7 @@
       "id": "n_package_build_appid",
       "type": "file",
       "file": "appId.md",
-      "x": 3020,
+      "x": 3460,
       "y": 80,
       "width": 180,
       "height": 60
@@ -664,7 +781,7 @@
       "id": "n_package_build",
       "type": "file",
       "file": "build_1.md",
-      "x": 3220,
+      "x": 3660,
       "y": 80,
       "width": 180,
       "height": 60
@@ -673,7 +790,7 @@
       "id": "n_package_nsis_createdesktopshortcut",
       "type": "file",
       "file": "createDesktopShortcut.md",
-      "x": 3420,
+      "x": 3860,
       "y": 80,
       "width": 180,
       "height": 60
@@ -682,7 +799,7 @@
       "id": "n_package_build_directories",
       "type": "file",
       "file": "directories.md",
-      "x": 2820,
+      "x": 3260,
       "y": 160,
       "width": 180,
       "height": 60
@@ -691,7 +808,7 @@
       "id": "n_package_build_files",
       "type": "file",
       "file": "files.md",
-      "x": 3020,
+      "x": 3460,
       "y": 160,
       "width": 180,
       "height": 60
@@ -700,7 +817,7 @@
       "id": "n_package_win_icon",
       "type": "file",
       "file": "icon.md",
-      "x": 3220,
+      "x": 3660,
       "y": 160,
       "width": 180,
       "height": 60
@@ -709,7 +826,7 @@
       "id": "n_package_build_nsis",
       "type": "file",
       "file": "nsis.md",
-      "x": 3420,
+      "x": 3860,
       "y": 160,
       "width": 180,
       "height": 60
@@ -718,7 +835,7 @@
       "id": "n_package_nsis_oneclick",
       "type": "file",
       "file": "oneClick.md",
-      "x": 2820,
+      "x": 3260,
       "y": 240,
       "width": 180,
       "height": 60
@@ -727,7 +844,7 @@
       "id": "n_package_directories_output",
       "type": "file",
       "file": "output.md",
-      "x": 3020,
+      "x": 3460,
       "y": 240,
       "width": 180,
       "height": 60
@@ -736,7 +853,7 @@
       "id": "n_package_build_productname",
       "type": "file",
       "file": "productName.md",
-      "x": 3220,
+      "x": 3660,
       "y": 240,
       "width": 180,
       "height": 60
@@ -745,7 +862,7 @@
       "id": "n_package_win_target",
       "type": "file",
       "file": "target.md",
-      "x": 3420,
+      "x": 3860,
       "y": 240,
       "width": 180,
       "height": 60
@@ -754,7 +871,7 @@
       "id": "n_package_build_win",
       "type": "file",
       "file": "win.md",
-      "x": 2820,
+      "x": 3260,
       "y": 320,
       "width": 180,
       "height": 60
@@ -763,7 +880,7 @@
       "id": "g3",
       "type": "group",
       "label": "Community 3",
-      "x": 3760,
+      "x": 4420,
       "y": 0,
       "width": 1540,
       "height": 820,
@@ -773,7 +890,7 @@
       "id": "n_src_screens_activity_activity",
       "type": "file",
       "file": "Activity().md",
-      "x": 3780,
+      "x": 4440,
       "y": 80,
       "width": 180,
       "height": 60
@@ -782,7 +899,7 @@
       "id": "n_src_screens_activity",
       "type": "file",
       "file": "Activity.tsx.md",
-      "x": 3980,
+      "x": 4640,
       "y": 80,
       "width": 180,
       "height": 60
@@ -791,7 +908,7 @@
       "id": "n_src_data_agent",
       "type": "file",
       "file": "Agent.md",
-      "x": 4180,
+      "x": 4840,
       "y": 80,
       "width": 180,
       "height": 60
@@ -800,7 +917,7 @@
       "id": "n_src_ui_agentdot",
       "type": "file",
       "file": "AgentDot().md",
-      "x": 4380,
+      "x": 5040,
       "y": 80,
       "width": 180,
       "height": 60
@@ -809,7 +926,7 @@
       "id": "n_src_ui_agentstack",
       "type": "file",
       "file": "AgentStack().md",
-      "x": 4580,
+      "x": 5240,
       "y": 80,
       "width": 180,
       "height": 60
@@ -818,7 +935,7 @@
       "id": "n_src_screens_approvals_approvals",
       "type": "file",
       "file": "Approvals().md",
-      "x": 4780,
+      "x": 5440,
       "y": 80,
       "width": 180,
       "height": 60
@@ -827,7 +944,7 @@
       "id": "n_src_screens_approvals",
       "type": "file",
       "file": "Approvals.tsx.md",
-      "x": 4980,
+      "x": 5640,
       "y": 80,
       "width": 180,
       "height": 60
@@ -836,7 +953,7 @@
       "id": "n_src_screens_team_boteditor",
       "type": "file",
       "file": "BotEditor().md",
-      "x": 3780,
+      "x": 4440,
       "y": 160,
       "width": 180,
       "height": 60
@@ -845,16 +962,7 @@
       "id": "n_src_ui_btn",
       "type": "file",
       "file": "Btn().md",
-      "x": 3980,
-      "y": 160,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_src_ui_btnprops",
-      "type": "file",
-      "file": "BtnProps.md",
-      "x": 4180,
+      "x": 4640,
       "y": 160,
       "width": 180,
       "height": 60
@@ -863,7 +971,7 @@
       "id": "n_src_ui_chip",
       "type": "file",
       "file": "Chip().md",
-      "x": 4380,
+      "x": 4840,
       "y": 160,
       "width": 180,
       "height": 60
@@ -872,7 +980,7 @@
       "id": "n_src_screens_computer_computer",
       "type": "file",
       "file": "Computer().md",
-      "x": 4580,
+      "x": 5040,
       "y": 160,
       "width": 180,
       "height": 60
@@ -881,7 +989,7 @@
       "id": "n_src_screens_computer",
       "type": "file",
       "file": "Computer.tsx.md",
-      "x": 4780,
+      "x": 5240,
       "y": 160,
       "width": 180,
       "height": 60
@@ -890,7 +998,7 @@
       "id": "n_src_screens_connections_connectyourai",
       "type": "file",
       "file": "ConnectYourAI().md",
-      "x": 4980,
+      "x": 5440,
       "y": 160,
       "width": 180,
       "height": 60
@@ -899,8 +1007,8 @@
       "id": "n_src_screens_connections_connections",
       "type": "file",
       "file": "Connections().md",
-      "x": 3780,
-      "y": 240,
+      "x": 5640,
+      "y": 160,
       "width": 180,
       "height": 60
     },
@@ -908,7 +1016,7 @@
       "id": "n_src_screens_connections",
       "type": "file",
       "file": "Connections.tsx.md",
-      "x": 3980,
+      "x": 4440,
       "y": 240,
       "width": 180,
       "height": 60
@@ -917,16 +1025,7 @@
       "id": "n_src_screens_activity_decision",
       "type": "file",
       "file": "DECISION.md",
-      "x": 4180,
-      "y": 240,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_src_data_events",
-      "type": "file",
-      "file": "EVENTS.md",
-      "x": 4380,
+      "x": 4640,
       "y": 240,
       "width": 180,
       "height": 60
@@ -935,16 +1034,7 @@
       "id": "n_src_ui_empty",
       "type": "file",
       "file": "Empty().md",
-      "x": 4580,
-      "y": 240,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_src_data_event",
-      "type": "file",
-      "file": "Event.md",
-      "x": 4780,
+      "x": 4840,
       "y": 240,
       "width": 180,
       "height": 60
@@ -953,7 +1043,16 @@
       "id": "n_src_screens_activity_filters",
       "type": "file",
       "file": "FILTERS.md",
-      "x": 4980,
+      "x": 5040,
+      "y": 240,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_src_data_goals",
+      "type": "file",
+      "file": "GOALS.md",
+      "x": 5240,
       "y": 240,
       "width": 180,
       "height": 60
@@ -962,8 +1061,8 @@
       "id": "n_src_screens_home_home",
       "type": "file",
       "file": "Home().md",
-      "x": 3780,
-      "y": 320,
+      "x": 5440,
+      "y": 240,
       "width": 180,
       "height": 60
     },
@@ -971,8 +1070,8 @@
       "id": "n_src_screens_home",
       "type": "file",
       "file": "Home.tsx.md",
-      "x": 3980,
-      "y": 320,
+      "x": 5640,
+      "y": 240,
       "width": 180,
       "height": 60
     },
@@ -980,7 +1079,16 @@
       "id": "n_src_screens_memory_memory",
       "type": "file",
       "file": "Memory().md",
-      "x": 4180,
+      "x": 4440,
+      "y": 320,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_src_screens_memory",
+      "type": "file",
+      "file": "Memory.tsx.md",
+      "x": 4640,
       "y": 320,
       "width": 180,
       "height": 60
@@ -989,7 +1097,7 @@
       "id": "n_src_screens_models_models",
       "type": "file",
       "file": "Models().md",
-      "x": 4380,
+      "x": 4840,
       "y": 320,
       "width": 180,
       "height": 60
@@ -998,7 +1106,7 @@
       "id": "n_src_screens_models",
       "type": "file",
       "file": "Models.tsx.md",
-      "x": 4580,
+      "x": 5040,
       "y": 320,
       "width": 180,
       "height": 60
@@ -1007,7 +1115,7 @@
       "id": "n_src_data_projects",
       "type": "file",
       "file": "PROJECTS.md",
-      "x": 4780,
+      "x": 5240,
       "y": 320,
       "width": 180,
       "height": 60
@@ -1016,7 +1124,7 @@
       "id": "n_src_ui_page",
       "type": "file",
       "file": "Page().md",
-      "x": 4980,
+      "x": 5440,
       "y": 320,
       "width": 180,
       "height": 60
@@ -1025,8 +1133,8 @@
       "id": "n_src_ui_progress",
       "type": "file",
       "file": "Progress().md",
-      "x": 3780,
-      "y": 400,
+      "x": 5640,
+      "y": 320,
       "width": 180,
       "height": 60
     },
@@ -1034,7 +1142,7 @@
       "id": "n_src_screens_projects_projects",
       "type": "file",
       "file": "Projects().md",
-      "x": 3980,
+      "x": 4440,
       "y": 400,
       "width": 180,
       "height": 60
@@ -1043,7 +1151,16 @@
       "id": "n_src_screens_projects",
       "type": "file",
       "file": "Projects.tsx.md",
-      "x": 4180,
+      "x": 4640,
+      "y": 400,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_src_data_routines",
+      "type": "file",
+      "file": "ROUTINES.md",
+      "x": 4840,
       "y": 400,
       "width": 180,
       "height": 60
@@ -1052,7 +1169,7 @@
       "id": "n_src_screens_approvals_rules",
       "type": "file",
       "file": "RULES.md",
-      "x": 4380,
+      "x": 5040,
       "y": 400,
       "width": 180,
       "height": 60
@@ -1061,7 +1178,7 @@
       "id": "n_src_screens_routines_routines",
       "type": "file",
       "file": "Routines().md",
-      "x": 4580,
+      "x": 5240,
       "y": 400,
       "width": 180,
       "height": 60
@@ -1070,26 +1187,17 @@
       "id": "n_src_screens_routines",
       "type": "file",
       "file": "Routines.tsx.md",
-      "x": 4780,
+      "x": 5440,
       "y": 400,
       "width": 180,
       "height": 60
     },
     {
-      "id": "n_src_data_state_label",
+      "id": "n_src_screens_memory_scopes",
       "type": "file",
-      "file": "STATE_LABEL.md",
-      "x": 4980,
+      "file": "SCOPES.md",
+      "x": 5640,
       "y": 400,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_src_ui_state_style",
-      "type": "file",
-      "file": "STATE_STYLE.md",
-      "x": 3780,
-      "y": 480,
       "width": 180,
       "height": 60
     },
@@ -1097,7 +1205,7 @@
       "id": "n_src_screens_computer_steps",
       "type": "file",
       "file": "STEPS.md",
-      "x": 3980,
+      "x": 4440,
       "y": 480,
       "width": 180,
       "height": 60
@@ -1106,7 +1214,7 @@
       "id": "n_src_ui_section",
       "type": "file",
       "file": "Section().md",
-      "x": 4180,
+      "x": 4640,
       "y": 480,
       "width": 180,
       "height": 60
@@ -1115,7 +1223,7 @@
       "id": "n_src_ui_statebadge",
       "type": "file",
       "file": "StateBadge().md",
-      "x": 4380,
+      "x": 4840,
       "y": 480,
       "width": 180,
       "height": 60
@@ -1124,16 +1232,7 @@
       "id": "n_src_data_tasks",
       "type": "file",
       "file": "TASKS.md",
-      "x": 4580,
-      "y": 480,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_src_data_taskstate",
-      "type": "file",
-      "file": "TaskState.md",
-      "x": 4780,
+      "x": 5040,
       "y": 480,
       "width": 180,
       "height": 60
@@ -1142,7 +1241,7 @@
       "id": "n_src_screens_team_team",
       "type": "file",
       "file": "Team().md",
-      "x": 4980,
+      "x": 5240,
       "y": 480,
       "width": 180,
       "height": 60
@@ -1151,8 +1250,8 @@
       "id": "n_src_ui_toggle",
       "type": "file",
       "file": "Toggle().md",
-      "x": 3780,
-      "y": 560,
+      "x": 5440,
+      "y": 480,
       "width": 180,
       "height": 60
     },
@@ -1160,8 +1259,8 @@
       "id": "n_src_data_agent_0608c4054662",
       "type": "file",
       "file": "agent().md",
-      "x": 3980,
-      "y": 560,
+      "x": 5640,
+      "y": 480,
       "width": 180,
       "height": 60
     },
@@ -1169,7 +1268,7 @@
       "id": "n_src_screens_home_greeting",
       "type": "file",
       "file": "greeting().md",
-      "x": 4180,
+      "x": 4440,
       "y": 560,
       "width": 180,
       "height": 60
@@ -1178,16 +1277,16 @@
       "id": "n_ref_lucide_react",
       "type": "file",
       "file": "lucide-react.md",
-      "x": 4380,
+      "x": 4640,
       "y": 560,
       "width": 180,
       "height": 60
     },
     {
-      "id": "n_src_ui",
+      "id": "n_ref_react",
       "type": "file",
-      "file": "ui.tsx.md",
-      "x": 4580,
+      "file": "react.md",
+      "x": 4840,
       "y": 560,
       "width": 180,
       "height": 60
@@ -1199,7 +1298,7 @@
       "x": 0,
       "y": 900,
       "width": 1320,
-      "height": 620,
+      "height": 720,
       "color": "5"
     },
     {
@@ -1257,10 +1356,19 @@
       "height": 60
     },
     {
+      "id": "n_src_ui_dot",
+      "type": "file",
+      "file": "Dot().md",
+      "x": 20,
+      "y": 1060,
+      "width": 180,
+      "height": 60
+    },
+    {
       "id": "n_src_ui_iconbtn",
       "type": "file",
       "file": "IconBtn().md",
-      "x": 20,
+      "x": 220,
       "y": 1060,
       "width": 180,
       "height": 60
@@ -1269,7 +1377,7 @@
       "id": "n_src_ui_logo",
       "type": "file",
       "file": "Logo().md",
-      "x": 220,
+      "x": 420,
       "y": 1060,
       "width": 180,
       "height": 60
@@ -1278,7 +1386,7 @@
       "id": "n_src_screens_chat_minibrowser",
       "type": "file",
       "file": "MiniBrowser().md",
-      "x": 420,
+      "x": 620,
       "y": 1060,
       "width": 180,
       "height": 60
@@ -1287,7 +1395,7 @@
       "id": "n_src_shell_mobilebar",
       "type": "file",
       "file": "MobileBar().md",
-      "x": 620,
+      "x": 820,
       "y": 1060,
       "width": 180,
       "height": 60
@@ -1296,7 +1404,7 @@
       "id": "n_src_screens_chat_modelpicker",
       "type": "file",
       "file": "ModelPicker().md",
-      "x": 820,
+      "x": 1020,
       "y": 1060,
       "width": 180,
       "height": 60
@@ -1305,8 +1413,8 @@
       "id": "n_src_screens_chat_msg",
       "type": "file",
       "file": "Msg.md",
-      "x": 1020,
-      "y": 1060,
+      "x": 20,
+      "y": 1140,
       "width": 180,
       "height": 60
     },
@@ -1314,7 +1422,7 @@
       "id": "n_src_shell_nav",
       "type": "file",
       "file": "NAV.md",
-      "x": 20,
+      "x": 220,
       "y": 1140,
       "width": 180,
       "height": 60
@@ -1323,16 +1431,16 @@
       "id": "n_src_shell_pausedbanner",
       "type": "file",
       "file": "PausedBanner().md",
-      "x": 220,
+      "x": 420,
       "y": 1140,
       "width": 180,
       "height": 60
     },
     {
-      "id": "n_src_data_routines",
+      "id": "n_src_screens_settings_row",
       "type": "file",
-      "file": "ROUTINES.md",
-      "x": 420,
+      "file": "Row().md",
+      "x": 620,
       "y": 1140,
       "width": 180,
       "height": 60
@@ -1341,8 +1449,35 @@
       "id": "n_src_app_screens",
       "type": "file",
       "file": "SCREENS.md",
-      "x": 620,
+      "x": 820,
       "y": 1140,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_src_screens_settings_shapes",
+      "type": "file",
+      "file": "SHAPES_1.md",
+      "x": 1020,
+      "y": 1140,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_src_screens_settings_settings",
+      "type": "file",
+      "file": "Settings().md",
+      "x": 20,
+      "y": 1220,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_src_screens_settings",
+      "type": "file",
+      "file": "Settings.tsx.md",
+      "x": 220,
+      "y": 1220,
       "width": 180,
       "height": 60
     },
@@ -1350,8 +1485,8 @@
       "id": "n_src_shell",
       "type": "file",
       "file": "Shell.tsx.md",
-      "x": 820,
-      "y": 1140,
+      "x": 420,
+      "y": 1220,
       "width": 180,
       "height": 60
     },
@@ -1359,8 +1494,8 @@
       "id": "n_src_shell_sidebar",
       "type": "file",
       "file": "Sidebar().md",
-      "x": 1020,
-      "y": 1140,
+      "x": 620,
+      "y": 1220,
       "width": 180,
       "height": 60
     },
@@ -1368,7 +1503,7 @@
       "id": "n_src_shell_stopalldialog",
       "type": "file",
       "file": "StopAllDialog().md",
-      "x": 20,
+      "x": 820,
       "y": 1220,
       "width": 180,
       "height": 60
@@ -1377,8 +1512,17 @@
       "id": "n_src_data_threads",
       "type": "file",
       "file": "THREADS.md",
-      "x": 220,
+      "x": 1020,
       "y": 1220,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_src_screens_settings_tones",
+      "type": "file",
+      "file": "TONES.md",
+      "x": 20,
+      "y": 1300,
       "width": 180,
       "height": 60
     },
@@ -1386,8 +1530,8 @@
       "id": "n_src_shell_usermenu",
       "type": "file",
       "file": "UserMenu().md",
-      "x": 420,
-      "y": 1220,
+      "x": 220,
+      "y": 1300,
       "width": 180,
       "height": 60
     },
@@ -1395,8 +1539,8 @@
       "id": "n_src_shell_voicebar",
       "type": "file",
       "file": "VoiceBar().md",
-      "x": 620,
-      "y": 1220,
+      "x": 420,
+      "y": 1300,
       "width": 180,
       "height": 60
     },
@@ -1404,8 +1548,8 @@
       "id": "n_src_screens_welcome_welcome",
       "type": "file",
       "file": "Welcome().md",
-      "x": 820,
-      "y": 1220,
+      "x": 620,
+      "y": 1300,
       "width": 180,
       "height": 60
     },
@@ -1413,8 +1557,8 @@
       "id": "n_src_store_go",
       "type": "file",
       "file": "go().md",
-      "x": 1020,
-      "y": 1220,
+      "x": 820,
+      "y": 1300,
       "width": 180,
       "height": 60
     },
@@ -1422,7 +1566,7 @@
       "id": "n_src_main",
       "type": "file",
       "file": "main.tsx.md",
-      "x": 20,
+      "x": 1020,
       "y": 1300,
       "width": 180,
       "height": 60
@@ -1431,8 +1575,8 @@
       "id": "n_src_screens_chat_seed",
       "type": "file",
       "file": "seed().md",
-      "x": 220,
-      "y": 1300,
+      "x": 20,
+      "y": 1380,
       "width": 180,
       "height": 60
     },
@@ -1440,8 +1584,8 @@
       "id": "n_src_index",
       "type": "file",
       "file": "src_index.md",
-      "x": 420,
-      "y": 1300,
+      "x": 220,
+      "y": 1380,
       "width": 180,
       "height": 60
     },
@@ -1449,17 +1593,8 @@
       "id": "n_src_store_useapp",
       "type": "file",
       "file": "useApp().md",
-      "x": 620,
-      "y": 1300,
-      "width": 180,
-      "height": 60
-    },
-    {
-      "id": "n_src_store_useappstate",
-      "type": "file",
-      "file": "useAppState().md",
-      "x": 820,
-      "y": 1300,
+      "x": 420,
+      "y": 1380,
       "width": 180,
       "height": 60
     },
@@ -1467,8 +1602,8 @@
       "id": "n_src_store_useroute",
       "type": "file",
       "file": "useRoute().md",
-      "x": 1020,
-      "y": 1300,
+      "x": 620,
+      "y": 1380,
       "width": 180,
       "height": 60
     },
@@ -1476,7 +1611,7 @@
       "id": "g5",
       "type": "group",
       "label": "Community 5",
-      "x": 1400,
+      "x": 1620,
       "y": 900,
       "width": 660,
       "height": 420,
@@ -1486,7 +1621,7 @@
       "id": "n_readme_connect_your_ai",
       "type": "file",
       "file": "Connect your AI.md",
-      "x": 1420,
+      "x": 1640,
       "y": 980,
       "width": 180,
       "height": 60
@@ -1495,7 +1630,7 @@
       "id": "n_readme_design",
       "type": "file",
       "file": "Design.md",
-      "x": 1620,
+      "x": 1840,
       "y": 980,
       "width": 180,
       "height": 60
@@ -1504,7 +1639,7 @@
       "id": "n_readme_install_on_windows",
       "type": "file",
       "file": "Install on Windows.md",
-      "x": 1820,
+      "x": 2040,
       "y": 980,
       "width": 180,
       "height": 60
@@ -1513,7 +1648,7 @@
       "id": "n_readme_layout",
       "type": "file",
       "file": "Layout.md",
-      "x": 1420,
+      "x": 1640,
       "y": 1060,
       "width": 180,
       "height": 60
@@ -1522,7 +1657,7 @@
       "id": "n_readme_next",
       "type": "file",
       "file": "Next.md",
-      "x": 1620,
+      "x": 1840,
       "y": 1060,
       "width": 180,
       "height": 60
@@ -1531,7 +1666,7 @@
       "id": "n_readme_omni_dot",
       "type": "file",
       "file": "Omni-Dot.md",
-      "x": 1820,
+      "x": 2040,
       "y": 1060,
       "width": 180,
       "height": 60
@@ -1540,7 +1675,7 @@
       "id": "n_readme",
       "type": "file",
       "file": "README.md",
-      "x": 1420,
+      "x": 1640,
       "y": 1140,
       "width": 180,
       "height": 60
@@ -1549,7 +1684,7 @@
       "id": "n_readme_run_it",
       "type": "file",
       "file": "Run it.md",
-      "x": 1620,
+      "x": 1840,
       "y": 1140,
       "width": 180,
       "height": 60
@@ -1558,7 +1693,7 @@
       "id": "n_readme_status_ui_preview",
       "type": "file",
       "file": "Status UI preview.md",
-      "x": 1820,
+      "x": 2040,
       "y": 1140,
       "width": 180,
       "height": 60
@@ -1567,7 +1702,7 @@
       "id": "g6",
       "type": "group",
       "label": "Community 6",
-      "x": 2800,
+      "x": 3240,
       "y": 900,
       "width": 880,
       "height": 520,
@@ -1577,7 +1712,7 @@
       "id": "n_tsconfig_compileroptions",
       "type": "file",
       "file": "compilerOptions.md",
-      "x": 2820,
+      "x": 3260,
       "y": 980,
       "width": 180,
       "height": 60
@@ -1586,7 +1721,7 @@
       "id": "n_tsconfig_include",
       "type": "file",
       "file": "include.md",
-      "x": 3020,
+      "x": 3460,
       "y": 980,
       "width": 180,
       "height": 60
@@ -1595,7 +1730,7 @@
       "id": "n_tsconfig_compileroptions_jsx",
       "type": "file",
       "file": "jsx.md",
-      "x": 3220,
+      "x": 3660,
       "y": 980,
       "width": 180,
       "height": 60
@@ -1604,7 +1739,7 @@
       "id": "n_tsconfig_compileroptions_lib",
       "type": "file",
       "file": "lib.md",
-      "x": 3420,
+      "x": 3860,
       "y": 980,
       "width": 180,
       "height": 60
@@ -1613,7 +1748,7 @@
       "id": "n_tsconfig_compileroptions_module",
       "type": "file",
       "file": "module.md",
-      "x": 2820,
+      "x": 3260,
       "y": 1060,
       "width": 180,
       "height": 60
@@ -1622,7 +1757,7 @@
       "id": "n_tsconfig_compileroptions_moduleresolution",
       "type": "file",
       "file": "moduleResolution.md",
-      "x": 3020,
+      "x": 3460,
       "y": 1060,
       "width": 180,
       "height": 60
@@ -1631,7 +1766,7 @@
       "id": "n_tsconfig_compileroptions_noemit",
       "type": "file",
       "file": "noEmit.md",
-      "x": 3220,
+      "x": 3660,
       "y": 1060,
       "width": 180,
       "height": 60
@@ -1640,7 +1775,7 @@
       "id": "n_tsconfig_compileroptions_nounusedlocals",
       "type": "file",
       "file": "noUnusedLocals.md",
-      "x": 3420,
+      "x": 3860,
       "y": 1060,
       "width": 180,
       "height": 60
@@ -1649,7 +1784,7 @@
       "id": "n_tsconfig_compileroptions_nounusedparameters",
       "type": "file",
       "file": "noUnusedParameters.md",
-      "x": 2820,
+      "x": 3260,
       "y": 1140,
       "width": 180,
       "height": 60
@@ -1658,7 +1793,7 @@
       "id": "n_tsconfig_compileroptions_skiplibcheck",
       "type": "file",
       "file": "skipLibCheck.md",
-      "x": 3020,
+      "x": 3460,
       "y": 1140,
       "width": 180,
       "height": 60
@@ -1667,7 +1802,7 @@
       "id": "n_tsconfig_compileroptions_strict",
       "type": "file",
       "file": "strict.md",
-      "x": 3220,
+      "x": 3660,
       "y": 1140,
       "width": 180,
       "height": 60
@@ -1676,7 +1811,7 @@
       "id": "n_tsconfig_compileroptions_target",
       "type": "file",
       "file": "target_1.md",
-      "x": 3420,
+      "x": 3860,
       "y": 1140,
       "width": 180,
       "height": 60
@@ -1685,7 +1820,7 @@
       "id": "n_tsconfig",
       "type": "file",
       "file": "tsconfig.json.md",
-      "x": 2820,
+      "x": 3260,
       "y": 1220,
       "width": 180,
       "height": 60
@@ -1694,7 +1829,7 @@
       "id": "n_tsconfig_compileroptions_types",
       "type": "file",
       "file": "types.md",
-      "x": 3020,
+      "x": 3460,
       "y": 1220,
       "width": 180,
       "height": 60
@@ -1703,99 +1838,225 @@
       "id": "g7",
       "type": "group",
       "label": "Community 7",
-      "x": 3760,
+      "x": 4420,
       "y": 900,
-      "width": 880,
-      "height": 420,
+      "width": 1100,
+      "height": 620,
       "color": "2"
     },
     {
-      "id": "n_src_data_memories",
+      "id": "n_scripts_check_specialists_assert",
       "type": "file",
-      "file": "MEMORIES.md",
-      "x": 3780,
+      "file": "assert_1.md",
+      "x": 4440,
       "y": 980,
       "width": 180,
       "height": 60
     },
     {
-      "id": "n_src_data_memory",
+      "id": "n_scripts_check_specialists_button",
       "type": "file",
-      "file": "Memory.md",
-      "x": 3980,
+      "file": "button().md",
+      "x": 4640,
       "y": 980,
       "width": 180,
       "height": 60
     },
     {
-      "id": "n_src_screens_memory",
+      "id": "n_scripts_check_specialists",
       "type": "file",
-      "file": "Memory.tsx.md",
-      "x": 4180,
+      "file": "check-specialists.cjs.md",
+      "x": 4840,
       "y": 980,
       "width": 180,
       "height": 60
     },
     {
-      "id": "n_src_screens_memory_scopes",
+      "id": "n_scripts_check_specialists_closed",
       "type": "file",
-      "file": "SCOPES.md",
-      "x": 4380,
+      "file": "closed().md",
+      "x": 5040,
       "y": 980,
       "width": 180,
       "height": 60
     },
     {
-      "id": "n_package_dependencies",
+      "id": "n_scripts_check_specialists_concurrentcreates",
       "type": "file",
-      "file": "dependencies.md",
-      "x": 3780,
+      "file": "concurrentCreates().md",
+      "x": 5240,
+      "y": 980,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_scripts_check_specialists_damaged",
+      "type": "file",
+      "file": "damaged().md",
+      "x": 4440,
       "y": 1060,
       "width": 180,
       "height": 60
     },
     {
-      "id": "n_package_dependencies_lucide_react",
+      "id": "n_scripts_check_specialists_dialog",
       "type": "file",
-      "file": "lucide-react@1.87.0.md",
-      "x": 3980,
+      "file": "dialog().md",
+      "x": 4640,
       "y": 1060,
       "width": 180,
       "height": 60
     },
     {
-      "id": "n_ref_react",
+      "id": "n_scripts_check_specialists_drawer",
       "type": "file",
-      "file": "react.md",
-      "x": 4180,
+      "file": "drawer().md",
+      "x": 4840,
       "y": 1060,
       "width": 180,
       "height": 60
     },
     {
-      "id": "n_ref_react_dom",
+      "id": "n_scripts_check_specialists_failedmodel",
       "type": "file",
-      "file": "react-dom.md",
-      "x": 4380,
+      "file": "failedModel().md",
+      "x": 5040,
       "y": 1060,
       "width": 180,
       "height": 60
     },
     {
-      "id": "n_package_dependencies_react_dom",
+      "id": "n_scripts_check_specialists_fs",
       "type": "file",
-      "file": "react-dom@19.3.1.md",
-      "x": 3780,
+      "file": "fs_1.md",
+      "x": 5240,
+      "y": 1060,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_scripts_check_specialists_fullstorage",
+      "type": "file",
+      "file": "fullStorage().md",
+      "x": 4440,
       "y": 1140,
       "width": 180,
       "height": 60
     },
     {
-      "id": "n_package_dependencies_react",
+      "id": "n_scripts_check_specialists_heading",
       "type": "file",
-      "file": "react@19.3.1.md",
-      "x": 3980,
+      "file": "heading().md",
+      "x": 4640,
       "y": 1140,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_scripts_check_specialists_invalidmodels",
+      "type": "file",
+      "file": "invalidModels().md",
+      "x": 4840,
+      "y": 1140,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_scripts_check_specialists_journey",
+      "type": "file",
+      "file": "journey().md",
+      "x": 5040,
+      "y": 1140,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_scripts_check_specialists_legacymodel",
+      "type": "file",
+      "file": "legacyModel().md",
+      "x": 5240,
+      "y": 1140,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_scripts_check_specialists_navigate",
+      "type": "file",
+      "file": "navigate().md",
+      "x": 4440,
+      "y": 1220,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_scripts_check_specialists_overlappingedit",
+      "type": "file",
+      "file": "overlappingEdit().md",
+      "x": 4640,
+      "y": 1220,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_scripts_check_specialists_profilereads",
+      "type": "file",
+      "file": "profileReads().md",
+      "x": 4840,
+      "y": 1220,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_scripts_check_specialists_raw",
+      "type": "file",
+      "file": "raw().md",
+      "x": 5040,
+      "y": 1220,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_scripts_check_specialists_run",
+      "type": "file",
+      "file": "run()_1.md",
+      "x": 5240,
+      "y": 1220,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_scripts_check_specialists_skip",
+      "type": "file",
+      "file": "skip().md",
+      "x": 4440,
+      "y": 1300,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_scripts_check_specialists_status",
+      "type": "file",
+      "file": "status().md",
+      "x": 4640,
+      "y": 1300,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_scripts_check_specialists_welcomewrite",
+      "type": "file",
+      "file": "welcomeWrite().md",
+      "x": 4840,
+      "y": 1300,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_scripts_check_specialists_chromium",
+      "type": "file",
+      "file": "{ chromium }.md",
+      "x": 5040,
+      "y": 1300,
       "width": 180,
       "height": 60
     },
@@ -1804,7 +2065,7 @@
       "type": "group",
       "label": "Community 8",
       "x": 0,
-      "y": 1600,
+      "y": 1700,
       "width": 600,
       "height": 400,
       "color": "3"
@@ -1814,7 +2075,7 @@
       "type": "file",
       "file": "smoke-routes.js.md",
       "x": 20,
-      "y": 1680,
+      "y": 1780,
       "width": 180,
       "height": 60
     },
@@ -1822,8 +2083,8 @@
       "id": "g9",
       "type": "group",
       "label": "Community 9",
-      "x": 1400,
-      "y": 1600,
+      "x": 1620,
+      "y": 1700,
       "width": 600,
       "height": 400,
       "color": "4"
@@ -1832,8 +2093,8 @@
       "id": "n_claude_at_the_start_of_every_session_before_any_other_work",
       "type": "file",
       "file": "At the start of every session (before any other work).md",
-      "x": 1420,
-      "y": 1680,
+      "x": 1640,
+      "y": 1780,
       "width": 180,
       "height": 60
     },
@@ -1841,8 +2102,8 @@
       "id": "n_claude_before_ending_every_session",
       "type": "file",
       "file": "Before ending every session.md",
-      "x": 1620,
-      "y": 1680,
+      "x": 1840,
+      "y": 1780,
       "width": 180,
       "height": 60
     },
@@ -1850,8 +2111,8 @@
       "id": "n_claude",
       "type": "file",
       "file": "CLAUDE.md",
-      "x": 1420,
-      "y": 1760,
+      "x": 1640,
+      "y": 1860,
       "width": 180,
       "height": 60
     },
@@ -1859,8 +2120,8 @@
       "id": "n_claude_omnidot_session_rules",
       "type": "file",
       "file": "OmniDot session rules.md",
-      "x": 1620,
-      "y": 1760,
+      "x": 1840,
+      "y": 1860,
       "width": 180,
       "height": 60
     },
@@ -1868,18 +2129,45 @@
       "id": "g10",
       "type": "group",
       "label": "Community 10",
-      "x": 2800,
-      "y": 1600,
-      "width": 660,
-      "height": 420,
+      "x": 3240,
+      "y": 1700,
+      "width": 1100,
+      "height": 620,
       "color": "5"
     },
     {
       "id": "n_electron_main_tools",
       "type": "file",
       "file": "TOOLS.md",
-      "x": 2820,
-      "y": 1680,
+      "x": 3260,
+      "y": 1780,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_scripts_check_desktop_assert",
+      "type": "file",
+      "file": "assert.md",
+      "x": 3460,
+      "y": 1780,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_scripts_check_desktop_call",
+      "type": "file",
+      "file": "call().md",
+      "x": 3660,
+      "y": 1780,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_scripts_check_desktop",
+      "type": "file",
+      "file": "check-desktop.cjs.md",
+      "x": 3860,
+      "y": 1780,
       "width": 180,
       "height": 60
     },
@@ -1887,8 +2175,17 @@
       "id": "n_electron_main_createwindow",
       "type": "file",
       "file": "createWindow().md",
-      "x": 3020,
-      "y": 1680,
+      "x": 4060,
+      "y": 1780,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_scripts_check_desktop_fs",
+      "type": "file",
+      "file": "fs.md",
+      "x": 3260,
+      "y": 1860,
       "width": 180,
       "height": 60
     },
@@ -1896,8 +2193,8 @@
       "id": "n_electron_main_http",
       "type": "file",
       "file": "http.md",
-      "x": 3220,
-      "y": 1680,
+      "x": 3460,
+      "y": 1860,
       "width": 180,
       "height": 60
     },
@@ -1905,8 +2202,17 @@
       "id": "n_electron_main",
       "type": "file",
       "file": "main.cjs.md",
-      "x": 2820,
-      "y": 1760,
+      "x": 3660,
+      "y": 1860,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_scripts_check_desktop_os",
+      "type": "file",
+      "file": "os.md",
+      "x": 3860,
+      "y": 1860,
       "width": 180,
       "height": 60
     },
@@ -1914,8 +2220,53 @@
       "id": "n_electron_main_path",
       "type": "file",
       "file": "path.md",
-      "x": 3020,
-      "y": 1760,
+      "x": 4060,
+      "y": 1860,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_scripts_check_desktop_path",
+      "type": "file",
+      "file": "path_1.md",
+      "x": 3260,
+      "y": 1940,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_ref_node_assert",
+      "type": "file",
+      "file": "ref_node_assert.md",
+      "x": 3460,
+      "y": 1940,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_ref_node_child_process",
+      "type": "file",
+      "file": "ref_node_child_process.md",
+      "x": 3660,
+      "y": 1940,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_ref_node_crypto",
+      "type": "file",
+      "file": "ref_node_crypto.md",
+      "x": 3860,
+      "y": 1940,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_ref_node_fs",
+      "type": "file",
+      "file": "ref_node_fs.md",
+      "x": 4060,
+      "y": 1940,
       "width": 180,
       "height": 60
     },
@@ -1923,8 +2274,17 @@
       "id": "n_ref_node_http",
       "type": "file",
       "file": "ref_node_http.md",
-      "x": 3220,
-      "y": 1760,
+      "x": 3260,
+      "y": 2020,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_ref_node_os",
+      "type": "file",
+      "file": "ref_node_os.md",
+      "x": 3460,
+      "y": 2020,
       "width": 180,
       "height": 60
     },
@@ -1932,8 +2292,17 @@
       "id": "n_ref_node_path",
       "type": "file",
       "file": "ref_node_path.md",
-      "x": 2820,
-      "y": 1840,
+      "x": 3660,
+      "y": 2020,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_scripts_check_desktop_run",
+      "type": "file",
+      "file": "run().md",
+      "x": 3860,
+      "y": 2020,
       "width": 180,
       "height": 60
     },
@@ -1941,8 +2310,17 @@
       "id": "n_electron_main_startmcpserver",
       "type": "file",
       "file": "startMcpServer().md",
-      "x": 3020,
-      "y": 1840,
+      "x": 4060,
+      "y": 2020,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_scripts_check_desktop_electron_electron",
+      "type": "file",
+      "file": "{ _electron electron }.md",
+      "x": 3260,
+      "y": 2100,
       "width": 180,
       "height": 60
     },
@@ -1950,8 +2328,26 @@
       "id": "n_electron_main_app_browserwindow_shell",
       "type": "file",
       "file": "{ app, BrowserWindow, shell }.md",
-      "x": 3220,
-      "y": 1840,
+      "x": 3460,
+      "y": 2100,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_electron_main_randomuuid",
+      "type": "file",
+      "file": "{ randomUUID }.md",
+      "x": 3660,
+      "y": 2100,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_scripts_check_desktop_spawn_execfilesync",
+      "type": "file",
+      "file": "{ spawn, execFileSync }.md",
+      "x": 3860,
+      "y": 2100,
       "width": 180,
       "height": 60
     }
@@ -1979,6 +2375,18 @@
       "id": "e_src_data_src_data_connection",
       "fromNode": "n_src_data",
       "toNode": "n_src_data_connection",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_src_screens_activity_src_data_event",
+      "fromNode": "n_src_screens_activity",
+      "toNode": "n_src_data_event",
+      "label": "imports [EXTRACTED]"
+    },
+    {
+      "id": "e_src_data_src_data_event",
+      "fromNode": "n_src_data",
+      "toNode": "n_src_data_event",
       "label": "contains [EXTRACTED]"
     },
     {
@@ -2042,6 +2450,18 @@
       "label": "contains [EXTRACTED]"
     },
     {
+      "id": "e_src_screens_memory_src_data_memory",
+      "fromNode": "n_src_screens_memory",
+      "toNode": "n_src_data_memory",
+      "label": "imports [EXTRACTED]"
+    },
+    {
+      "id": "e_src_data_src_data_memory",
+      "fromNode": "n_src_data",
+      "toNode": "n_src_data_memory",
+      "label": "contains [EXTRACTED]"
+    },
+    {
       "id": "e_src_data_src_data_model",
       "fromNode": "n_src_data",
       "toNode": "n_src_data_model",
@@ -2096,6 +2516,24 @@
       "label": "contains [EXTRACTED]"
     },
     {
+      "id": "e_src_screens_projects_src_data_taskstate",
+      "fromNode": "n_src_screens_projects",
+      "toNode": "n_src_data_taskstate",
+      "label": "imports [EXTRACTED]"
+    },
+    {
+      "id": "e_src_ui_src_data_taskstate",
+      "fromNode": "n_src_ui",
+      "toNode": "n_src_data_taskstate",
+      "label": "imports [EXTRACTED]"
+    },
+    {
+      "id": "e_src_data_src_data_taskstate",
+      "fromNode": "n_src_data",
+      "toNode": "n_src_data_taskstate",
+      "label": "contains [EXTRACTED]"
+    },
+    {
       "id": "e_src_data_src_data_thread",
       "fromNode": "n_src_data",
       "toNode": "n_src_data_thread",
@@ -2117,6 +2555,12 @@
       "id": "e_src_store_src_store_newbot",
       "fromNode": "n_src_store",
       "toNode": "n_src_store_newbot",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_src_ui_src_ui_btnprops",
+      "fromNode": "n_src_ui",
+      "toNode": "n_src_ui_btnprops",
       "label": "contains [EXTRACTED]"
     },
     {
@@ -2156,6 +2600,12 @@
       "label": "imports [EXTRACTED]"
     },
     {
+      "id": "e_src_screens_team_src_data_agent",
+      "fromNode": "n_src_screens_team",
+      "toNode": "n_src_data_agent",
+      "label": "imports [EXTRACTED]"
+    },
+    {
       "id": "e_src_store_src_data_agent",
       "fromNode": "n_src_store",
       "toNode": "n_src_data_agent",
@@ -2174,190 +2624,76 @@
       "label": "contains [EXTRACTED]"
     },
     {
-      "id": "e_src_screens_activity_src_data_event",
-      "fromNode": "n_src_screens_activity",
-      "toNode": "n_src_data_event",
-      "label": "imports [EXTRACTED]"
-    },
-    {
-      "id": "e_src_data_src_data_event",
-      "fromNode": "n_src_data",
-      "toNode": "n_src_data_event",
-      "label": "contains [EXTRACTED]"
-    },
-    {
-      "id": "e_src_screens_projects_src_data_taskstate",
-      "fromNode": "n_src_screens_projects",
-      "toNode": "n_src_data_taskstate",
-      "label": "imports [EXTRACTED]"
-    },
-    {
-      "id": "e_src_ui_src_data_taskstate",
-      "fromNode": "n_src_ui",
-      "toNode": "n_src_data_taskstate",
-      "label": "imports [EXTRACTED]"
-    },
-    {
-      "id": "e_src_data_src_data_taskstate",
-      "fromNode": "n_src_data",
-      "toNode": "n_src_data_taskstate",
-      "label": "contains [EXTRACTED]"
-    },
-    {
-      "id": "e_src_ui_src_ui_btnprops",
-      "fromNode": "n_src_ui",
-      "toNode": "n_src_ui_btnprops",
-      "label": "contains [EXTRACTED]"
-    },
-    {
       "id": "e_src_screens_chat_src_screens_chat_msg",
       "fromNode": "n_src_screens_chat",
       "toNode": "n_src_screens_chat_msg",
       "label": "contains [EXTRACTED]"
     },
     {
-      "id": "e_src_screens_memory_src_data_memory",
-      "fromNode": "n_src_screens_memory",
-      "toNode": "n_src_data_memory",
-      "label": "imports [EXTRACTED]"
-    },
-    {
-      "id": "e_src_data_src_data_memory",
+      "id": "e_src_data_src_data_readprofiles",
       "fromNode": "n_src_data",
-      "toNode": "n_src_data_memory",
+      "toNode": "n_src_data_readprofiles",
       "label": "contains [EXTRACTED]"
     },
     {
-      "id": "e_src_screens_settings_settings_src_screens_settings_row",
-      "fromNode": "n_src_screens_settings_settings",
-      "toNode": "n_src_screens_settings_row",
+      "id": "e_src_store_useappstate_src_data_savedmodel",
+      "fromNode": "n_src_store_useappstate",
+      "toNode": "n_src_data_savedmodel",
       "label": "calls [EXTRACTED]"
     },
     {
-      "id": "e_src_screens_settings_src_screens_settings_row",
-      "fromNode": "n_src_screens_settings",
-      "toNode": "n_src_screens_settings_row",
+      "id": "e_src_store_src_data_savedmodel",
+      "fromNode": "n_src_store",
+      "toNode": "n_src_data_savedmodel",
+      "label": "imports [EXTRACTED]"
+    },
+    {
+      "id": "e_src_data_src_data_savedmodel",
+      "fromNode": "n_src_data",
+      "toNode": "n_src_data_savedmodel",
       "label": "contains [EXTRACTED]"
     },
     {
-      "id": "e_src_screens_settings_settings_src_store_useapp",
-      "fromNode": "n_src_screens_settings_settings",
-      "toNode": "n_src_store_useapp",
+      "id": "e_src_store_useappstate_src_store_savepreference",
+      "fromNode": "n_src_store_useappstate",
+      "toNode": "n_src_store_savepreference",
       "label": "calls [EXTRACTED]"
     },
     {
-      "id": "e_src_screens_settings_settings_src_ui_page",
-      "fromNode": "n_src_screens_settings_settings",
-      "toNode": "n_src_ui_page",
-      "label": "calls [EXTRACTED]"
-    },
-    {
-      "id": "e_src_screens_settings_settings_src_ui_section",
-      "fromNode": "n_src_screens_settings_settings",
-      "toNode": "n_src_ui_section",
-      "label": "calls [EXTRACTED]"
-    },
-    {
-      "id": "e_src_screens_settings_settings_src_ui_dot",
-      "fromNode": "n_src_screens_settings_settings",
-      "toNode": "n_src_ui_dot",
-      "label": "calls [EXTRACTED]"
-    },
-    {
-      "id": "e_src_screens_settings_settings_src_ui_toggle",
-      "fromNode": "n_src_screens_settings_settings",
-      "toNode": "n_src_ui_toggle",
-      "label": "calls [EXTRACTED]"
-    },
-    {
-      "id": "e_src_screens_settings_src_screens_settings_settings",
-      "fromNode": "n_src_screens_settings",
-      "toNode": "n_src_screens_settings_settings",
+      "id": "e_src_store_src_store_savepreference",
+      "fromNode": "n_src_store",
+      "toNode": "n_src_store_savepreference",
       "label": "contains [EXTRACTED]"
     },
     {
-      "id": "e_src_app_src_screens_settings_settings",
+      "id": "e_src_app_app_src_store_useappstate",
+      "fromNode": "n_src_app_app",
+      "toNode": "n_src_store_useappstate",
+      "label": "calls [EXTRACTED]"
+    },
+    {
+      "id": "e_src_store_useappstate_src_store_withprofilelock",
+      "fromNode": "n_src_store_useappstate",
+      "toNode": "n_src_store_withprofilelock",
+      "label": "calls [EXTRACTED]"
+    },
+    {
+      "id": "e_src_app_src_store_useappstate",
       "fromNode": "n_src_app",
-      "toNode": "n_src_screens_settings_settings",
-      "label": "indirect_call [INFERRED]"
-    },
-    {
-      "id": "e_src_screens_home_home_src_ui_dot",
-      "fromNode": "n_src_screens_home_home",
-      "toNode": "n_src_ui_dot",
-      "label": "calls [EXTRACTED]"
-    },
-    {
-      "id": "e_src_screens_team_team_src_ui_dot",
-      "fromNode": "n_src_screens_team_team",
-      "toNode": "n_src_ui_dot",
-      "label": "calls [EXTRACTED]"
-    },
-    {
-      "id": "e_src_screens_welcome_welcome_src_ui_dot",
-      "fromNode": "n_src_screens_welcome_welcome",
-      "toNode": "n_src_ui_dot",
-      "label": "calls [EXTRACTED]"
-    },
-    {
-      "id": "e_src_shell_voicebar_src_ui_dot",
-      "fromNode": "n_src_shell_voicebar",
-      "toNode": "n_src_ui_dot",
-      "label": "calls [EXTRACTED]"
-    },
-    {
-      "id": "e_src_ui_agentdot_src_ui_dot",
-      "fromNode": "n_src_ui_agentdot",
-      "toNode": "n_src_ui_dot",
-      "label": "calls [EXTRACTED]"
-    },
-    {
-      "id": "e_src_ui_empty_src_ui_dot",
-      "fromNode": "n_src_ui_empty",
-      "toNode": "n_src_ui_dot",
-      "label": "calls [EXTRACTED]"
-    },
-    {
-      "id": "e_src_screens_home_src_ui_dot",
-      "fromNode": "n_src_screens_home",
-      "toNode": "n_src_ui_dot",
+      "toNode": "n_src_store_useappstate",
       "label": "imports [EXTRACTED]"
     },
     {
-      "id": "e_src_screens_settings_src_ui_dot",
-      "fromNode": "n_src_screens_settings",
-      "toNode": "n_src_ui_dot",
-      "label": "imports [EXTRACTED]"
-    },
-    {
-      "id": "e_src_screens_team_src_ui_dot",
-      "fromNode": "n_src_screens_team",
-      "toNode": "n_src_ui_dot",
-      "label": "imports [EXTRACTED]"
-    },
-    {
-      "id": "e_src_screens_welcome_src_ui_dot",
-      "fromNode": "n_src_screens_welcome",
-      "toNode": "n_src_ui_dot",
-      "label": "imports [EXTRACTED]"
-    },
-    {
-      "id": "e_src_shell_src_ui_dot",
-      "fromNode": "n_src_shell",
-      "toNode": "n_src_ui_dot",
-      "label": "imports [EXTRACTED]"
-    },
-    {
-      "id": "e_src_ui_src_ui_dot",
-      "fromNode": "n_src_ui",
-      "toNode": "n_src_ui_dot",
+      "id": "e_src_store_src_store_useappstate",
+      "fromNode": "n_src_store",
+      "toNode": "n_src_store_useappstate",
       "label": "contains [EXTRACTED]"
     },
     {
-      "id": "e_readme_layout_src_ui_dot",
-      "fromNode": "n_readme_layout",
-      "toNode": "n_src_ui_dot",
-      "label": "references [INFERRED]"
+      "id": "e_src_store_src_store_withprofilelock",
+      "fromNode": "n_src_store",
+      "toNode": "n_src_store_withprofilelock",
+      "label": "contains [EXTRACTED]"
     },
     {
       "id": "e_electron_main_createwindow_electron_main_startmcpserver",
@@ -2375,6 +2711,24 @@
       "id": "e_electron_main_electron_main_startmcpserver",
       "fromNode": "n_electron_main",
       "toNode": "n_electron_main_startmcpserver",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_scripts_check_desktop_run_scripts_check_desktop_call",
+      "fromNode": "n_scripts_check_desktop_run",
+      "toNode": "n_scripts_check_desktop_call",
+      "label": "calls [EXTRACTED]"
+    },
+    {
+      "id": "e_scripts_check_desktop_scripts_check_desktop_call",
+      "fromNode": "n_scripts_check_desktop",
+      "toNode": "n_scripts_check_desktop_call",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_scripts_check_desktop_scripts_check_desktop_run",
+      "fromNode": "n_scripts_check_desktop",
+      "toNode": "n_scripts_check_desktop_run",
       "label": "contains [EXTRACTED]"
     },
     {
@@ -2690,6 +3044,12 @@
       "label": "calls [EXTRACTED]"
     },
     {
+      "id": "e_src_screens_home_home_src_ui_dot",
+      "fromNode": "n_src_screens_home_home",
+      "toNode": "n_src_ui_dot",
+      "label": "calls [EXTRACTED]"
+    },
+    {
       "id": "e_src_screens_home_home_src_store_go",
       "fromNode": "n_src_screens_home_home",
       "toNode": "n_src_store_go",
@@ -2784,12 +3144,6 @@
       "fromNode": "n_src_screens_memory",
       "toNode": "n_src_screens_memory_memory",
       "label": "contains [EXTRACTED]"
-    },
-    {
-      "id": "e_src_app_src_screens_memory_memory",
-      "fromNode": "n_src_app",
-      "toNode": "n_src_screens_memory_memory",
-      "label": "indirect_call [INFERRED]"
     },
     {
       "id": "e_src_screens_models_models_src_ui_page",
@@ -3002,6 +3356,12 @@
       "label": "calls [EXTRACTED]"
     },
     {
+      "id": "e_src_screens_team_team_src_ui_dot",
+      "fromNode": "n_src_screens_team_team",
+      "toNode": "n_src_ui_dot",
+      "label": "calls [EXTRACTED]"
+    },
+    {
       "id": "e_src_screens_team_src_screens_team_team",
       "fromNode": "n_src_screens_team",
       "toNode": "n_src_screens_team_team",
@@ -3041,6 +3401,12 @@
       "id": "e_src_shell_stopalldialog_src_ui_agentdot",
       "fromNode": "n_src_shell_stopalldialog",
       "toNode": "n_src_ui_agentdot",
+      "label": "calls [EXTRACTED]"
+    },
+    {
+      "id": "e_src_ui_agentdot_src_ui_dot",
+      "fromNode": "n_src_ui_agentdot",
+      "toNode": "n_src_ui_dot",
       "label": "calls [EXTRACTED]"
     },
     {
@@ -3154,6 +3520,36 @@
     {
       "id": "e_src_screens_approvals_src_ui_btn",
       "fromNode": "n_src_screens_approvals",
+      "toNode": "n_src_ui_btn",
+      "label": "imports [EXTRACTED]"
+    },
+    {
+      "id": "e_src_screens_computer_src_ui_btn",
+      "fromNode": "n_src_screens_computer",
+      "toNode": "n_src_ui_btn",
+      "label": "imports [EXTRACTED]"
+    },
+    {
+      "id": "e_src_screens_connections_src_ui_btn",
+      "fromNode": "n_src_screens_connections",
+      "toNode": "n_src_ui_btn",
+      "label": "imports [EXTRACTED]"
+    },
+    {
+      "id": "e_src_screens_home_src_ui_btn",
+      "fromNode": "n_src_screens_home",
+      "toNode": "n_src_ui_btn",
+      "label": "imports [EXTRACTED]"
+    },
+    {
+      "id": "e_src_screens_memory_src_ui_btn",
+      "fromNode": "n_src_screens_memory",
+      "toNode": "n_src_ui_btn",
+      "label": "imports [EXTRACTED]"
+    },
+    {
+      "id": "e_src_screens_projects_src_ui_btn",
+      "fromNode": "n_src_screens_projects",
       "toNode": "n_src_ui_btn",
       "label": "imports [EXTRACTED]"
     }

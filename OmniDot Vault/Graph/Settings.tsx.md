@@ -1,12 +1,12 @@
 ---
 source_file: "src/screens/Settings.tsx"
 type: "code"
-community: "Community 0"
+community: "Community 4"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_0
+  - community/Community_4
 ---
 
 # Settings.tsx
@@ -18,7 +18,7 @@ tags:
 - [[Hue]] - `imports` [EXTRACTED]
 - [[Page()]] - `imports` [EXTRACTED]
 - [[Row()]] - `contains` [EXTRACTED]
-- [[SHAPES]] - `contains` [EXTRACTED]
+- [[SHAPES_1]] - `contains` [EXTRACTED]
 - [[Section()]] - `imports` [EXTRACTED]
 - [[Settings()]] - `contains` [EXTRACTED]
 - [[Shape]] - `imports` [EXTRACTED]
@@ -30,4 +30,4 @@ tags:
 - [[ui.tsx]] - `imports_from` [EXTRACTED]
 - [[useApp()]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_0
+#graphify/code #graphify/EXTRACTED #community/Community_4

@@ -1,17 +1,17 @@
 ---
-source_file: "src/screens/Welcome.tsx"
+source_file: "src/screens/Settings.tsx"
 type: "code"
-community: "Community 0"
-location: "L14"
+community: "Community 4"
+location: "L6"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_0
+  - community/Community_4
 ---
 
 # SHAPES
 
 ## Connections
-- [[Welcome.tsx]] - `contains` [EXTRACTED]
+- [[Settings.tsx]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_0
+#graphify/code #graphify/EXTRACTED #community/Community_4

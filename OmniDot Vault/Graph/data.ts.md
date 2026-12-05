@@ -16,6 +16,7 @@ tags:
 - [[APPROVALS]] - `contains` [EXTRACTED]
 - [[Activity.tsx]] - `imports_from` [EXTRACTED]
 - [[Agent]] - `contains` [EXTRACTED]
+- [[App.tsx]] - `imports_from` [EXTRACTED]
 - [[Approval]] - `contains` [EXTRACTED]
 - [[Approvals.tsx]] - `imports_from` [EXTRACTED]
 - [[CONNECTIONS]] - `contains` [EXTRACTED]
@@ -54,6 +55,9 @@ tags:
 - [[Thread]] - `contains` [EXTRACTED]
 - [[Welcome.tsx]] - `imports_from` [EXTRACTED]
 - [[agent()]] - `contains` [EXTRACTED]
+- [[readProfiles()]] - `contains` [EXTRACTED]
+- [[savedModel()]] - `contains` [EXTRACTED]
+- [[savedProfiles]] - `contains` [EXTRACTED]
 - [[store.ts]] - `imports_from` [EXTRACTED]
 - [[ui.tsx]] - `imports_from` [EXTRACTED]
 

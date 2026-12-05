@@ -12,6 +12,7 @@ tags:
 # Team.tsx
 
 ## Connections
+- [[Agent]] - `imports` [EXTRACTED]
 - [[AgentDot()]] - `imports` [EXTRACTED]
 - [[App.tsx]] - `imports_from` [EXTRACTED]
 - [[BotEditor()]] - `contains` [EXTRACTED]

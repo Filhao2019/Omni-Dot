@@ -7,6 +7,7 @@ Follows research §11.
 - **v1.0.1 released** (Session 4): install notes for the SmartScreen warning, build output moved out of OneDrive. Still unsigned: code signing is the open item.
 - **Session 5 (unreleased):** fresh installs start with only Omni and nothing running; Create bot picks Haiku/Sonnet/Opus by job size; desktop app runs a local MCP server so any AI can connect.
 - **Session 6 (unreleased).** Users can edit, pause, resume and delete local specialists. Desktop clients can request deletion with in-app confirmation. Goals reach the chat composer, and model choices survive reloads. Projects, Memory, Connections and the cloud browser still show examples.
+- **Session 7 (unreleased).** Specialist saves detect conflicts, preserve damaged storage, and report failures. Disconnecting the desktop deletion client dismisses its pending confirmation. Keyboard navigation preserves the route.
 - **Phase 1, MVP:** real chat with one model provider (streaming), projects and tasks saved in a database, downloadable Markdown results, stop controls that really stop work. Tasks keep running after the browser closes.
 - **Phase 2, background:** job queue, restart recovery, schedules, notifications, budget limits, editable memory, exact-action approvals enforced in code.
 - **Phase 3, specialists:** research / code / review agents, scoped handoffs, activity tree.
