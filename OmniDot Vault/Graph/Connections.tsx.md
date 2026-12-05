@@ -1,0 +1,29 @@
+---
+source_file: "src/screens/Connections.tsx"
+type: "code"
+community: "Community 0"
+location: "L1"
+tags:
+  - graphify/code
+  - graphify/EXTRACTED
+  - community/Community_0
+---
+
+# Connections.tsx
+
+## Connections
+- [[App.tsx]] - `imports_from` [EXTRACTED]
+- [[Btn()]] - `imports` [EXTRACTED]
+- [[CONNECTIONS]] - `imports` [EXTRACTED]
+- [[Chip()]] - `imports` [EXTRACTED]
+- [[Connection]] - `imports` [EXTRACTED]
+- [[Connections()]] - `contains` [EXTRACTED]
+- [[HUES]] - `imports` [EXTRACTED]
+- [[Page()]] - `imports` [EXTRACTED]
+- [[Section()]] - `imports` [EXTRACTED]
+- [[data.ts]] - `imports_from` [EXTRACTED]
+- [[lucide-react]] - `imports_from` [EXTRACTED]
+- [[react]] - `imports_from` [EXTRACTED]
+- [[ui.tsx]] - `imports_from` [EXTRACTED]
+
+#graphify/code #graphify/EXTRACTED #community/Community_0

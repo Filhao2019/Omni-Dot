@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Figtree", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-canvas: #F3F4F6;
+  --color-side: #F7F7F8;
+  --color-panel: #FAFAFB;
+  --color-line: #E5E7EB;
+  --color-bubble: #EEEFF1;
+  --color-ink: #17181C;
+  --color-muted: #5F636C;
+  --color-faint: #80848D;
+
+  --color-mint: #10C483;
+  --color-tangerine: #FF8A1F;
+  --color-cherry: #FF3B5C;
+  --color-cobalt: #2F6BFF;
+  --color-magenta: #EE3FB0;
+  --color-lemon: #FFC21A;
+  --color-violet: #8B5CF6;
+
+  --animate-blink: blink 5s infinite;
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-wave: wave 1.1s ease-in-out infinite;
+  --animate-pulse-ring: pulse-ring 1.6s ease-out infinite;
+}
+
+@keyframes blink { 0%, 92%, 100% { transform: scaleY(1) } 95% { transform: scaleY(0.1) } }
+@keyframes float { 0%, 100% { transform: translateY(0) rotate(0) } 50% { transform: translateY(-10px) rotate(4deg) } }
+@keyframes wave { 0%, 100% { transform: scaleY(0.35) } 50% { transform: scaleY(1) } }
+@keyframes pulse-ring { 0% { box-shadow: 0 0 0 0 rgb(255 59 92 / .45) } 100% { box-shadow: 0 0 0 10px rgb(255 59 92 / 0) } }
+
+@layer base {
+  html, body, #root { height: 100%; }
+  body { @apply bg-panel text-ink font-sans antialiased; font-feature-settings: "ss01"; }
+  :focus-visible { outline: 2px solid var(--color-cobalt); outline-offset: 2px; border-radius: 8px; }
+  ::selection { background: rgb(47 107 255 / .18); }
+  code { @apply font-mono text-[0.85em] px-1 py-0.5 rounded-md bg-cherry/8 text-cherry; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+.eye { transform-box: fill-box; transform-origin: center; }
+.scroll-thin { scrollbar-width: thin; scrollbar-color: #d4d6db transparent; }

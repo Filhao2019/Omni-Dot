@@ -1,0 +1,24 @@
+---
+source_file: "src/screens/Welcome.tsx"
+type: "code"
+community: "Community 4"
+location: "L16"
+tags:
+  - graphify/code
+  - graphify/EXTRACTED
+  - community/Community_4
+---
+
+# Welcome()
+
+## Connections
+- [[App()]] - `calls` [EXTRACTED]
+- [[App.tsx]] - `imports` [EXTRACTED]
+- [[Btn()]] - `calls` [EXTRACTED]
+- [[Dot()]] - `calls` [EXTRACTED]
+- [[Logo()]] - `calls` [EXTRACTED]
+- [[Welcome.tsx]] - `contains` [EXTRACTED]
+- [[go()]] - `calls` [EXTRACTED]
+- [[useApp()]] - `calls` [EXTRACTED]
+
+#graphify/code #graphify/EXTRACTED #community/Community_4

@@ -1,0 +1,9 @@
+node_modules
+dist
+*.local
+.vite
+# copyrighted UI references: inspiration only, never ship
+Image References/
+graphify-out/cache/
+.obsidian/workspace*.json
+graphify-out/.graphify_*

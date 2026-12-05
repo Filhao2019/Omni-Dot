@@ -1,0 +1,19 @@
+---
+source_file: "src/data.ts"
+type: "code"
+community: "Community 0"
+location: "L35"
+tags:
+  - graphify/code
+  - graphify/EXTRACTED
+  - community/Community_0
+---
+
+# TaskState
+
+## Connections
+- [[Projects.tsx]] - `imports` [EXTRACTED]
+- [[data.ts]] - `contains` [EXTRACTED]
+- [[ui.tsx]] - `imports` [EXTRACTED]
+
+#graphify/code #graphify/EXTRACTED #community/Community_0

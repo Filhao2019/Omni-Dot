@@ -1,0 +1,48 @@
+import { useState } from 'react'
+import { CircleAlert, RefreshCw, Unplug, Plus, ShieldCheck } from 'lucide-react'
+import { CONNECTIONS, HUES, type Connection } from '../data'
+import { Btn, Chip, Page, Section } from '../ui'
+
+export default function Connections() {
+  const [items, setItems] = useState(CONNECTIONS)
+  const set = (id: string, status: Connection['status']) => setItems(xs => xs.map(x => x.id === id ? { ...x, status, note: status === 'connected' ? undefined : x.note } : x))
+  const groups: [Connection['kind'], string][] = [['App', 'Apps'], ['Channel', 'Where you can reach your Dots'], ['Tool', 'Tools'], ['Device', 'Devices']]
+
+  return (
+    <Page title="Connections" sub="Apps, channels and tools your Dots can use. Each one shows exactly what it can see and do."
+      actions={<Btn variant="primary"><Plus size={16} /> Add connection</Btn>}>
+      {groups.map(([kind, title]) => (
+        <Section key={kind} title={title}>
+          <div className="grid gap-3 sm:grid-cols-2">
+            {items.filter(c => c.kind === kind).map(c => (
+              <article key={c.id} className={`rounded-3xl border p-5 ${c.status === 'error' ? 'border-cherry/40 bg-cherry/3' : 'border-line'}`}>
+                <div className="flex items-start gap-3">
+                  <span className="grid size-11 shrink-0 place-items-center rounded-2xl text-white text-lg font-bold" style={{ background: c.status === 'off' ? '#c9ccd3' : HUES[c.hue] }} aria-hidden>{c.letter}</span>
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-center justify-between gap-2">
+                      <h3 className="font-semibold">{c.name}</h3>
+                      {c.status === 'connected' ? <Chip tone="good">Connected</Chip> : c.status === 'error' ? <Chip tone="bad"><CircleAlert size={12} /> Needs attention</Chip> : <Chip>Off</Chip>}
+                    </div>
+                    {c.account && c.status !== 'off' && <p className="text-[13px] text-muted truncate">{c.account}</p>}
+                  </div>
+                </div>
+                {c.status !== 'off' && c.scopes.length > 0 && <div className="mt-3 flex flex-wrap gap-1.5">{c.scopes.map(s => <Chip key={s}>{s}</Chip>)}</div>}
+                {c.note && <p className={`mt-3 text-[13px] ${c.status === 'error' ? 'text-cherry' : 'text-muted'}`}>{c.note}</p>}
+                <div className="mt-4 flex flex-wrap gap-2">
+                  {c.status === 'off' && <Btn size="sm" variant="primary" onClick={() => set(c.id, 'connected')}>Connect</Btn>}
+                  {c.status === 'error' && <Btn size="sm" variant="primary" onClick={() => set(c.id, 'connected')}><RefreshCw size={13} /> Reconnect</Btn>}
+                  {c.status === 'connected' && <>
+                    <Btn size="sm" variant="outline">Permissions</Btn>
+                    <Btn size="sm" variant="ghost" onClick={() => set(c.id, 'off')}><Unplug size={13} /> Disconnect</Btn>
+                  </>}
+                  {c.status !== 'off' && <Btn size="sm" variant="ghost" className="text-cherry">Remove saved data</Btn>}
+                </div>
+              </article>
+            ))}
+          </div>
+        </Section>
+      ))}
+      <p className="flex items-start gap-2 text-[13px] text-muted max-w-2xl"><ShieldCheck size={16} className="text-mint shrink-0 mt-0.5" /> Sign-ins happen on the provider’s own page. Tokens and passwords are stored encrypted and never go into a model prompt, log or memory. Connecting one app never grants access to another.</p>
+    </Page>
+  )
+}
