@@ -101,7 +101,15 @@ jobs:
               # Ubuntu 24.04 blocks the unprivileged user namespaces Chromium's sandbox uses; allow them as a desktop would.
               sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
               dir=$(ls -d release/linux-*unpacked)
-              xvfb-run -a node scripts/smoke-packaged.cjs "$dir/omnidot" ;;
+              xvfb-run -a node scripts/smoke-packaged.cjs "$dir/omnidot"
+              # The real downloads: AppImage as a user runs it, .deb installed through apt (dependencies, /usr/bin link).
+              sudo apt-get install -y libfuse2t64
+              chmod +x release/*.AppImage
+              xvfb-run -a node scripts/smoke-packaged.cjs "$(ls release/*.AppImage)"
+              sudo apt-get install -y "./$(ls release/*.deb)"
+              xvfb-run -a node scripts/smoke-packaged.cjs "$(readlink -f /usr/bin/omnidot)"
+              # .rpm: dependencies resolve and it installs on Fedora.
+              docker run --rm -v "$PWD/release:/r:ro" fedora:latest sh -c 'dnf install -y /r/*.rpm && rpm -q omnidot && test -x /opt/OmniDot/omnidot' ;;
           esac
 
       - uses: actions/upload-artifact@v7
