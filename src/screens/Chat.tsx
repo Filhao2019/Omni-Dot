@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Plus, Mic, ArrowUp, ChevronsRight, ChevronsLeft, Check, Settings, ChevronDown, Clock, AudioLines, Eraser } from 'lucide-react'
 import { ROUTINES, MODELS, threadsFor, type ProviderId } from '../data'
-import { formatIpcError, isModelReadyForChat, type ChatMessageParam } from '../ai'
+import { canChat, formatIpcError, isModelReadyForChat, type ChatMessageParam } from '../ai'
 import { useApp, go, chatKey } from '../store'
 import { AgentDot, Btn, IconBtn } from '../ui'
 
@@ -89,7 +89,7 @@ export default function Chat({ route }: { route: string[] }) {
       } else if (off) {
         append(sentIn, { from: 'bot', body: (
           <div className="space-y-2.5">
-            <p><b>{a.model}</b> needs a {off[2]} API key before it can reply.</p>
+            <p><b>{a.model}</b> needs {off[2]} connected (an API key, or your plan for Claude and ChatGPT) before it can reply.</p>
             <Btn size="sm" variant="primary" onClick={() => go('models')}>Connect {off[2]}</Btn>
           </div>
         ) })
@@ -175,7 +175,7 @@ function ModelPicker({ model, pick }: { model: string; pick: (name: string) => P
           </li>
           {MODELS.map(m => {
             const p = ai.state.providers.find(x => x.id === m.providerId)
-            const live = Boolean(p?.hasApiKey || p?.hasLocal)
+            const live = canChat(p)
             return (
               <li key={m.id} role="option" aria-selected={model === m.name}>
                 <button onClick={() => pick(m.name).then(() => { setError(''); setOpen(false) }, e => setError(formatIpcError(e, 'Could not save the model.')))}

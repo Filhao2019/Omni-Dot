@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { CircleAlert, RefreshCw, Unplug, Plus, ShieldCheck, Copy, Check, Bot, KeyRound, Globe } from 'lucide-react'
 import { CONNECTIONS, HUES, type Connection } from '../data'
 import { useApp, go } from '../store'
+import { canChat } from '../ai'
 import { Btn, Chip, Page, Section } from '../ui'
 
 export default function Connections() {
@@ -62,11 +63,11 @@ function AiProvidersSummary() {
     <Section title="AI providers" action={<Btn size="sm" variant="outline" onClick={() => go('models')}><KeyRound size={13} /> {any ? 'Manage' : 'Connect'}</Btn>}>
       <div className="flex flex-wrap gap-2">
         {ai.state.providers.map(p => {
-          const live = p.hasApiKey || p.hasLocal
+          const live = canChat(p)
           return (
             <Chip key={p.id} tone={live ? 'good' : p.hasSubscription ? 'info' : 'plain'}>
               {p.hasSubscription && !live && <Globe size={11} />}
-              {p.label}: {live ? (p.id === 'local' ? 'Ready' : 'API key') : p.hasSubscription ? 'Web session' : 'Off'}
+              {p.label}: {live ? (p.id === 'local' ? 'Ready' : p.hasApiKey ? 'API key' : 'Your plan') : p.hasSubscription ? 'Web session' : 'Off'}
             </Chip>
           )
         })}

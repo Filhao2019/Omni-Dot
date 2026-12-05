@@ -25,6 +25,8 @@ export type ProviderPublicState = {
   keyPreview: string
   hasLocal: boolean
   hasSubscription: boolean
+  planChat: boolean
+  cliName: string
   subscriptionAccount: string
   subscriptionSignedInAt: string | null
   baseUrl: string
@@ -72,6 +74,7 @@ type DesktopAiApi = {
   removeApiKey(payload: { providerId: ProviderId }): Promise<Omit<AiProvidersState, 'desktop'>>
   openSubscription(payload: { providerId: ProviderId }): Promise<{
     opened: boolean
+    signedIn?: boolean
     state: Omit<AiProvidersState, 'desktop'>
   }>
   disconnectSubscription(payload: { providerId: ProviderId }): Promise<Omit<AiProvidersState, 'desktop'>>
@@ -93,7 +96,7 @@ const fallbackProvider = (id: ProviderId, name: string, label: string, baseUrl: 
   methods: webUrl ? ['api_key', 'subscription'] : ['local'],
   apiKeyPlaceholder: '', apiKeyDocsUrl: '', defaultModel: '', defaultBaseUrl: baseUrl,
   models: MODELS.filter(m => m.providerId === id).map(({ id, name, apiModel }) => ({ id, name, apiModel })),
-  status: 'off', hasApiKey: false, keyPreview: '', hasLocal: false, hasSubscription: false,
+  status: 'off', hasApiKey: false, keyPreview: '', hasLocal: false, hasSubscription: false, planChat: false, cliName: '',
   subscriptionAccount: '', subscriptionSignedInAt: null, modelOverride: '', lastTestedAt: null, lastError: '',
 })
 
@@ -116,10 +119,10 @@ export function providerForModel(modelName: string, state: AiProvidersState): Pr
   return state.providers.find(p => p.id === catalog.providerId)
 }
 
+export const canChat = (p?: ProviderPublicState) => Boolean(p && (p.hasApiKey || p.hasLocal || p.planChat))
+
 export function isModelReadyForChat(modelName: string, state: AiProvidersState): boolean {
-  const p = providerForModel(modelName, state)
-  if (!p) return false
-  return p.hasApiKey || p.hasLocal
+  return canChat(providerForModel(modelName, state))
 }
 
 export function formatIpcError(err: unknown, fallback = 'Something went wrong.'): string {

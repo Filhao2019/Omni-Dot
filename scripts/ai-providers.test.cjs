@@ -13,6 +13,8 @@ const {
   trimMessages,
   createCredentialStore,
   callProviderApi,
+  callProviderCli,
+  cliSignedIn,
   verifyProviderApi,
 } = require('../electron/ai-providers.cjs')
 
@@ -214,4 +216,47 @@ test('Anthropic requests cache the conversation, send effort and enough max_toke
 
   const refused = async () => ({ ok: true, status: 200, text: async () => JSON.stringify({ stop_reason: 'refusal', content: [] }) })
   await assert.rejects(callProviderApi({ providerId: 'anthropic', apiKey: 'k', messages: [{ role: 'user', content: 'Hi' }], fetchImpl: refused }), /declined/)
+})
+
+test('plan chat runs Claude Code and Codex with no tools, parses replies, and explains a missing CLI', async () => {
+  const calls = []
+  const fake = out => async (bin, args, opts) => { calls.push({ bin, args, input: opts.input }); return { code: 0, out, err: '' } }
+  const msgs = [{ role: 'user', content: 'Hi' }, { role: 'assistant', content: 'Hello' }, { role: 'user', content: 'Plan my week' }]
+
+  const claude = await callProviderCli({ providerId: 'anthropic', modelId: 'haiku', effort: 'low', systemPrompt: 'You are Omni.', messages: msgs,
+    run: fake(JSON.stringify({ result: ' Done. ', usage: { input_tokens: 2, cache_read_input_tokens: 10, output_tokens: 5 }, modelUsage: { 'claude-haiku-5-5': {} } })) })
+  assert.deepEqual(claude, { reply: 'Done.', model: 'claude-haiku-5-5', usage: { input: 12, output: 5 } })
+  const c = calls.pop()
+  assert.equal(c.bin, 'claude')
+  for (const flag of ['-p', '--no-session-persistence', '--strict-mcp-config']) assert.ok(c.args.includes(flag))
+  assert.equal(c.args[c.args.indexOf('--tools') + 1], '')
+  assert.equal(c.args[c.args.indexOf('--model') + 1], 'haiku')
+  assert.equal(c.args[c.args.indexOf('--effort') + 1], 'low')
+  assert.equal(c.input, 'User: Hi\n\nAssistant: Hello\n\nUser: Plan my week')
+
+  await assert.rejects(callProviderCli({ providerId: 'anthropic', modelId: 'opus', messages: msgs, run: fake(JSON.stringify({ is_error: true, result: 'Not logged in' })) }), /Not logged in/)
+
+  const codexOut = [
+    '{"type":"thread.started"}',
+    '{"type":"item.completed","item":{"type":"agent_message","text":"Here is your week."}}',
+    '{"type":"turn.completed","usage":{"input_tokens":100,"output_tokens":7}}',
+  ].join('\n')
+  const codex = await callProviderCli({ providerId: 'openai', modelId: 'gpt', systemPrompt: 'You are Omni.', messages: msgs.slice(2), run: fake(codexOut) })
+  assert.equal(codex.reply, 'Here is your week.')
+  assert.deepEqual(codex.usage, { input: 100, output: 7 })
+  const x = calls.pop()
+  assert.equal(x.bin, 'codex')
+  assert.ok(x.args.includes('--ephemeral') && x.args.includes('features.shell_tool=false'))
+  assert.equal(x.input, 'You are Omni.\n\nPlan my week')
+  await assert.rejects(callProviderCli({ providerId: 'openai', modelId: 'gpt', messages: msgs, run: fake('{"type":"turn.failed","error":{"message":"usage limit reached"}}') }), /usage limit/)
+
+  const enoent = async () => { throw Object.assign(new Error('spawn claude ENOENT'), { code: 'ENOENT' }) }
+  await assert.rejects(callProviderCli({ providerId: 'anthropic', modelId: 'sonnet', messages: msgs, run: enoent }), /Claude Code is not installed/)
+  await assert.rejects(callProviderCli({ providerId: 'xai', modelId: 'grok', messages: msgs, run: enoent }), /no plan sign-in/)
+
+  const anthropic = PROVIDERS.find(p => p.id === 'anthropic'), openai = PROVIDERS.find(p => p.id === 'openai')
+  assert.equal(await cliSignedIn(anthropic, fake('{"loggedIn":true}')), true)
+  assert.equal(await cliSignedIn(anthropic, fake('{"loggedIn":false}')), false)
+  assert.equal(await cliSignedIn(openai, async () => ({ code: 0, out: '', err: 'Logged in using ChatGPT' })), true)
+  assert.equal(await cliSignedIn(openai, async () => ({ code: 1, out: '', err: 'Not logged in' })), false)
 })

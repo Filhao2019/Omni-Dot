@@ -3,7 +3,7 @@ import {
   Check, CircleAlert, ExternalLink, Globe, KeyRound, RefreshCw, ShieldCheck, Trash2, Unplug,
 } from 'lucide-react'
 import { HUES, MODELS, type Hue, type ProviderId } from '../data'
-import { formatIpcError, type ProviderPublicState } from '../ai'
+import { canChat, formatIpcError, type ProviderPublicState } from '../ai'
 import { useApp } from '../store'
 import { AgentDot, Btn, Chip, Page, Section } from '../ui'
 
@@ -90,7 +90,9 @@ export default function Models() {
                         ? <Chip tone="bad"><CircleAlert size={12} /> Needs attention</Chip>
                         : apiConnected
                           ? <Chip tone="good"><Check size={12} /> Connected</Chip>
-                          : p.hasSubscription
+                          : p.planChat
+                            ? <Chip tone="good"><Check size={12} /> Your plan</Chip>
+                            : p.hasSubscription
                             ? <Chip tone="info"><Globe size={12} /> Web session</Chip>
                             : <Chip>Off</Chip>}
                     </div>
@@ -111,7 +113,9 @@ export default function Models() {
                 </div>
 
                 {p.lastError && <p className="mt-3 text-[13px] text-cherry">{p.lastError}</p>}
-                {p.hasSubscription && !apiConnected && <p className="mt-3 text-[13px] text-muted">Signed in on {p.label}’s site. Add an API key to chat with it here.</p>}
+                {p.hasSubscription && !apiConnected && <p className="mt-3 text-[13px] text-muted">
+                  {p.planChat ? `Chats use your ${p.label} plan through ${p.cliName} on this computer.` : `Signed in on ${p.label}’s site. Add an API key to chat with it here.`}
+                </p>}
 
                 <div className="mt-4 flex flex-wrap gap-2">
                   {isLocal ? (
@@ -164,17 +168,19 @@ export default function Models() {
                         <KeyRound size={13} /> {p.hasApiKey ? 'Update API key' : 'Add API key'}
                       </Btn>
 
-                      {p.webUrl && (
+                      {p.webUrl && !p.planChat && (
                         <Btn
                           size="sm"
                           variant={p.hasSubscription ? 'outline' : 'soft'}
                           disabled={!ai.state.desktop || isBusy}
                           onClick={() => runAction(p.id, async () => {
-                            await ai.openSubscription(p.id)
-                            setNotice(`Sign in on the ${p.label} window. OmniDot sees it when you close that window.`)
+                            const r = await ai.openSubscription(p.id)
+                            setNotice(!p.cliName ? `Sign in on the ${p.label} window. OmniDot sees it when you close that window.`
+                              : r.signedIn ? `Connected to your ${p.label} plan.`
+                              : `Finish signing in to ${p.cliName} in your browser. OmniDot connects when it’s done.`)
                           })}
                         >
-                          <Globe size={13} /> {p.hasSubscription ? `Open ${p.label}` : 'Sign in'}
+                          <Globe size={13} /> {p.cliName ? 'Use my plan' : p.hasSubscription ? `Open ${p.label}` : 'Sign in'}
                         </Btn>
                       )}
 
@@ -234,7 +240,8 @@ export default function Models() {
           <ShieldCheck size={16} className="text-mint shrink-0 mt-0.5" />
           <span>
             API keys power chat inside OmniDot and are stored on this computer, encrypted with your OS keychain{ai.state.desktop && !ai.state.encryptionAvailable ? ' (not available here, so keys can’t be saved)' : ''}.
-            Subscription sign-ins open the provider’s official website in an isolated window — OmniDot never asks for or stores your password.
+            Claude and ChatGPT plans chat through Claude Code or Codex installed on this computer, which keep the sign-in to themselves.
+            Other subscription sign-ins open the provider’s official website in an isolated window. OmniDot never asks for or stores your password.
           </span>
         </p>
       </Section>
@@ -265,7 +272,7 @@ export default function Models() {
         <ul className="rounded-3xl border border-line divide-y divide-line">
           {MODELS.map(m => {
             const p = ai.state.providers.find(x => x.id === m.providerId)
-            const live = Boolean(p?.hasApiKey || p?.hasLocal)
+            const live = canChat(p)
             return (
               <li key={m.id} className="flex items-center justify-between gap-4 px-4 py-3">
                 <div>

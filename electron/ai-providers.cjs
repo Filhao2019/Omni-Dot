@@ -15,10 +15,14 @@
 //   - Subscription logins happen directly on the provider's official sign-in page inside an isolated
 //     Electron session partition (`persist:ai-<provider>`). OmniDot never asks for or stores a user's
 //     email/password.
+//   - Claude and ChatGPT plans chat through the provider's own CLI (Claude Code, Codex), which keeps
+//     its sign-in to itself: OmniDot never reads its credentials. The CLI runs with no tools.
 //   - All IPC handlers verify `e.sender === win.webContents`.
 
 const fs = require('node:fs')
+const os = require('node:os')
 const path = require('node:path')
+const { spawn } = require('node:child_process')
 const { URL } = require('node:url')
 
 const PROVIDERS = [
@@ -34,6 +38,7 @@ const PROVIDERS = [
     webUrl: 'https://claude.ai',
     webHostMatches: ['claude.ai'],
     sessionCookieNames: ['sessionKey', '__Secure-next-auth.session-token'],
+    cli: { bin: 'claude', name: 'Claude Code', installUrl: 'https://claude.com/claude-code', login: ['auth', 'login', '--claudeai'], status: ['auth', 'status'] },
     models: [
       // effort sets how much the model thinks (thinking is billed as output). Opus keeps its default
       // (medium) for heavy jobs; medium suits writing and research on Sonnet; light jobs need little.
@@ -54,6 +59,7 @@ const PROVIDERS = [
     webUrl: 'https://chatgpt.com',
     webHostMatches: ['chatgpt.com', 'chat.openai.com'],
     sessionCookieNames: ['__Secure-next-auth.session-token', '__Secure-next-auth.session-token.0'],
+    cli: { bin: 'codex', name: 'Codex', installUrl: 'https://developers.openai.com/codex/cli', login: ['login'], status: ['login', 'status'] },
     models: [
       { id: 'gpt', name: 'GPT (latest)', apiModel: 'gpt-4o' },
     ],
@@ -327,6 +333,9 @@ function createCredentialStore(filePath, safeStorage) {
           keyPreview: hasApiKey ? (e.keyPreview || '••••') : '',
           hasLocal,
           hasSubscription,
+          // Plan sign-ins through a CLI chat in OmniDot; web-only ones open the provider's site.
+          planChat: hasSubscription && Boolean(p.cli),
+          cliName: p.cli?.name || '',
           subscriptionAccount: hasSubscription ? (e.subscription.accountHint || '') : '',
           subscriptionSignedInAt: hasSubscription ? e.subscription.signedInAt : null,
           baseUrl: e.baseUrl || p.defaultBaseUrl,
@@ -512,6 +521,91 @@ async function callProviderApi({ providerId, apiKey, baseUrl, apiModel, effort, 
   throw new Error(`Unsupported provider: ${providerId}`)
 }
 
+// GUI launches on macOS and Linux miss the shell PATH, where these CLIs are usually installed.
+const CLI_ENV = { ...process.env, PATH: [process.env.PATH, path.join(os.homedir(), '.local', 'bin'), '/opt/homebrew/bin', '/usr/local/bin'].filter(Boolean).join(path.delimiter) }
+
+// shortcut: no shell, so npm's .cmd shims on Windows are not found (the official installers ship .exe files); resolve shims if users report it.
+function runCli(bin, args, { input = '', signal, cwd } = {}) {
+  return new Promise((resolve, reject) => {
+    const proc = spawn(bin, args, { cwd, signal, env: CLI_ENV, windowsHide: true })
+    let out = '', err = ''
+    proc.stdout.on('data', c => { out += c; if (out.length > 4_000_000) proc.kill() })
+    proc.stderr.on('data', c => { err = (err + c).slice(-4000) })
+    proc.on('error', reject)
+    proc.on('close', code => resolve({ code, out, err }))
+    proc.stdin.on('error', () => {})
+    proc.stdin.end(input)
+  })
+}
+
+const cliMissing = provider => new Error(`${provider.cli.name} is not installed on this computer. Install it from ${provider.cli.installUrl}, sign in, then try again.`)
+
+async function cliSignedIn(provider, run = runCli) {
+  const { code, out, err } = await run(provider.cli.bin, provider.cli.status, { signal: AbortSignal.timeout(VERIFY_TIMEOUT_MS) })
+    .catch(e => { throw e?.code === 'ENOENT' ? cliMissing(provider) : e })
+  if (provider.id === 'anthropic') {
+    try { return JSON.parse(out).loggedIn === true } catch { return false }
+  }
+  return code === 0 && /chatgpt/i.test(out + err)
+}
+
+// Codex features that cost tokens or act on the computer; plain chat needs none of them.
+const CODEX_OFF = ['approval_policy="never"', 'web_search="disabled"', 'features.shell_tool=false', 'features.apps=false',
+  'features.plugins=false', 'features.multi_agent=false', 'features.hooks=false', 'features.memories=false',
+  'features.view_image=false', 'features.image_generation=false', 'features.browser_use=false',
+  'features.computer_use=false', 'features.code_mode=false', 'features.skill_search=false', 'features.tool_suggest=false']
+
+// Plain text costs fewer tokens than the same turns escaped inside JSON.
+const transcript = msgs => msgs.length === 1
+  ? msgs[0].content
+  : msgs.map(m => `${m.role === 'assistant' ? 'Assistant' : 'User'}: ${m.content}`).join('\n\n')
+
+/**
+ * Chat through the provider's own CLI on the user's plan. The CLI picks the newest model of the
+ * family (Claude: opus/sonnet/haiku aliases; Codex: its default). Accepts `run` for unit testing.
+ */
+async function callProviderCli({ providerId, modelId, effort, systemPrompt, messages, signal, cwd, run = runCli }) {
+  const provider = PROVIDER_BY_ID[providerId]
+  if (!provider?.cli) throw new Error(`${provider?.name || providerId} has no plan sign-in.`)
+  const cleanMsgs = trimMessages(messages)
+  if (!cleanMsgs.length) throw new Error('Message cannot be empty.')
+  const exec = (args, input) => run(provider.cli.bin, args, { input, signal, cwd })
+    .catch(e => { throw e?.code === 'ENOENT' ? cliMissing(provider) : e })
+  const stderrHint = err => String(err || '').trim().split('\n').pop()?.slice(0, 200) || 'Check that it is signed in.'
+
+  if (providerId === 'anthropic') {
+    // No tools, MCP servers, skills, settings or saved sessions: a plain chat. The prompt goes
+    // through stdin because Windows caps a command line near 32,000 characters.
+    const { out, err } = await exec(['-p', '--output-format', 'json', '--model', modelId, ...(effort ? ['--effort', effort] : []),
+      '--system-prompt', systemPrompt || 'You are a helpful assistant.', '--tools', '', '--strict-mcp-config',
+      '--disable-slash-commands', '--setting-sources', '', '--no-session-persistence'], transcript(cleanMsgs))
+    let data
+    try { data = JSON.parse(out) } catch { throw new Error(`Claude Code did not answer. ${stderrHint(err)}`) }
+    const reply = String(data.result || '').trim()
+    if (data.is_error || !reply) throw new Error(`Claude could not reply: ${(reply || data.subtype || 'check your sign-in and plan limits').slice(0, 220)}`)
+    const u = data.usage || {}
+    return {
+      reply,
+      model: Object.keys(data.modelUsage || {})[0] || modelId,
+      usage: tokens((u.input_tokens || 0) + (u.cache_creation_input_tokens || 0) + (u.cache_read_input_tokens || 0), u.output_tokens),
+    }
+  }
+
+  const { out, err } = await exec(['exec', '--json', '--skip-git-repo-check', '--ephemeral', '--ignore-user-config', '--ignore-rules',
+    '--sandbox', 'read-only', ...CODEX_OFF.flatMap(c => ['-c', c]), '-'], `${systemPrompt ? `${systemPrompt}\n\n` : ''}${transcript(cleanMsgs)}`)
+  let reply = '', usage = tokens(0, 0), failure = ''
+  for (const line of out.split('\n')) {
+    let e
+    try { e = JSON.parse(line) } catch { continue }
+    if (e.type === 'item.completed' && e.item?.type === 'agent_message' && e.item.text) reply += `${reply ? '\n\n' : ''}${e.item.text}`
+    if (e.type === 'turn.completed') usage = tokens(e.usage?.input_tokens, e.usage?.output_tokens)
+    if (e.type === 'turn.failed' || e.type === 'error') failure = e.error?.message || e.message || failure
+  }
+  if (failure) throw new Error(`ChatGPT could not reply: ${failure.slice(0, 220)}`)
+  if (!reply.trim()) throw new Error(`Codex did not answer. ${stderrHint(err)}`)
+  return { reply: reply.trim(), model: 'ChatGPT plan (Codex)', usage }
+}
+
 /**
  * Lightweight credential / connectivity check. Gives up after 15 s so the Save dialog never hangs.
  */
@@ -644,9 +738,40 @@ function setupAiProviders(win) {
     return { opened: true }
   }
 
+  // One CLI sign-in at a time per provider; it waits for the browser for up to 10 minutes.
+  const cliLogins = new Map()
+  const cliCwd = path.join(app.getPath('userData'), 'cli-workspace') // empty: no project files for the CLI to read
+
+  async function cliSignIn(provider) {
+    const markSignedIn = () => {
+      store.setSubscriptionState(provider.id, true, `${provider.cli.name} sign-in`)
+      broadcast()
+    }
+    if (await cliSignedIn(provider)) {
+      markSignedIn()
+      return true
+    }
+    cliLogins.get(provider.id)?.kill()
+    // The CLI opens the provider's own sign-in page in the browser.
+    const proc = spawn(provider.cli.bin, provider.cli.login, { env: CLI_ENV, stdio: 'ignore', windowsHide: true })
+    await new Promise((resolve, reject) => {
+      proc.once('spawn', resolve)
+      proc.on('error', e => reject(e?.code === 'ENOENT' ? cliMissing(provider) : e)) // stays attached: a later error must not crash the app
+    })
+    cliLogins.set(provider.id, proc)
+    const timer = setTimeout(() => proc.kill(), 600_000)
+    proc.on('close', () => {
+      clearTimeout(timer)
+      if (cliLogins.get(provider.id) === proc) cliLogins.delete(provider.id)
+      cliSignedIn(provider).then(ok => { if (ok) markSignedIn() }, () => {})
+    })
+    return false
+  }
+
   async function disconnectSubscription(providerId) {
     const provider = PROVIDER_BY_ID[providerId]
     if (!provider) throw new Error(`Unknown provider: ${providerId}`)
+    cliLogins.get(providerId)?.kill() // the CLI itself stays signed in, like Claude Code or Codex used on their own
     const existing = authWindows.get(providerId)
     if (existing && !existing.isDestroyed()) existing.close()
     const ses = session.fromPartition(`persist:ai-${provider.id}`)
@@ -693,7 +818,9 @@ function setupAiProviders(win) {
     return broadcast()
   })
 
-  handle('openSubscription', ({ providerId } = {}) => {
+  handle('openSubscription', async ({ providerId } = {}) => {
+    const provider = PROVIDER_BY_ID[providerId]
+    if (provider?.cli) return { opened: true, signedIn: await cliSignIn(provider), state: store.listPublicState() }
     openSubscriptionWindow(providerId)
     return { opened: true, state: store.listPublicState() }
   })
@@ -709,8 +836,10 @@ function setupAiProviders(win) {
     const entry = store.getEntry(provider.id)
     const apiKey = store.getApiKey(provider.id)
     const hasApi = provider.id === 'local' ? Boolean(entry.localEnabled) : Boolean(apiKey)
+    // An API key wins when both are set: it is what the user added for chat here.
+    const planChat = !hasApi && Boolean(provider.cli && entry.subscription?.signedIn)
 
-    if (!hasApi) {
+    if (!hasApi && !planChat) {
       const hasSub = Boolean(entry.subscription?.signedIn)
       if (hasSub) {
         const err = new Error(`SUBSCRIPTION_WEB_ONLY:${provider.id}:${provider.label}`)
@@ -725,7 +854,17 @@ function setupAiProviders(win) {
     try {
       // An override replaces a provider's only model. Anthropic has one per job size, so it never applies there.
       const apiModel = (provider.models.length === 1 && entry.modelOverride) || model.apiModel
-      const result = await callProviderApi({
+      const signal = AbortSignal.any([controller.signal, AbortSignal.timeout(CHAT_TIMEOUT_MS)])
+      if (planChat) fs.mkdirSync(cliCwd, { recursive: true })
+      const result = planChat ? await callProviderCli({
+        providerId: provider.id,
+        modelId: model.id,
+        effort: model.effort,
+        systemPrompt,
+        messages,
+        signal,
+        cwd: cliCwd,
+      }) : await callProviderApi({
         providerId: provider.id,
         apiKey,
         baseUrl: entry.baseUrl || provider.defaultBaseUrl,
@@ -734,7 +873,7 @@ function setupAiProviders(win) {
         fallback: model.fallback,
         systemPrompt,
         messages,
-        signal: AbortSignal.any([controller.signal, AbortSignal.timeout(CHAT_TIMEOUT_MS)]),
+        signal,
       })
       // A good reply clears an old error; skip the disk write and broadcast when there is none.
       if (entry.lastError) {
@@ -744,7 +883,8 @@ function setupAiProviders(win) {
       return { ok: true, reply: result.reply, model: result.model, usage: result.usage, providerId: provider.id, providerName: provider.name }
     } catch (err) {
       if (controller.signal.aborted) throw new Error('Request stopped.')
-      if (err?.name === 'TimeoutError') throw new Error(`${provider.name} did not reply within ${CHAT_TIMEOUT_MS / 60_000} minutes.`)
+      // fetch reports a timeout as TimeoutError; a CLI killed by the same signal reports AbortError.
+      if (err?.name === 'TimeoutError' || err?.name === 'AbortError') throw new Error(`${provider.name} did not reply within ${CHAT_TIMEOUT_MS / 60_000} minutes.`)
       if (err?.name === 'TypeError' && err.message === 'fetch failed') throw new Error(`Could not reach ${provider.name}. Check your internet connection${provider.id === 'local' ? ' and that Ollama is running' : ''}.`)
       throw err
     } finally {
@@ -765,6 +905,7 @@ function setupAiProviders(win) {
       if (!w.isDestroyed()) w.close()
     }
     authWindows.clear()
+    for (const p of cliLogins.values()) p.kill()
     for (const c of inflight) {
       try { c.abort() } catch {}
     }
@@ -780,6 +921,8 @@ module.exports = {
   trimMessages,
   createCredentialStore,
   callProviderApi,
+  callProviderCli,
+  cliSignedIn,
   verifyProviderApi,
   setupAiProviders,
 }
