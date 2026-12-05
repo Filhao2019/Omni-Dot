@@ -1,5 +1,8 @@
 import { createContext, useContext, useEffect, useRef, useState } from 'react'
 import { AGENTS, APPROVALS, JOB_SIZES, MODELS, TASKS, savedModel, savedProfiles, type Agent, type Approval, type Hue, type JobSize, type Shape } from './data'
+import { useAiProviders } from './ai'
+
+export type AiController = ReturnType<typeof useAiProviders>
 
 export type AppState = {
   paused: boolean; setPaused: (v: boolean) => void
@@ -15,6 +18,7 @@ export type AppState = {
   setBotPaused: (id: string, paused: boolean) => Promise<void>
   removeBot: (id: string) => Promise<boolean>
   deletionId: string | null; finishDeletion: (confirmed: boolean) => Promise<void>
+  ai: AiController
 }
 export type NewBot = { name: string; job: string; size: JobSize; model?: string }
 
@@ -48,7 +52,12 @@ function withProfileLock(write: () => void): Promise<void> {
 }
 
 export function useAppState(): AppState {
-  const [paused, setPaused] = useState(false)
+  const ai = useAiProviders()
+  const [paused, setPausedRaw] = useState(false)
+  const setPaused = (v: boolean) => {
+    setPausedRaw(v)
+    if (v) void ai.abortAll()
+  }
   const [stopAllOpen, setStopAllOpen] = useState(false)
   const [voice, setVoice] = useState(false)
   const [approvals, setApprovals] = useState(APPROVALS)
@@ -211,6 +220,7 @@ export function useAppState(): AppState {
     model, setModel, assistantName, setAssistantName, storageError,
     completeOnboarding: () => persistPreference('omnidot.onboarded', '1'),
     draft, setDraft, bots, addBot, editBot, setBotPaused, removeBot, deletionId, finishDeletion, setBotModel,
+    ai,
   }
 }
 

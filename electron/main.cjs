@@ -4,6 +4,7 @@ const path = require('node:path')
 const http = require('node:http')
 const { randomUUID } = require('node:crypto')
 const { setupUpdates } = require('./updater.cjs')
+const { setupAiProviders } = require('./ai-providers.cjs')
 
 // Local MCP server so any AI (Claude Code, Claude Desktop, Cursor...) can connect to OmniDot. Only this computer can reach it.
 const PORT = 7457
@@ -93,6 +94,7 @@ function createWindow() {
   win.loadFile(path.join(__dirname, '..', 'dist', 'index.html'))
   startMcpServer(win)
   setupUpdates(win)
+  setupAiProviders(win)
 
   // External links open in the user's browser; the app window never leaves the app.
   const openOutside = url => { if (/^https?:/.test(url)) shell.openExternal(url) }

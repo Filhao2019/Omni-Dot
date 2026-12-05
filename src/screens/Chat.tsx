@@ -1,23 +1,25 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Plus, Mic, ArrowUp, ChevronsRight, ChevronsLeft, Check, Settings, ChevronDown, Clock, AudioLines } from 'lucide-react'
-import { THREADS, agent, ROUTINES, MODELS } from '../data'
+import { THREADS, agent, ROUTINES, MODELS, type ProviderId } from '../data'
+import { formatIpcError, isModelReadyForChat, providerForModel, type ChatMessageParam } from '../ai'
 import { useApp, go } from '../store'
-import { AgentDot, IconBtn } from '../ui'
+import { AgentDot, Btn, IconBtn } from '../ui'
 
-type Msg = { id: number; from: 'me' | 'bot' | 'system'; body: ReactNode }
+type Msg = { id: number; from: 'me' | 'bot' | 'system'; body: ReactNode; text?: string; meta?: string }
 
 function seed(threadId: string, name: string): Msg[] {
   if (threadId !== 'omni') {
     const t = THREADS.find(x => x.id === threadId)!
-    return [{ id: 1, from: 'system', body: 'Today 8:15 PM' }, { id: 2, from: 'bot', body: t.preview }]
+    return [{ id: 1, from: 'system', body: 'Today 8:15 PM' }, { id: 2, from: 'bot', body: t.preview, text: t.preview }]
   }
-  return [{ id: 1, from: 'bot', body: `Hi, I’m ${name}. Nothing is running yet. Tell me a goal, or create bots in Team and pick a model for each one.` }]
+  const intro = `Hi, I’m ${name}. Nothing is running yet. Tell me a goal, or create bots in Team and pick a model for each one.`
+  return [{ id: 1, from: 'bot', body: intro, text: intro }]
 }
 
 export default function Chat({ route }: { route: string[] }) {
   const thread = THREADS.find(t => t.id === route[1]) ?? THREADS[0]
   const a = agent(thread.agentId)
-  const { setVoice, assistantName, paused, draft, setDraft } = useApp()
+  const { setVoice, assistantName, paused, draft, setDraft, model, ai } = useApp()
   const title = thread.id === 'omni' ? assistantName : thread.title
   const [panel, setPanel] = useState(true)
   const [msgs, setMsgs] = useState<Msg[]>(() => seed(thread.id, assistantName))
@@ -27,17 +29,99 @@ export default function Chat({ route }: { route: string[] }) {
   useEffect(() => { setMsgs(seed(thread.id, assistantName)) }, [thread.id])
   useEffect(() => { end.current?.scrollIntoView({ block: 'end' }) }, [msgs, typing])
 
-  const send = () => {
+  const activeProvider = providerForModel(model, ai.state)
+  const activeReady = isModelReadyForChat(model, ai.state)
+
+  const send = async () => {
     const text = draft.trim()
-    if (!text) return
-    setMsgs(m => [...m, { id: Date.now(), from: 'me', body: text }])
+    if (!text || typing) return
+    const userMsg: Msg = { id: Date.now(), from: 'me', body: text, text }
+    const nextMsgs = [...msgs, userMsg]
+    setMsgs(nextMsgs)
     setDraft('')
-    if (paused) return setMsgs(m => [...m, { id: Date.now() + 1, from: 'system', body: 'Work is stopped. Resume to get a reply.' }])
+    if (paused) {
+      setMsgs(m => [...m, { id: Date.now() + 1, from: 'system', body: 'Work is stopped. Resume to get a reply.' }])
+      return
+    }
+
+    if (!ai.state.desktop) {
+      setTyping(true)
+      setTimeout(() => {
+        setTyping(false)
+        setMsgs(m => [...m, {
+          id: Date.now() + 1,
+          from: 'bot',
+          body: (
+            <span>
+              Browser preview cannot hold encrypted provider keys. Open the OmniDot desktop app and connect an AI provider in{' '}
+              <button type="button" onClick={() => go('models')} className="underline underline-offset-2 font-medium cursor-pointer">Models</button> for live replies.
+            </span>
+          ),
+        }])
+      }, 450)
+      return
+    }
+
+    const history: ChatMessageParam[] = nextMsgs
+      .filter((m): m is Msg & { text: string } => (m.from === 'me' || m.from === 'bot') && Boolean(m.text))
+      .slice(-30)
+      .map(m => ({ role: m.from === 'me' ? 'user' : 'assistant', content: m.text }))
+
+    const systemPrompt = `You are ${title}, the user's personal AI assistant inside OmniDot (${a.role}: ${a.blurb}). Keep answers helpful, concise, and clear.`
+
     setTyping(true)
-    setTimeout(() => {
+    try {
+      const res = await ai.sendChat({ modelName: model, systemPrompt, messages: history })
+      setMsgs(m => [...m, {
+        id: Date.now() + 1,
+        from: 'bot',
+        body: <span className="whitespace-pre-wrap">{res.reply}</span>,
+        text: res.reply,
+        meta: `${res.providerName} · ${res.model}`,
+      }])
+    } catch (err) {
+      const raw = formatIpcError(err, 'Request failed.')
+      if (raw.includes('SUBSCRIPTION_WEB_ONLY:')) {
+        const [, provId = '', provLabel = 'your provider'] = raw.match(/SUBSCRIPTION_WEB_ONLY:([^:]+):(.+)/) ?? []
+        setMsgs(m => [...m, {
+          id: Date.now() + 1,
+          from: 'bot',
+          body: (
+            <div className="space-y-2.5">
+              <p>
+                {provLabel} is connected with a subscription web session. Web subscriptions run in {provLabel}’s own window — add an API key in Models for direct chat inside OmniDot, or open your {provLabel} window now.
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {provId && (
+                  <Btn size="sm" variant="primary" onClick={() => { void ai.openSubscription(provId as ProviderId) }}>
+                    Open {provLabel}
+                  </Btn>
+                )}
+                <Btn size="sm" variant="outline" onClick={() => go('models')}>Connect API key</Btn>
+              </div>
+            </div>
+          ),
+        }])
+      } else if (raw.includes('PROVIDER_NOT_CONNECTED:')) {
+        const [, , provName = 'this provider'] = raw.match(/PROVIDER_NOT_CONNECTED:([^:]+):(.+)/) ?? []
+        setMsgs(m => [...m, {
+          id: Date.now() + 1,
+          from: 'bot',
+          body: (
+            <div className="space-y-2.5">
+              <p>
+                No {provName} connection yet for <b>{model}</b>. Connect an API key or sign in with your subscription in Models to start chatting.
+              </p>
+              <Btn size="sm" variant="primary" onClick={() => go('models')}>Connect {provName}</Btn>
+            </div>
+          ),
+        }])
+      } else {
+        setMsgs(m => [...m, { id: Date.now() + 1, from: 'system', body: raw }])
+      }
+    } finally {
       setTyping(false)
-      setMsgs(m => [...m, { id: Date.now() + 1, from: 'bot', body: 'This is a preview reply. Model connections and task execution are planned for a future version.' }])
-    }, 1100)
+    }
   }
 
   return (
@@ -47,7 +131,12 @@ export default function Chat({ route }: { route: string[] }) {
           <AgentDot id={a.id} size={26} />
           <div className="min-w-0 flex-1">
             <h1 className="truncate font-semibold leading-tight">{title}</h1>
-            <p className="text-[12px] text-faint leading-tight">{a.role} · {a.status}</p>
+            <p className="text-[12px] text-faint leading-tight">
+              {a.role} · {a.status}
+              {ai.state.desktop && activeProvider && (
+                <> · {activeReady ? `${activeProvider.name} connected` : activeProvider.hasSubscription ? `${activeProvider.label} web session` : `${activeProvider.name} not connected`}</>
+              )}
+            </p>
           </div>
           <ModelPicker />
           <IconBtn label="Start voice" onClick={() => setVoice(true)}><AudioLines size={18} /></IconBtn>
@@ -60,20 +149,25 @@ export default function Chat({ route }: { route: string[] }) {
               ? <p key={m.id} className="py-3 text-center text-[13px] text-faint">{m.body}</p>
               : m.from === 'me'
                 ? <div key={m.id} className="flex justify-end"><div className="max-w-[85%] rounded-[22px] bg-black px-4 py-2.5 text-white text-[15px] leading-relaxed">{m.body}</div></div>
-                : <div key={m.id} className="flex"><div className="max-w-[88%] rounded-[22px] bg-bubble px-4 py-2.5 text-[15px] leading-relaxed">{m.body}</div></div>)}
+                : (
+                  <div key={m.id} className="flex flex-col items-start">
+                    <div className="max-w-[88%] rounded-[22px] bg-bubble px-4 py-2.5 text-[15px] leading-relaxed">{m.body}</div>
+                    {m.meta && <span className="mt-1 px-2 text-[11px] text-faint">{m.meta}</span>}
+                  </div>
+                ))}
             {typing && <div className="flex"><div className="rounded-[22px] bg-bubble px-4 py-3.5 flex gap-1" aria-label={`${title} is typing`}>{[0, 1, 2].map(i => <span key={i} className="size-2 rounded-full bg-faint animate-bounce" style={{ animationDelay: `${i * .15}s` }} />)}</div></div>}
             <div ref={end} />
           </div>
         </div>
 
         <div className="px-4 md:px-6 pb-20 md:pb-5 pt-2">
-          <form onSubmit={e => { e.preventDefault(); send() }} className="mx-auto max-w-[720px] flex items-end gap-2 rounded-[26px] border border-line bg-white p-1.5 shadow-[0_2px_12px_rgb(0_0_0/.05)] focus-within:border-[#c9ccd3]">
+          <form onSubmit={e => { e.preventDefault(); void send() }} className="mx-auto max-w-[720px] flex items-end gap-2 rounded-[26px] border border-line bg-white p-1.5 shadow-[0_2px_12px_rgb(0_0_0/.05)] focus-within:border-[#c9ccd3]">
             <IconBtn label="Attach files" type="button" className="size-9 bg-bubble"><Plus size={18} /></IconBtn>
             <textarea value={draft} onChange={e => setDraft(e.target.value)} rows={1} aria-label={`Message ${title}`} placeholder={`Message ${title}`}
-              onKeyDown={e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send() } }}
+              onKeyDown={e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); void send() } }}
               className="flex-1 resize-none bg-transparent py-2 text-[15px] outline-none placeholder:text-faint max-h-40" />
             {draft
-              ? <IconBtn label="Send" type="submit" className="size-9 bg-black text-white hover:bg-black/85 hover:text-white"><ArrowUp size={18} /></IconBtn>
+              ? <IconBtn label="Send" type="submit" disabled={typing} className="size-9 bg-black text-white hover:bg-black/85 hover:text-white"><ArrowUp size={18} /></IconBtn>
               : <IconBtn label="Dictate" type="button" onClick={() => setVoice(true)} className="size-9 bg-black text-white hover:bg-black/85 hover:text-white"><Mic size={17} /></IconBtn>}
           </form>
           <p className="mx-auto max-w-[720px] mt-2 text-center text-[12px] text-faint">Changing priorities mid-task is fine. Dots ask before sending, buying, posting or deleting.</p>
@@ -86,26 +180,37 @@ export default function Chat({ route }: { route: string[] }) {
 }
 
 function ModelPicker() {
-  const { model, setModel } = useApp()
+  const { model, setModel, ai } = useApp()
   const [open, setOpen] = useState(false)
+  const ready = isModelReadyForChat(model, ai.state)
   return (
     <div className="relative hidden sm:block">
       <button onClick={() => setOpen(o => !o)} aria-expanded={open} aria-haspopup="listbox" className="flex items-center gap-1.5 h-8 rounded-full bg-bubble px-3 text-[13px] font-medium cursor-pointer hover:bg-[#e4e5e8]">
+        {ai.state.desktop && <span className={`size-1.5 rounded-full ${ready ? 'bg-mint' : 'bg-faint/50'}`} aria-hidden />}
         {model} <ChevronDown size={14} />
       </button>
       {open && (
-        <ul role="listbox" aria-label="Model" className="absolute right-0 top-10 z-20 w-64 rounded-2xl border border-line bg-white p-1.5 shadow-[0_12px_40px_rgb(0_0_0/.14)]">
-          <li className="px-2.5 py-1.5 text-[12px] text-muted">Chat model preference · UI preview</li>
-          {MODELS.map(m => (
-            <li key={m.id} role="option" aria-selected={model === m.name}>
-              <button onClick={() => { if (setModel(m.name)) setOpen(false) }}
-                className="flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-left text-sm hover:bg-black/5 disabled:text-faint disabled:hover:bg-transparent cursor-pointer disabled:cursor-default">
-                <span><span className="font-medium">{m.name}</span> <span className="text-faint">· {m.provider}</span></span>
-                {model === m.name && <Check size={15} />}
-              </button>
-            </li>
-          ))}
-          <li><button onClick={() => go('models')} className="w-full rounded-lg px-2.5 py-2 text-left text-sm text-cobalt hover:bg-cobalt/5 cursor-pointer">Manage models…</button></li>
+        <ul role="listbox" aria-label="Model" className="absolute right-0 top-10 z-20 w-72 rounded-2xl border border-line bg-white p-1.5 shadow-[0_12px_40px_rgb(0_0_0/.14)]">
+          <li className="px-2.5 py-1.5 text-[12px] text-muted">
+            {ai.state.desktop ? 'Switch model · green dot = connected' : 'Chat model preference · browser preview'}
+          </li>
+          {MODELS.map(m => {
+            const p = ai.state.providers.find(x => x.id === m.providerId)
+            const live = Boolean(p?.hasApiKey || p?.hasLocal)
+            return (
+              <li key={m.id} role="option" aria-selected={model === m.name}>
+                <button onClick={() => { if (setModel(m.name)) setOpen(false) }}
+                  className="flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-left text-sm hover:bg-black/5 disabled:text-faint disabled:hover:bg-transparent cursor-pointer disabled:cursor-default">
+                  <span className="flex items-center gap-2 min-w-0">
+                    {ai.state.desktop && <span className={`size-1.5 shrink-0 rounded-full ${live ? 'bg-mint' : p?.hasSubscription ? 'bg-cobalt' : 'bg-line'}`} aria-hidden />}
+                    <span className="truncate"><span className="font-medium">{m.name}</span> <span className="text-faint">· {m.provider}</span></span>
+                  </span>
+                  {model === m.name && <Check size={15} className="shrink-0" />}
+                </button>
+              </li>
+            )
+          })}
+          <li><button onClick={() => { setOpen(false); go('models') }} className="w-full rounded-lg px-2.5 py-2 text-left text-sm text-cobalt hover:bg-cobalt/5 cursor-pointer">Connect &amp; manage models…</button></li>
         </ul>
       )}
     </div>

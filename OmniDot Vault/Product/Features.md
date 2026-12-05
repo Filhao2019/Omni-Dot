@@ -32,7 +32,7 @@ Source: research doc in project root. ✅ = UI built (preview data). Nothing is 
 | Stop all, with "already done" list | Dots | Sidebar, dialog | ✅ UI |
 | Budget / spending | Spec | Home, Settings, Agent team | ✅ UI |
 | Voice conversation with notice | Both | Voice bar (Chat) | ✅ UI |
-| Model preferences and provider connections (§8) | OmniDot | Models, Chat model picker | Local preferences work for chat, Omni and specialists. Live providers and credential storage are planned. |
+| Model preferences and provider connections (§8) | OmniDot | Models, Connections, Chat | ✅ Desktop: API keys (OS-keychain encrypted via `safeStorage`) + isolated subscription web sign-in windows for Anthropic, OpenAI, xAI, Google Gemini, DeepSeek, plus local Ollama; live chat wired for connected API/local providers. |
 | Mobile: chat, progress, results, approvals | Spec | Bottom tab bar | ✅ UI |
 | In-app updates (desktop) | OmniDot | New Update banner, Settings → Updates | ✅ Self-updates on Windows (Session 9) and Linux AppImage (Session 10, configured, not tested on a real install). Unsigned macOS, .deb and .rpm check and open the download page (manual mode, Session 10). Browser preview shows a note. |
 | Desktop app on Windows, macOS and Linux | OmniDot | Releases page, README | Session 10: Windows x64; macOS x64 + arm64 (.dmg); Linux x64 + arm64 (AppImage, .deb, .rpm), all built by CI on every tag. |
