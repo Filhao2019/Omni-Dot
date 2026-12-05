@@ -2,7 +2,7 @@
 source_file: "src/store.ts"
 type: "code"
 community: "Community 4"
-location: "L14"
+location: "L16"
 tags:
   - graphify/code
   - graphify/EXTRACTED
@@ -16,6 +16,7 @@ tags:
 - [[Approvals.tsx]] - `imports` [EXTRACTED]
 - [[Chat()]] - `calls` [EXTRACTED]
 - [[Chat.tsx]] - `imports` [EXTRACTED]
+- [[ContextPanel()]] - `calls` [EXTRACTED]
 - [[Home()]] - `calls` [EXTRACTED]
 - [[Home.tsx]] - `imports` [EXTRACTED]
 - [[MobileBar()]] - `calls` [EXTRACTED]
@@ -28,6 +29,8 @@ tags:
 - [[Shell.tsx]] - `imports` [EXTRACTED]
 - [[Sidebar()]] - `calls` [EXTRACTED]
 - [[StopAllDialog()]] - `calls` [EXTRACTED]
+- [[Team()]] - `calls` [EXTRACTED]
+- [[Team.tsx]] - `imports` [EXTRACTED]
 - [[VoiceBar()]] - `calls` [EXTRACTED]
 - [[Welcome()]] - `calls` [EXTRACTED]
 - [[Welcome.tsx]] - `imports` [EXTRACTED]

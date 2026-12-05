@@ -1,12 +1,12 @@
 ---
 source_file: "src/ui.tsx"
 type: "code"
-community: "Community 7"
+community: "Community 3"
 location: "L26"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_7
+  - community/Community_3
 ---
 
 # AgentDot()
@@ -23,7 +23,6 @@ tags:
 - [[Computer.tsx]] - `imports` [EXTRACTED]
 - [[ContextPanel()]] - `calls` [EXTRACTED]
 - [[Dot()]] - `calls` [EXTRACTED]
-- [[Handoff()]] - `calls` [EXTRACTED]
 - [[Home()]] - `calls` [EXTRACTED]
 - [[Home.tsx]] - `imports` [EXTRACTED]
 - [[Models()]] - `calls` [EXTRACTED]
@@ -40,4 +39,4 @@ tags:
 - [[agent()]] - `calls` [EXTRACTED]
 - [[ui.tsx]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_7
+#graphify/code #graphify/EXTRACTED #community/Community_3

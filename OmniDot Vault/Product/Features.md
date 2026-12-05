@@ -8,7 +8,9 @@ Source: research doc in project root. ✅ = UI built (preview data). Nothing is 
 | Personalization (name, look, tone, language) | Dots | Welcome, Settings | ✅ UI |
 | Onboarding, explain access, first goal | Dots | Welcome (`#/welcome`) | ✅ UI |
 | Chat with task cards, choices, artifacts, handoffs | Both | Chat | ✅ UI, placeholder replies |
-| Multiple specialists + coordinator | Grok Bot | Agent team | ✅ UI |
+| Multiple specialists + coordinator | Grok Bot | Agent team | ✅ UI. Fresh install: Omni only, idle |
+| Create bot, model picked by job size (light = Haiku, medium = Sonnet, heavy = Opus), override | OmniDot | Agent team, Models | ✅ saved locally (`omnidot.bots`) |
+| Connect your AI: local MCP server, copy-paste prompt | OmniDot | Connections, README | ✅ desktop app only |
 | Bot collaboration / handoffs with scoped context | Grok Bot | Chat, Agent team | ✅ UI |
 | Team Bots, shared workspace, private boundary | Grok Bot | Agent team | ✅ UI |
 | Projects: goals, task tree, files, results, access | Both | Projects | ✅ UI, pause/resume/cancel work locally |

@@ -1,11 +1,11 @@
 ---
 type: community
-members: 45
+members: 35
 ---
 
 # Community 1
 
-**Members:** 45 nodes
+**Members:** 35 nodes
 
 ## Members
 - [[@tailwindcssvite]] - concept - package.json
@@ -19,8 +19,6 @@ members: 45
 - [[author]] - code - package.json
 - [[build]] - code - package.json
 - [[check]] - code - package.json
-- [[createWindow()]] - code - electron/main.cjs
-- [[dependencies]] - code - package.json
 - [[description]] - code - package.json
 - [[desktop]] - code - package.json
 - [[dev]] - code - package.json
@@ -30,18 +28,11 @@ members: 45
 - [[electron-builder]] - concept - package.json
 - [[electron-builder@26.18.0]] - code - package.json
 - [[electron@45.6.1]] - code - package.json
-- [[lucide-react@1.87.0]] - code - package.json
 - [[main]] - code - package.json
-- [[main.cjs]] - code - electron/main.cjs
 - [[name]] - code - package.json
 - [[package.json]] - code - package.json
-- [[path]] - code - electron/main.cjs
 - [[preview]] - code - package.json
 - [[private]] - code - package.json
-- [[react-dom]] - concept - package.json
-- [[react-dom@19.3.1]] - code - package.json
-- [[react@19.3.1]] - code - package.json
-- [[ref_node_path]] - concept
 - [[scripts]] - code - package.json
 - [[tailwindcss]] - concept - package.json
 - [[tailwindcss@4.3.5]] - code - package.json
@@ -52,7 +43,6 @@ members: 45
 - [[vite]] - concept - package.json
 - [[vite.config.ts]] - code - vite.config.ts
 - [[vite@8.4.1]] - code - package.json
-- [[{ app, BrowserWindow, shell }]] - code - electron/main.cjs
 
 ## Live Query (requires Dataview plugin)
 
@@ -62,12 +52,11 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 4 edges to [[_COMMUNITY_Community 3]]
+- 3 edges to [[_COMMUNITY_Community 7]]
+- 1 edge to [[_COMMUNITY_Community 3]]
 - 1 edge to [[_COMMUNITY_Community 2]]
-- 1 edge to [[_COMMUNITY_Community 4]]
+- 1 edge to [[_COMMUNITY_Community 10]]
 
 ## Top bridge nodes
-- [[package.json]] - degree 23, connects to 2 communities
-- [[react-dom]] - degree 3, connects to 1 community
-- [[lucide-react@1.87.0]] - degree 2, connects to 1 community
-- [[react@19.3.1]] - degree 2, connects to 1 community
+- [[package.json]] - degree 23, connects to 3 communities
+- [[electron]] - degree 3, connects to 1 community

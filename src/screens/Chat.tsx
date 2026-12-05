@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { Plus, Mic, ArrowUp, ChevronsRight, ChevronsLeft, Check, Monitor, FileText, Download, Settings, ChevronDown, Brain, ArrowRightLeft, Clock, Paperclip, AudioLines } from 'lucide-react'
-import { THREADS, agent, ROUTINES, AGENTS, MODELS } from '../data'
+import { Plus, Mic, ArrowUp, ChevronsRight, ChevronsLeft, Check, Settings, ChevronDown, Clock, AudioLines } from 'lucide-react'
+import { THREADS, agent, ROUTINES, MODELS } from '../data'
 import { useApp, go } from '../store'
-import { AgentDot, Btn, IconBtn, StateBadge, Chip, AgentStack } from '../ui'
+import { AgentDot, IconBtn } from '../ui'
 
 type Msg = { id: number; from: 'me' | 'bot' | 'system'; body: ReactNode }
 
@@ -11,18 +11,7 @@ function seed(threadId: string, name: string): Msg[] {
     const t = THREADS.find(x => x.id === threadId)!
     return [{ id: 1, from: 'system', body: 'Today 8:15 PM' }, { id: 2, from: 'bot', body: t.preview }]
   }
-  return [
-    { id: 1, from: 'system', body: 'Today 9:12 PM' },
-    { id: 2, from: 'me', body: 'Research improvements for my Roblox Donut Clicker, look at the files I shared, and give me a Markdown plan.' },
-    { id: 3, from: 'bot', body: <>On it. I’ll only read <code>/Roblox/DonutClicker</code>. Scout takes the research, Patch prototypes, Quill writes the plan.</> },
-    { id: 4, from: 'bot', body: <Handoff from="omni" to="scout" what="Research top clicker mechanics" scope="Public web only. No project files." /> },
-    { id: 5, from: 'bot', body: <Choice q="Which should the plan focus on first?" options={['Rebirth balance', 'New donut skins', 'Daily rewards']} /> },
-    { id: 6, from: 'system', body: 'Today 9:40 PM' },
-    { id: 7, from: 'bot', body: <TaskCard /> },
-    { id: 8, from: 'bot', body: <Artifact /> },
-    { id: 9, from: 'bot', body: <MemoryNote text="Plans for this project lead with the player-facing change, then the code change." /> },
-    { id: 10, from: 'bot', body: <>I drafted a playtest invite for your 6 testers. It’s in <a href="#/approvals" className="underline underline-offset-2">Approvals</a>, and {name} won’t send it until you say so.</> },
-  ]
+  return [{ id: 1, from: 'bot', body: `Hi, I’m ${name}. Nothing is running yet. Tell me a goal, or create bots in Team and pick a model for each one.` }]
 }
 
 export default function Chat({ route }: { route: string[] }) {
@@ -59,7 +48,7 @@ export default function Chat({ route }: { route: string[] }) {
           <AgentDot id={a.id} size={26} />
           <div className="min-w-0 flex-1">
             <h1 className="truncate font-semibold leading-tight">{title}</h1>
-            <p className="text-[12px] text-faint leading-tight">{a.role} · {a.status === 'working' ? 'working on 2 tasks' : a.status}</p>
+            <p className="text-[12px] text-faint leading-tight">{a.role} · {a.status}</p>
           </div>
           <ModelPicker />
           <IconBtn label="Start voice" onClick={() => setVoice(true)}><AudioLines size={18} /></IconBtn>
@@ -125,6 +114,7 @@ function ModelPicker() {
 }
 
 function ContextPanel({ agentId, name }: { agentId: string; name: string }) {
+  const { bots } = useApp()
   const routines = ROUTINES.filter(r => r.agentId === agentId || agentId === 'omni').slice(0, 2)
   return (
     <aside aria-label="Details" className="hidden lg:flex w-[300px] xl:w-[320px] shrink-0 flex-col border-l border-line bg-panel">
@@ -133,7 +123,6 @@ function ContextPanel({ agentId, name }: { agentId: string; name: string }) {
       <a href="#/computer" className="group block">
         <div className="aspect-[16/10] rounded-2xl border border-line bg-white overflow-hidden relative">
           <MiniBrowser />
-          <span className="absolute bottom-2 right-2"><Chip tone="info"><span className="size-1.5 rounded-full bg-cobalt animate-pulse" />Live</Chip></span>
         </div>
         <p className="mt-2 text-center text-[13px] text-faint group-hover:text-ink">{name}’s screen</p>
       </a>
@@ -147,19 +136,12 @@ function ContextPanel({ agentId, name }: { agentId: string; name: string }) {
 
       <div>
         <h2 className="text-[13px] font-semibold text-muted mb-2">Members</h2>
-        <ul className="space-y-1">{AGENTS.slice(0, 4).map(m => (
+        <ul className="space-y-1">{bots.slice(0, 4).map(m => (
           <li key={m.id} className="flex items-center gap-3 rounded-xl px-1 py-1.5"><AgentDot id={m.id} size={30} blink={false} /><span className="text-sm flex-1">{m.name}<span className="block text-[12px] text-faint">{m.role}</span></span>{m.status === 'working' && <span className="size-2 rounded-full bg-mint" aria-label="working" />}</li>
         ))}</ul>
         <a href="#/team" className="mt-1 flex items-center gap-3 px-1 py-1.5 text-sm text-muted hover:text-ink"><Plus size={18} className="mx-1.5" /> Add member</a>
       </div>
 
-      <div>
-        <h2 className="text-[13px] font-semibold text-muted mb-2">Files in scope</h2>
-        <ul className="space-y-1.5 text-sm">
-          <li className="flex items-center gap-2"><Paperclip size={14} className="text-faint" /> /Roblox/DonutClicker <Chip>read</Chip></li>
-          <li className="flex items-center gap-2"><FileText size={14} className="text-faint" /> Improvement plan v3.md</li>
-        </ul>
-      </div>
     </div>
     </aside>
   )
@@ -177,64 +159,6 @@ export function MiniBrowser() {
           {[90, 75, 85].map((w, i) => <div key={i} className="h-1.5 rounded bg-bubble" style={{ width: `${w}%` }} />)}
         </div>
       </div>
-    </div>
-  )
-}
-
-function Handoff({ from, to, what, scope }: { from: string; to: string; what: string; scope: string }) {
-  return (
-    <div className="text-[14px]">
-      <div className="flex items-center gap-2 font-medium"><AgentDot id={from} size={20} blink={false} /><ArrowRightLeft size={14} className="text-faint" /><AgentDot id={to} size={20} blink={false} /> Handed to {agent(to).name}</div>
-      <p className="mt-1">{what}</p>
-      <p className="text-muted text-[13px]">Shared context: {scope}</p>
-    </div>
-  )
-}
-
-function Choice({ q, options }: { q: string; options: string[] }) {
-  const [pick, setPick] = useState<string | null>(null)
-  return (
-    <div className="-mx-1">
-      <p className="px-1 mb-2">{q}</p>
-      <div className="space-y-1.5">
-        {options.map((o, i) => (
-          <button key={o} onClick={() => setPick(o)} aria-pressed={pick === o}
-            className={`flex w-full items-center gap-3 rounded-xl border px-3 h-10 text-left text-[14px] cursor-pointer transition-colors ${pick === o ? 'border-black bg-white' : 'border-transparent bg-white/70 text-muted hover:bg-white'}`}>
-            <span className="grid size-5 place-items-center rounded-md border border-line text-[11px] text-faint">{String.fromCharCode(65 + i)}</span>
-            <span className="flex-1">{o}</span>{pick === o && <Check size={16} />}
-          </button>
-        ))}
-      </div>
-    </div>
-  )
-}
-
-function TaskCard() {
-  return (
-    <div className="min-w-[260px]">
-      <div className="flex items-start justify-between gap-3"><p className="font-medium">Prototype rebirth multiplier</p><StateBadge state="running" /></div>
-      <div className="mt-1 flex items-center gap-2 text-[13px] text-muted"><AgentStack ids={['patch', 'lens']} size={18} /> Patch is running 24 tests · 40%</div>
-      <div className="mt-3 flex gap-2"><Btn size="sm" variant="outline" onClick={() => go('computer')}><Monitor size={14} /> Watch</Btn><Btn size="sm" variant="outline" onClick={() => go('activity')}>Activity</Btn></div>
-    </div>
-  )
-}
-
-function Artifact() {
-  return (
-    <div className="flex items-center gap-3 min-w-[260px]">
-      <span className="grid size-11 place-items-center rounded-xl bg-white"><FileText size={20} className="text-magenta" /></span>
-      <div className="flex-1"><p className="font-medium">Improvement plan v3.md</p><p className="text-[13px] text-muted">By Quill · 14 sources cited · v3</p></div>
-      <IconBtn label="Download plan" className="bg-white"><Download size={17} /></IconBtn>
-    </div>
-  )
-}
-
-function MemoryNote({ text }: { text: string }) {
-  return (
-    <div className="-mx-4 -my-2.5 rounded-[22px] bg-mint/12 px-4 py-2.5">
-      <p className="flex items-center gap-1.5 text-[12px] font-semibold text-[#08794f]"><Brain size={14} /> Saved to project memory</p>
-      <p className="mt-0.5">{text}</p>
-      <a href="#/memory" className="text-[13px] text-[#08794f] underline underline-offset-2">Edit or forget</a>
     </div>
   )
 }

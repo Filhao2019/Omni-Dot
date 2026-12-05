@@ -13,6 +13,13 @@ The installer is not code-signed yet, so Windows shows **"Windows protected your
 
 If Defender says **"Unauthorized changes blocked"**, that is Controlled Folder Access: run the installer from `Downloads`, not from `Documents` or `Desktop`.
 
+## Connect your AI
+While the desktop app is open, it runs an MCP server on this computer at `http://127.0.0.1:7457/mcp`. Steps and the tool list for an AI: `http://127.0.0.1:7457/llms.txt`.
+- Claude Code: `claude mcp add --transport http omnidot http://127.0.0.1:7457/mcp`
+- Any MCP client: add a server named `omnidot`, type `http`, with that URL.
+
+Tools: `get_status`, `create_bot` (size `light`/`medium`/`heavy` picks Haiku/Sonnet/Opus), `set_bot_model`, `stop_all`. The same prompt to copy is on the Connections screen.
+
 ## Run it
 ```bash
 npm install

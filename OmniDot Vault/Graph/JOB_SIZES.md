@@ -1,0 +1,19 @@
+---
+source_file: "src/data.ts"
+type: "code"
+community: "Community 0"
+location: "L18"
+tags:
+  - graphify/code
+  - graphify/EXTRACTED
+  - community/Community_0
+---
+
+# JOB_SIZES
+
+## Connections
+- [[Team.tsx]] - `imports` [EXTRACTED]
+- [[data.ts]] - `contains` [EXTRACTED]
+- [[store.ts]] - `imports` [EXTRACTED]
+
+#graphify/code #graphify/EXTRACTED #community/Community_0

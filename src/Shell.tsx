@@ -3,7 +3,7 @@ import {
   House, Activity, ShieldCheck, FolderKanban, Users, Repeat, Brain, Monitor, Plug, Cpu, Settings,
   Search, Plus, CircleHelp, LogOut, Sparkles, X, Mic, MessageCircle, Square, Menu, Play,
 } from 'lucide-react'
-import { AGENTS, THREADS, TASKS } from './data'
+import { AGENTS, THREADS, TASKS, ROUTINES } from './data'
 import { useApp, go } from './store'
 import { AgentDot, Btn, Logo, IconBtn, Dot } from './ui'
 
@@ -161,6 +161,7 @@ export function StopAllDialog() {
   useEffect(() => { stopAllOpen ? ref.current?.showModal() : ref.current?.close() }, [stopAllOpen])
   const running = TASKS.filter(t => ['running', 'queued', 'input', 'approval'].includes(t.state))
   const done = TASKS.filter(t => t.state === 'completed')
+  const routines = ROUTINES.filter(r => r.active).length
   return (
     <dialog ref={ref} onClose={() => setStopAllOpen(false)} aria-labelledby="stop-title"
       className="m-auto w-[min(480px,calc(100%-32px))] rounded-3xl p-0 backdrop:bg-black/30 backdrop:backdrop-blur-[2px] shadow-2xl">
@@ -174,11 +175,11 @@ export function StopAllDialog() {
         </div>
         <div className="mt-5 grid gap-3 text-sm">
           <div className="rounded-2xl bg-cherry/6 p-4">
-            <p className="font-semibold mb-2">Will stop ({running.length + 2})</p>
+            <p className="font-semibold mb-2">Will stop ({running.length + routines})</p>
             <ul className="space-y-1 text-muted">
               {running.map(t => <li key={t.id} className="flex items-center gap-2"><AgentDot id={t.owner} size={18} blink={false} /> {t.title}</li>)}
-              <li className="flex items-center gap-2"><Repeat size={16} /> 2 active routine schedules</li>
-              <li className="flex items-center gap-2"><Monitor size={16} /> 1 cloud browser session</li>
+              {routines > 0 && <li className="flex items-center gap-2"><Repeat size={16} /> {routines} active routine schedules</li>}
+              {!running.length && !routines && <li>Nothing is running.</li>}
             </ul>
           </div>
           <div className="rounded-2xl bg-mint/8 p-4">

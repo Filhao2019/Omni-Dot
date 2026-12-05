@@ -1,21 +1,25 @@
 ---
 source_file: "electron/main.cjs"
 type: "code"
-community: "Community 1"
+community: "Community 10"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_1
+  - community/Community_10
 ---
 
 # main.cjs
 
 ## Connections
+- [[TOOLS]] - `contains` [EXTRACTED]
 - [[createWindow()]] - `indirect_call` [INFERRED]
 - [[electron]] - `imports_from` [EXTRACTED]
+- [[http]] - `contains` [EXTRACTED]
 - [[path]] - `contains` [EXTRACTED]
+- [[ref_node_http]] - `imports_from` [EXTRACTED]
 - [[ref_node_path]] - `imports_from` [EXTRACTED]
+- [[startMcpServer()]] - `contains` [EXTRACTED]
 - [[{ app, BrowserWindow, shell }]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_1
+#graphify/code #graphify/EXTRACTED #community/Community_10

@@ -1,12 +1,12 @@
 ---
 source_file: "src/screens/Activity.tsx"
 type: "code"
-community: "Community 7"
+community: "Community 3"
 location: "L15"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_7
+  - community/Community_3
 ---
 
 # Activity()
@@ -22,4 +22,4 @@ tags:
 - [[StateBadge()]] - `calls` [EXTRACTED]
 - [[agent()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_7
+#graphify/code #graphify/EXTRACTED #community/Community_3

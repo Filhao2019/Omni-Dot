@@ -16,6 +16,7 @@ tags:
 - [[Btn()]] - `imports` [EXTRACTED]
 - [[CONNECTIONS]] - `imports` [EXTRACTED]
 - [[Chip()]] - `imports` [EXTRACTED]
+- [[ConnectYourAI()]] - `contains` [EXTRACTED]
 - [[Connection]] - `imports` [EXTRACTED]
 - [[Connections()]] - `contains` [EXTRACTED]
 - [[HUES]] - `imports` [EXTRACTED]

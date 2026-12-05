@@ -1,13 +1,14 @@
 ---
 type: community
-members: 8
+members: 9
 ---
 
 # Community 5
 
-**Members:** 8 nodes
+**Members:** 9 nodes
 
 ## Members
+- [[Connect your AI]] - document - README.md
 - [[Design]] - document - README.md
 - [[Install on Windows]] - document - README.md
 - [[Layout]] - document - README.md
@@ -25,7 +26,7 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 1 edge to [[_COMMUNITY_Community 7]]
+- 1 edge to [[_COMMUNITY_Community 4]]
 
 ## Top bridge nodes
 - [[Layout]] - degree 2, connects to 1 community

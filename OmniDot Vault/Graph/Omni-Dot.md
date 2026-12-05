@@ -12,6 +12,7 @@ tags:
 # Omni-Dot
 
 ## Connections
+- [[Connect your AI]] - `contains` [EXTRACTED]
 - [[Design]] - `contains` [EXTRACTED]
 - [[Install on Windows]] - `contains` [EXTRACTED]
 - [[Layout]] - `contains` [EXTRACTED]
