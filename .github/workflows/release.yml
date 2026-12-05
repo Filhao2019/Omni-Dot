@@ -31,9 +31,9 @@ jobs:
           - { name: Linux x64, os: ubuntu-24.04, args: --linux --x64 }
           - { name: Linux arm64, os: ubuntu-24.04-arm, args: --linux --arm64 }
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
@@ -51,13 +51,14 @@ jobs:
 
       - run: npm run test:release
 
-      - name: Install rpm tooling
+      - name: Install rpm tooling and a virtual display
         if: runner.os == 'Linux'
-        run: sudo apt-get update && sudo apt-get install -y rpm
+        run: sudo apt-get update && sudo apt-get install -y rpm xvfb
 
       - name: Package
         shell: bash
         env:
+          CSC_FOR_PULL_REQUEST: true  # PR builds sign (or ad-hoc sign) exactly like tag builds, so PRs test that path
           # Optional signing secrets. Without them the build still succeeds, unsigned, with a warning.
           WIN_CSC_LINK: ${{ secrets.WIN_CSC_LINK }}
           WIN_CSC_KEY_PASSWORD: ${{ secrets.WIN_CSC_KEY_PASSWORD }}
@@ -85,7 +86,25 @@ jobs:
           npx electron-builder ${{ matrix.args }} --publish never -c.directories.output=release "${extra[@]}"
           ls -la release
 
-      - uses: actions/upload-artifact@v4
+      # Launch the packaged app (native arch) and query its MCP server; macOS also checks the signature the updater relies on.
+      - name: Smoke test the packaged app
+        shell: bash
+        run: |
+          case "$RUNNER_OS" in
+            Windows) node scripts/smoke-packaged.cjs release/win-unpacked/OmniDot.exe ;;
+            macOS)
+              app=release/mac-arm64/OmniDot.app
+              codesign --verify --deep --strict "$app"
+              codesign -dv "$app" 2>&1 | grep -E '^(Signature|TeamIdentifier)='
+              node scripts/smoke-packaged.cjs "$app/Contents/MacOS/OmniDot" ;;
+            Linux)
+              # Ubuntu 24.04 blocks the unprivileged user namespaces Chromium's sandbox uses; allow them as a desktop would.
+              sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+              dir=$(ls -d release/linux-*unpacked)
+              xvfb-run -a node scripts/smoke-packaged.cjs "$dir/omnidot" ;;
+          esac
+
+      - uses: actions/upload-artifact@v7
         with:
           name: omnidot-${{ matrix.os }}
           if-no-files-found: error
@@ -107,9 +126,9 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           path: assets
           merge-multiple: true
