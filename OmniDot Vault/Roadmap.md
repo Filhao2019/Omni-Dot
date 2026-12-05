@@ -3,6 +3,7 @@
 Follows research §11.
 
 - **Phase 0, UI:** ✅ all screens with preview data (Session 1).
+- **v1.0.0 released** (Session 3): Phase 0 UI + Windows desktop app.
 - **Phase 1, MVP:** real chat with one model provider (streaming), projects and tasks saved in a database, downloadable Markdown results, stop controls that really stop work. Tasks keep running after the browser closes.
 - **Phase 2, background:** job queue, restart recovery, schedules, notifications, budget limits, editable memory, exact-action approvals enforced in code.
 - **Phase 3, specialists:** research / code / review agents, scoped handoffs, activity tree.
