@@ -81,8 +81,12 @@ export default function Settings() {
                 <Btn size="sm" variant="outline" aria-disabled={u.status === 'checking'} onClick={() => updates!.check()}>{u.status === 'checking' ? 'Checking…' : 'Check for updates'}</Btn>
               </div>
             </div>
-            <Row label="Update automatically" hint="Checks every few hours, downloads new versions in the background and installs them when you close OmniDot. Off: OmniDot still checks when it opens and waits for you.">
-              <Toggle on={u.auto} onChange={v => updates!.setAuto(v)} label="Update automatically" /></Row>
+            {u.manual ? (
+              <p className="px-5 py-4 text-[13px] text-muted">OmniDot checks for new versions when it opens, but this install can’t update itself. {u.manual}</p>
+            ) : (
+              <Row label="Update automatically" hint="Checks every few hours, downloads new versions in the background and installs them when you close OmniDot. Off: OmniDot still checks when it opens and waits for you.">
+                <Toggle on={u.auto} onChange={v => updates!.setAuto(v)} label="Update automatically" /></Row>
+            )}
             {u.error && !u.status.endsWith('-failed') && <p role="alert" className="px-5 py-3 text-sm">{u.error}</p>}
           </div>
         )}

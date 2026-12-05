@@ -104,5 +104,6 @@ if (!app.requestSingleInstanceLock()) app.quit()
 else {
   app.on('second-instance', () => { const w = BrowserWindow.getAllWindows()[0]; if (w) { if (w.isMinimized()) w.restore(); w.focus() } })
   app.whenReady().then(createWindow)
+  // Quits on every OS, macOS included: the MCP server and updater belong to the one window, so a windowless app could not serve them.
   app.on('window-all-closed', () => app.quit())
 }

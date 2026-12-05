@@ -9,6 +9,8 @@ export type UpdateState = {
   version: string | null
   percent: number
   error: string | null
+  /** Set when this install can't replace itself (unsigned macOS, .deb, .rpm): what the user does instead. */
+  manual: string | null
 }
 type UpdatesApi = {
   get(): Promise<UpdateState>; check(): Promise<UpdateState>; download(): Promise<UpdateState>; cancel(): Promise<UpdateState>
@@ -37,7 +39,7 @@ export function updateLine(s: UpdateState) {
     checking: 'Checking for updates…',
     current: 'You’re up to date.',
     'check-failed': `Couldn’t check for updates. ${s.error ?? ''}`,
-    available: `OmniDot ${s.version} is available. You have ${s.current}.`,
+    available: `OmniDot ${s.version} is available. You have ${s.current}.${s.manual ? ` ${s.manual}` : ''}`,
     downloading: `Downloading OmniDot ${s.version}. You can keep working.`,
     'download-failed': `Couldn’t download OmniDot ${s.version}. ${s.error ?? ''} Your current version still works.`,
     ready: `OmniDot ${s.version} is ready. It installs when you close OmniDot, or restart now.`,
@@ -50,7 +52,7 @@ export function UpdateActions({ s }: { s: UpdateState }) {
   if (!updates || !OFFER.includes(s.status)) return null
   const api = updates
   const primary: { label: string; run?: () => Promise<UpdateState> } = {
-    available: { label: 'Update now', run: api.download },
+    available: { label: s.manual ? 'Download' : 'Update now', run: api.download },  // manual: opens the release page
     downloading: { label: 'Downloading…', run: undefined },
     'download-failed': { label: 'Try again', run: api.download },
     ready: { label: 'Restart and install', run: api.install },

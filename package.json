@@ -1,7 +1,7 @@
 {
   "name": "omnidot",
   "private": true,
-  "version": "1.0.5",
+  "version": "1.0.6",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -9,7 +9,10 @@
     "check": "tsc --noEmit",
     "preview": "vite preview",
     "desktop": "npm run build && electron .",
-    "dist:win": "npm run build && electron-builder --win --publish never"
+    "dist:win": "npm run build && electron-builder --win --publish never",
+    "dist:mac": "npm run build && electron-builder --mac --x64 --arm64 --publish never -c.directories.output=release",
+    "dist:linux": "npm run build && electron-builder --linux --publish never -c.directories.output=release",
+    "test:release": "node --test scripts/*.test.cjs"
   },
   "dependencies": {
     "electron-updater": "^6.8.11",
@@ -30,10 +33,12 @@
   },
   "description": "OmniDot: one personal assistant plus a team of specialist bots, for any AI model.",
   "author": "OmniDot",
+  "homepage": "https://github.com/Filhao2019/Omni-Dot",
   "main": "electron/main.cjs",
   "build": {
     "appId": "com.omnidot.app",
     "productName": "OmniDot",
+    "icon": "electron/icon.png",
     "directories": {
       "output": "${env.LOCALAPPDATA}/OmniDot-release"
     },
@@ -42,12 +47,40 @@
       "electron/**"
     ],
     "win": {
-      "target": "nsis",
-      "icon": "electron/icon.png"
+      "target": "nsis"
+    },
+    "mac": {
+      "target": [
+        "dmg",
+        "zip"
+      ],
+      "category": "public.app-category.productivity",
+      "artifactName": "${productName}-${version}-mac-${arch}.${ext}"
+    },
+    "dmg": {
+      "artifactName": "${productName}-${version}-mac-${arch}.${ext}"
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb",
+        "rpm"
+      ],
+      "category": "Office",
+      "maintainer": "OmniDot <omnidot@users.noreply.github.com>",
+      "synopsis": "A personal assistant plus a team of specialist AI bots",
+      "artifactName": "${productName}-${version}-linux-${arch}.${ext}"
+    },
+    "deb": {
+      "artifactName": "${name}_${version}_${arch}.${ext}"
+    },
+    "rpm": {
+      "artifactName": "${name}-${version}.${arch}.${ext}"
     },
     "nsis": {
       "oneClick": false,
       "allowToChangeInstallationDirectory": true,
+      "artifactName": "${productName}-Setup-${version}.${ext}",
       "createDesktopShortcut": true
     },
     "publish": [

@@ -1,11 +1,37 @@
 // In-app updates (main process only). electron-updater reads the feed baked into resources/app-update.yml
-// (the GitHub releases in package.json "publish"), downloads the NSIS installer, checks its sha512, and only then
-// runs it with --updated over the existing install: same folder, same Installed Apps entry, same shortcuts, user data untouched.
-const { app, ipcMain } = require('electron')
+// (the GitHub releases in package.json "publish") and checks every download's sha512 before installing it.
+// Windows (NSIS): runs the installer with --updated over the existing install: same folder, Installed Apps entry and shortcuts.
+// macOS (Developer ID signed only) and Linux AppImage: replaces the app in place.
+// Unsigned macOS, .deb and .rpm: "manual" mode. OmniDot still checks and tells the user, but the download opens in the browser.
+const { app, ipcMain, shell } = require('electron')
 const fs = require('node:fs')
 const path = require('node:path')
+const { spawnSync } = require('node:child_process')
 
 const EVERY = Number(process.env.OMNIDOT_UPDATE_CHECK_MS) || 4 * 3600_000  // periodic check while "Update automatically" is on
+const RELEASES = 'https://github.com/Filhao2019/Omni-Dot/releases'  // same repo as package.json "publish"
+
+// Squirrel.Mac only replaces an app whose running copy has a Developer ID signature; ad-hoc and unsigned copies fail.
+function macHasDeveloperId() {
+  const bundle = path.resolve(process.execPath, '../../..')  // OmniDot.app/Contents/MacOS/OmniDot
+  const r = spawnSync('codesign', ['-dv', bundle], { encoding: 'utf8' })  // details go to stderr
+  return r.status === 0 && /^TeamIdentifier=(?!not set)\S+/m.test(r.stderr)
+}
+
+/** null when this copy can install updates itself, otherwise what the user does instead. */
+function manualHint(platform = process.platform, env = process.env, packageType = readPackageType, signed = macHasDeveloperId) {
+  if (platform === 'win32') return null
+  if (platform === 'darwin') return signed() ? null : 'Download the new .dmg and drag OmniDot to Applications. This build isn’t signed with an Apple Developer ID, so it can’t replace itself.'
+  if (env.APPIMAGE) return null
+  const type = packageType()
+  if (type === 'deb') return 'Download the new .deb and install it with your package manager, for example: sudo apt install ./omnidot_<version>_<arch>.deb'
+  if (type === 'rpm') return 'Download the new .rpm and install it with your package manager, for example: sudo dnf install ./omnidot-<version>.<arch>.rpm'
+  return 'Download the new version from the releases page.'
+}
+// electron-builder writes resources/package-type for .deb and .rpm installs.
+function readPackageType() {
+  try { return fs.readFileSync(path.join(process.resourcesPath, 'package-type'), 'utf8').trim() } catch { return null }
+}
 
 const prefsFile = () => path.join(app.getPath('userData'), 'updates.json')
 function readAuto() {
@@ -19,12 +45,13 @@ function explain(e, what) {
     return 'Couldn’t reach the update server. Check your internet connection, then try again.'
   if (/sha512|checksum/i.test(m)) return 'The download failed verification, so OmniDot discarded it. Try again.'
   if (/ENOSPC/i.test(m)) return 'Not enough free disk space for the update. Free some space, then try again.'
-  if (/\b404\b/.test(m)) return 'The update server has no Windows installer right now. Try again later.'
+  if (/\b404\b/.test(m)) return 'The update server has no download for this system right now. Try again later.'
   return `Couldn’t ${what} (${m.split('\n')[0].slice(0, 160)}). Try again.`
 }
 
 function setupUpdates(win) {
-  let state = { current: app.getVersion(), status: app.isPackaged ? 'idle' : 'unsupported', auto: readAuto(), version: null, percent: 0, error: null }
+  const manual = app.isPackaged ? manualHint() : null
+  let state = { current: app.getVersion(), status: app.isPackaged ? 'idle' : 'unsupported', auto: readAuto(), version: null, percent: 0, error: null, manual }
   const set = patch => {
     state = { ...state, ...patch }
     if (!win.isDestroyed()) win.webContents.send('updates:state', state)
@@ -59,7 +86,7 @@ function setupUpdates(win) {
         const r = await autoUpdater.checkForUpdates()
         if (!r?.isUpdateAvailable) return set({ status: 'current', version: null })
         set({ status: 'available', version: r.updateInfo.version })
-        if (state.auto) download()
+        if (state.auto && !manual) download()
         return state
       } catch (e) {
         return set({ status: 'check-failed', error: explain(e, 'check for updates') })
@@ -69,6 +96,7 @@ function setupUpdates(win) {
 
   const download = async () => {
     if (!['available', 'download-failed'].includes(state.status)) return state  // one download at a time
+    if (manual) { shell.openExternal(`${RELEASES}/tag/v${state.version}`); return state }
     token = new CancellationToken()
     set({ status: 'downloading', percent: 0, error: null })
     try {
@@ -96,7 +124,7 @@ function setupUpdates(win) {
     } catch (e) { return set({ error: `Couldn’t save this setting (${e.message}).` }) }  // the old value stays
     set({ auto: on })
     schedule()
-    if (on && state.status === 'available') download()
+    if (on && !manual && state.status === 'available') download()
     return state
   })
 
@@ -104,4 +132,4 @@ function setupUpdates(win) {
   schedule()
 }
 
-module.exports = { setupUpdates }
+module.exports = { setupUpdates, manualHint }
