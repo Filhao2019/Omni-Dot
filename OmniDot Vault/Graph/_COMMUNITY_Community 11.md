@@ -30,13 +30,12 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 22 edges to [[_COMMUNITY_Community 3]]
-- 7 edges to [[_COMMUNITY_Community 13]]
-- 3 edges to [[_COMMUNITY_Community 4]]
+- 27 edges to [[_COMMUNITY_Community 3]]
+- 5 edges to [[_COMMUNITY_Community 4]]
 
 ## Top bridge nodes
-- [[Settings.tsx]] - degree 24, connects to 3 communities
-- [[Updates.tsx]] - degree 15, connects to 2 communities
-- [[Settings()]] - degree 13, connects to 2 communities
+- [[Settings.tsx]] - degree 24, connects to 2 communities
+- [[Updates.tsx]] - degree 15, connects to 1 community
+- [[Settings()]] - degree 13, connects to 1 community
 - [[UpdateBanner()]] - degree 7, connects to 1 community
 - [[DownloadProgress()]] - degree 5, connects to 1 community

@@ -27,6 +27,7 @@ tags:
 - [[ROUTINES]] - `imports` [EXTRACTED]
 - [[Saved]] - `contains` [EXTRACTED]
 - [[ai.ts]] - `imports_from` [EXTRACTED]
+- [[canChat()]] - `imports` [EXTRACTED]
 - [[chatKey()]] - `imports` [EXTRACTED]
 - [[data.ts]] - `imports_from` [EXTRACTED]
 - [[formatIpcError()]] - `imports` [EXTRACTED]

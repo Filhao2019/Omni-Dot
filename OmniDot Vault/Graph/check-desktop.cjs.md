@@ -12,9 +12,9 @@ tags:
 # check-desktop.cjs
 
 ## Connections
-- [[assert_2]] - `contains` [EXTRACTED]
+- [[assert_1]] - `contains` [EXTRACTED]
 - [[call()]] - `contains` [EXTRACTED]
-- [[fs_5]] - `contains` [EXTRACTED]
+- [[fs_4]] - `contains` [EXTRACTED]
 - [[os_3]] - `contains` [EXTRACTED]
 - [[path_5]] - `contains` [EXTRACTED]
 - [[ref_node_assert]] - `imports_from` [EXTRACTED]

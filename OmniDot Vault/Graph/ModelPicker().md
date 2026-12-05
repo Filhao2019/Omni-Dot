@@ -14,6 +14,7 @@ tags:
 ## Connections
 - [[Chat()]] - `calls` [EXTRACTED]
 - [[Chat.tsx]] - `contains` [EXTRACTED]
+- [[canChat()]] - `calls` [EXTRACTED]
 - [[formatIpcError()]] - `calls` [EXTRACTED]
 - [[go()]] - `calls` [EXTRACTED]
 - [[isModelReadyForChat()]] - `calls` [EXTRACTED]

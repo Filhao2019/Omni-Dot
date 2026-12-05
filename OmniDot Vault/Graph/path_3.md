@@ -1,17 +1,17 @@
 ---
-source_file: "scripts/ai-providers.test.cjs"
+source_file: "electron/main.cjs"
 type: "code"
-community: "Community 14"
-location: "L7"
+community: "Community 15"
+location: "L3"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_14
+  - community/Community_15
 ---
 
 # path
 
 ## Connections
-- [[ai-providers.test.cjs]] - `contains` [EXTRACTED]
+- [[main.cjs]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_14
+#graphify/code #graphify/EXTRACTED #community/Community_15

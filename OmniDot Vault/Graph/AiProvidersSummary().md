@@ -2,7 +2,7 @@
 source_file: "src/screens/Connections.tsx"
 type: "code"
 community: "Community 3"
-location: "L58"
+location: "L59"
 tags:
   - graphify/code
   - graphify/EXTRACTED
@@ -17,6 +17,7 @@ tags:
 - [[Connections()]] - `calls` [EXTRACTED]
 - [[Connections.tsx]] - `contains` [EXTRACTED]
 - [[Section()]] - `calls` [EXTRACTED]
+- [[canChat()]] - `calls` [EXTRACTED]
 - [[go()]] - `calls` [EXTRACTED]
 - [[useApp()]] - `calls` [EXTRACTED]
 

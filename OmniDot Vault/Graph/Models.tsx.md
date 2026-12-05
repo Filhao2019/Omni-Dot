@@ -27,6 +27,7 @@ tags:
 - [[ProviderPublicState]] - `imports` [EXTRACTED]
 - [[Section()]] - `imports` [EXTRACTED]
 - [[ai.ts]] - `imports_from` [EXTRACTED]
+- [[canChat()]] - `imports` [EXTRACTED]
 - [[data.ts]] - `imports_from` [EXTRACTED]
 - [[formatIpcError()]] - `imports` [EXTRACTED]
 - [[lucide-react]] - `imports_from` [EXTRACTED]

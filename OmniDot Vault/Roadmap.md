@@ -12,6 +12,7 @@ Follows research §11.
 - **Session 9.** In-app updates for the Windows app (electron-updater + NSIS, GitHub releases). Released in v1.0.6: v1.0.5 users install v1.0.6 manually once.
 - **v1.0.6 (Session 10).** macOS (Apple Silicon + Intel) and Linux (AppImage, .deb, .rpm; x64 + arm64) next to Windows x64, plus the Session 9 updater. Releases are now built and published by GitHub Actions from a `v*` tag. Open: Apple Developer ID + notarization and a Windows code-signing certificate (secrets listed in [[Architecture]]); apt/dnf repositories.
 - **v1.1.0 (Session 13).** PR #6 AI providers plus: a saved chat per Dot on its own model, saved look/tone/language, tokens-today counter, lower token use (history budget, Claude prompt caching, effort by job size, lean MCP replies), personal sample data removed.
+- **v1.1.5 (Session 14).** Chat on a Claude or ChatGPT plan with no API key, through Claude Code or Codex on the computer.
 - **Phase 1, MVP:** real chat with one model provider (streaming), projects and tasks saved in a database, downloadable Markdown results, stop controls that really stop work. Tasks keep running after the browser closes.
 - **Phase 2, background:** job queue, restart recovery, schedules, notifications, budget limits, editable memory, exact-action approvals enforced in code.
 - **Phase 3, specialists:** research / code / review agents, scoped handoffs, activity tree.

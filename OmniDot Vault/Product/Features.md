@@ -32,7 +32,7 @@ Source: research doc in project root. ✅ = UI built. Fresh installs start empty
 | Stop all, with "already done" list | Dots | Sidebar, dialog | ✅ UI |
 | Budget / spending | Spec | Home, Settings, Agent team | Home shows tokens used today (v1.1.0); dollar limits are UI only |
 | Voice conversation with notice | Both | Voice bar (Chat) | ✅ UI |
-| Model preferences and provider connections (§8) | OmniDot | Models, Connections, Chat | ✅ Desktop: API keys (OS-keychain encrypted via `safeStorage`) + isolated subscription web sign-in windows for Anthropic, OpenAI, xAI, Google Gemini, DeepSeek, plus local Ollama; live chat wired for connected API/local providers. |
+| Model preferences and provider connections (§8) | OmniDot | Models, Connections, Chat | ✅ Desktop: API keys (OS-keychain encrypted via `safeStorage`) + isolated subscription web sign-in windows for Anthropic, OpenAI, xAI, Google Gemini, DeepSeek, plus local Ollama; live chat wired for connected API/local providers. v1.1.5: Claude and ChatGPT plans chat without an API key through Claude Code / Codex on the computer (**Use my plan**); Grok, Gemini, DeepSeek subscriptions stay web-only. |
 | Mobile: chat, progress, results, approvals | Spec | Bottom tab bar | ✅ UI |
 | In-app updates (desktop) | OmniDot | New Update banner, Settings → Updates | ✅ Self-updates on Windows (Session 9) and Linux AppImage (Session 10, configured, not tested on a real install). Unsigned macOS, .deb and .rpm check and open the download page (manual mode, Session 10). Browser preview shows a note. |
 | Desktop app on Windows, macOS and Linux | OmniDot | Releases page, README | Session 10: Windows x64; macOS x64 + arm64 (.dmg); Linux x64 + arm64 (AppImage, .deb, .rpm), all built by CI on every tag. |

@@ -1,17 +1,17 @@
 ---
-source_file: "electron/updater.cjs"
+source_file: "scripts/check-desktop.cjs"
 type: "code"
-community: "Community 15"
-location: "L7"
+community: "Community 16"
+location: "L3"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_15
+  - community/Community_16
 ---
 
 # fs
 
 ## Connections
-- [[updater.cjs]] - `contains` [EXTRACTED]
+- [[check-desktop.cjs]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_15
+#graphify/code #graphify/EXTRACTED #community/Community_16

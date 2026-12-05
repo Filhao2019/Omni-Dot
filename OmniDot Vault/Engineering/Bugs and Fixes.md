@@ -100,3 +100,7 @@
 - **Network failures showed "fetch failed".** *Fix:* "Could not reach <provider>" message.
 - *Guards:* `scripts/ai-providers.test.cjs` (history budget, Anthropic request shape, refusal); `scripts/check-specialists.cjs` updated for the per-Dot model.
 - **Release tests cancelled on CI (Node 22).** The Session 12 timeout test waited on `AbortSignal.timeout`, whose timer does not keep Node 22 alive, so the run exited and cancelled the next tests. Local Node 26 passed. *Fix:* a ref'd keep-alive timer in that test. *Guard:* run `npx -y node@22 --test scripts/*.test.cjs` before tagging (CI uses Node 22).
+
+## 2026-12-05 · Plan users could not chat (Session 14)
+- **Signed in with a Claude or ChatGPT subscription, chat still refused.** *Cause:* "Sign in" only opened the provider's website in an Electron window and saved a cookie flag; chat had no way to use a web session and threw `SUBSCRIPTION_WEB_ONLY`. Consumer web sessions are not an API. *Fix:* Claude and ChatGPT plans chat through the official CLIs (Claude Code `claude -p`, Codex `codex exec`), which own the sign-in, as FolioNotebook does. Models are the newest of each family (CLI aliases), not older ones. *Guard:* `scripts/ai-providers.test.cjs` "plan chat" test (flags, transcript, errors, missing CLI, sign-in status); live Electron run connected both plans and got replies.
+- *Known limit:* Codex installed through npm on Windows is `codex.cmd`, which OmniDot cannot start without a shell; the message says it is not installed. The official installer's `codex.exe` works.

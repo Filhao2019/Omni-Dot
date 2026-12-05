@@ -1,11 +1,11 @@
 ---
 type: community
-members: 44
+members: 50
 ---
 
 # Community 1
 
-**Members:** 44 nodes
+**Members:** 50 nodes
 
 ## Members
 - [[@tailwindcssvite]] - concept - package.json
@@ -27,21 +27,26 @@ members: 44
 - [[distlinux]] - code - package.json
 - [[distmac]] - code - package.json
 - [[distwin]] - code - package.json
+- [[electron]] - concept - package.json
 - [[electron-builder]] - concept - package.json
 - [[electron-builder@26.18.0]] - code - package.json
 - [[electron-updater]] - concept - package.json
 - [[electron-updater@6.8.11]] - code - package.json
+- [[electron@45.6.1]] - code - package.json
 - [[homepage]] - code - package.json
 - [[lucide-react@1.87.0]] - code - package.json
 - [[main]] - code - package.json
+- [[main.tsx]] - code - src/main.tsx
 - [[name_2]] - code - package.json
 - [[package.json]] - code - package.json
+- [[preload.cjs]] - code - electron/preload.cjs
 - [[preview]] - code - package.json
 - [[private]] - code - package.json
 - [[react-dom]] - concept - package.json
 - [[react-dom@19.3.1]] - code - package.json
 - [[react@19.3.1]] - code - package.json
 - [[scripts]] - code - package.json
+- [[src_index]] - concept
 - [[tailwindcss]] - concept - package.json
 - [[tailwindcss@4.3.5]] - code - package.json
 - [[testrelease]] - code - package.json
@@ -52,6 +57,7 @@ members: 44
 - [[vite]] - concept - package.json
 - [[vite.config.ts]] - code - vite.config.ts
 - [[vite@8.4.1]] - code - package.json
+- [[{ contextBridge, ipcRenderer }]] - code - electron/preload.cjs
 
 ## Live Query (requires Dataview plugin)
 
@@ -61,16 +67,15 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 4 edges to [[_COMMUNITY_Community 3]]
-- 2 edges to [[_COMMUNITY_Community 23]]
-- 1 edge to [[_COMMUNITY_Community 15]]
+- 7 edges to [[_COMMUNITY_Community 3]]
+- 3 edges to [[_COMMUNITY_Community 15]]
+- 1 edge to [[_COMMUNITY_Community 14]]
 - 1 edge to [[_COMMUNITY_Community 10]]
 - 1 edge to [[_COMMUNITY_Community 2]]
-- 1 edge to [[_COMMUNITY_Community 13]]
 
 ## Top bridge nodes
-- [[package.json]] - degree 26, connects to 4 communities
-- [[devDependencies]] - degree 10, connects to 1 community
+- [[package.json]] - degree 26, connects to 3 communities
+- [[electron]] - degree 6, connects to 2 communities
+- [[main.tsx]] - degree 5, connects to 1 community
 - [[electron-updater]] - degree 3, connects to 1 community
-- [[react-dom]] - degree 3, connects to 1 community
 - [[lucide-react@1.87.0]] - degree 2, connects to 1 community

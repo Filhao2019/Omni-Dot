@@ -14,7 +14,7 @@ tags:
 ## Connections
 - [[electron]] - `imports_from` [EXTRACTED]
 - [[explain()]] - `contains` [EXTRACTED]
-- [[fs_4]] - `contains` [EXTRACTED]
+- [[fs_3]] - `contains` [EXTRACTED]
 - [[macHasDeveloperId()]] - `contains` [EXTRACTED]
 - [[main.cjs]] - `imports_from` [EXTRACTED]
 - [[manualHint()]] - `indirect_call` [INFERRED]

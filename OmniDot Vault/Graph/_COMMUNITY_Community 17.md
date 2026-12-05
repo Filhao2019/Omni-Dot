@@ -1,23 +1,26 @@
 ---
 type: community
-members: 10
+members: 13
 ---
 
 # Community 17
 
-**Members:** 10 nodes
+**Members:** 13 nodes
 
 ## Members
-- [[TOOLS]] - code - electron/main.cjs
-- [[createWindow()]] - code - electron/main.cjs
-- [[http]] - code - electron/main.cjs
-- [[main.cjs]] - code - electron/main.cjs
-- [[path_6]] - code - electron/main.cjs
-- [[ref_node_crypto]] - concept
-- [[ref_node_http]] - concept
-- [[startMcpServer()]] - code - electron/main.cjs
-- [[{ app, BrowserWindow, shell }]] - code - electron/main.cjs
-- [[{ randomUUID }]] - code - electron/main.cjs
+- [[createCredentialStore()]] - code - electron/ai-providers.cjs
+- [[decryptSecret()]] - code - electron/ai-providers.cjs
+- [[encryptSecret()]] - code - electron/ai-providers.cjs
+- [[getApiKey()]] - code - electron/ai-providers.cjs
+- [[getEntry()]] - code - electron/ai-providers.cjs
+- [[listPublicState()]] - code - electron/ai-providers.cjs
+- [[readRaw()]] - code - electron/ai-providers.cjs
+- [[recordTestResult()]] - code - electron/ai-providers.cjs
+- [[removeApiKey()]] - code - electron/ai-providers.cjs
+- [[saveApiKey()]] - code - electron/ai-providers.cjs
+- [[setSubscriptionState()]] - code - electron/ai-providers.cjs
+- [[updateEntry()]] - code - electron/ai-providers.cjs
+- [[writeRaw()]] - code - electron/ai-providers.cjs
 
 ## Live Query (requires Dataview plugin)
 
@@ -27,11 +30,9 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 3 edges to [[_COMMUNITY_Community 14]]
-- 3 edges to [[_COMMUNITY_Community 15]]
-- 1 edge to [[_COMMUNITY_Community 23]]
-- 1 edge to [[_COMMUNITY_Community 10]]
+- 4 edges to [[_COMMUNITY_Community 14]]
+- 2 edges to [[_COMMUNITY_Community 19]]
 
 ## Top bridge nodes
-- [[main.cjs]] - degree 15, connects to 4 communities
-- [[createWindow()]] - degree 4, connects to 2 communities
+- [[createCredentialStore()]] - degree 15, connects to 2 communities
+- [[saveApiKey()]] - degree 7, connects to 2 communities

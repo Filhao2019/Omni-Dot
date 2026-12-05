@@ -2,7 +2,7 @@
 source_file: "electron/ai-providers.cjs"
 type: "code"
 community: "Community 14"
-location: "L559"
+location: "L653"
 tags:
   - graphify/code
   - graphify/EXTRACTED
@@ -14,6 +14,8 @@ tags:
 ## Connections
 - [[ai-providers.cjs]] - `indirect_call` [INFERRED]
 - [[callProviderApi()]] - `calls` [EXTRACTED]
+- [[callProviderCli()]] - `calls` [EXTRACTED]
+- [[cliSignIn()]] - `contains` [EXTRACTED]
 - [[createCredentialStore()]] - `calls` [EXTRACTED]
 - [[createWindow()]] - `calls` [EXTRACTED]
 - [[disconnectSubscription()]] - `contains` [EXTRACTED]

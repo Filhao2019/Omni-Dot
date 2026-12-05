@@ -1,12 +1,12 @@
 ---
 source_file: "src/App.tsx"
 type: "code"
-community: "Community 13"
+community: "Community 3"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_13
+  - community/Community_3
 ---
 
 # App.tsx
@@ -59,4 +59,4 @@ tags:
 - [[useAppState()]] - `imports` [EXTRACTED]
 - [[useRoute()]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_13
+#graphify/code #graphify/EXTRACTED #community/Community_3

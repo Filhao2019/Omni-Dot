@@ -1,17 +1,17 @@
 ---
-source_file: "scripts/check-desktop.cjs"
+source_file: "scripts/ai-providers.test.cjs"
 type: "code"
-community: "Community 16"
-location: "L2"
+community: "Community 19"
+location: "L4"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_16
+  - community/Community_19
 ---
 
 # assert
 
 ## Connections
-- [[check-desktop.cjs]] - `contains` [EXTRACTED]
+- [[ai-providers.test.cjs]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_16
+#graphify/code #graphify/EXTRACTED #community/Community_19

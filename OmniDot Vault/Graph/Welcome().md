@@ -1,12 +1,12 @@
 ---
 source_file: "src/screens/Welcome.tsx"
 type: "code"
-community: "Community 13"
+community: "Community 3"
 location: "L15"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_13
+  - community/Community_3
 ---
 
 # Welcome()
@@ -21,4 +21,4 @@ tags:
 - [[go()]] - `calls` [EXTRACTED]
 - [[useApp()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_13
+#graphify/code #graphify/EXTRACTED #community/Community_3

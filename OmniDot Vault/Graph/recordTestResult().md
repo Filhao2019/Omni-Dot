@@ -1,12 +1,12 @@
 ---
 source_file: "electron/ai-providers.cjs"
 type: "code"
-community: "Community 14"
-location: "L292"
+community: "Community 17"
+location: "L298"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_14
+  - community/Community_17
 ---
 
 # recordTestResult()
@@ -15,4 +15,4 @@ tags:
 - [[createCredentialStore()]] - `indirect_call` [INFERRED]
 - [[updateEntry()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_14
+#graphify/code #graphify/EXTRACTED #community/Community_17

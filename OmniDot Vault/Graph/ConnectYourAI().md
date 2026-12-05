@@ -2,7 +2,7 @@
 source_file: "src/screens/Connections.tsx"
 type: "code"
 community: "Community 3"
-location: "L78"
+location: "L79"
 tags:
   - graphify/code
   - graphify/EXTRACTED

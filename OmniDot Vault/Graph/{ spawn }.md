@@ -1,17 +1,17 @@
 ---
-source_file: "scripts/smoke-packaged.cjs"
+source_file: "electron/ai-providers.cjs"
 type: "code"
-community: "Community 19"
-location: "L3"
+community: "Community 14"
+location: "L25"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_19
+  - community/Community_14
 ---
 
 # { spawn }
 
 ## Connections
-- [[smoke-packaged.cjs]] - `contains` [EXTRACTED]
+- [[ai-providers.cjs]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_19
+#graphify/code #graphify/EXTRACTED #community/Community_14

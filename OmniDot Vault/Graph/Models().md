@@ -20,6 +20,7 @@ tags:
 - [[Page()]] - `calls` [EXTRACTED]
 - [[ProviderKeyDialog()]] - `calls` [EXTRACTED]
 - [[Section()]] - `calls` [EXTRACTED]
+- [[canChat()]] - `calls` [EXTRACTED]
 - [[formatIpcError()]] - `calls` [EXTRACTED]
 - [[useApp()]] - `calls` [EXTRACTED]
 

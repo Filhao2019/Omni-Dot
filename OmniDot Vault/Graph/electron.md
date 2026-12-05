@@ -1,12 +1,12 @@
 ---
 source_file: "package.json"
 type: "concept"
-community: "Community 23"
+community: "Community 1"
 location: "L28"
 tags:
   - graphify/concept
   - graphify/EXTRACTED
-  - community/Community_23
+  - community/Community_1
 ---
 
 # electron
@@ -19,4 +19,4 @@ tags:
 - [[setupAiProviders()]] - `imports_from` [EXTRACTED]
 - [[updater.cjs]] - `imports_from` [EXTRACTED]
 
-#graphify/concept #graphify/EXTRACTED #community/Community_23
+#graphify/concept #graphify/EXTRACTED #community/Community_1
