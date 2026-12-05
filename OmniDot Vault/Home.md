@@ -26,7 +26,7 @@ One app that joins the ideas behind **Grok Bot** (a team of specialist bots) and
 - [[2026-12-05 Session 12]] — Reviewed PR #6 (AI providers): six bugs fixed, code trimmed, UI matched to the app; fixes pushed to the PR.
 - [[2026-12-05 Session 13]] — v1.1.0: chat per Dot, saved personalization, token cuts, Roblox sample data removed, eight bugs fixed.
 - [[2026-12-05 Session 14]] — v1.1.5: chat on a Claude or ChatGPT plan through Claude Code / Codex (idea from FolioNotebook).
-- [[2026-12-05 Session 15]] — Settings now save; schedule a bot by date, hour and minute, once or weekly.
+- [[2026-12-05 Session 15]] — v1.2.0: Settings now save; schedule a bot by date, hour and minute, once or weekly.
 
 ## Links
 - Repo: https://github.com/Filhao2019/Omni-Dot
