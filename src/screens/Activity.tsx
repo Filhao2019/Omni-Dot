@@ -37,7 +37,7 @@ export default function Activity() {
                     </div>
                     {e.target && <p className={`text-sm mt-0.5 ${e.decision === 'blocked' ? 'text-cherry' : 'text-muted'}`}>{e.target}</p>}
                     <p className="text-[12px] text-faint mt-1">{e.time}{task && ` · ${task.title}`}</p>
-                    {e.id === 'e3' && <p className="mt-2 rounded-2xl bg-cherry/6 px-3 py-2 text-[13px]">A web page tried to give Scout instructions. Page text is treated as data, so nothing was posted and no secrets were read.</p>}
+                    {e.id === 'e3' && <p className="mt-2 rounded-2xl bg-cherry/6 px-3 py-2 text-[13px]">A web page tried to give a Dot instructions. Page text is treated as data, so nothing was posted and no secrets were read.</p>}
                   </li>
                 )
               })}

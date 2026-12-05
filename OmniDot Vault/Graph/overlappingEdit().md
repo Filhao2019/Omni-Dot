@@ -2,7 +2,7 @@
 source_file: "scripts/check-specialists.cjs"
 type: "code"
 community: "Community 7"
-location: "L200"
+location: "L199"
 tags:
   - graphify/code
   - graphify/EXTRACTED

@@ -1,12 +1,12 @@
 ---
 source_file: ".github/workflows/release.yml"
 type: "code"
-community: "Community 12"
+community: "Community 20"
 location: "L118"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_12
+  - community/Community_20
 ---
 
 # if-no-files-found
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[with]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_12
+#graphify/code #graphify/EXTRACTED #community/Community_20

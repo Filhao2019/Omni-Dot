@@ -8,7 +8,7 @@ members: 24
 **Members:** 24 nodes
 
 ## Members
-- [[assert_2]] - code - scripts/check-specialists.cjs
+- [[assert_3]] - code - scripts/check-specialists.cjs
 - [[button()]] - code - scripts/check-specialists.cjs
 - [[check-specialists.cjs]] - code - scripts/check-specialists.cjs
 - [[closed()]] - code - scripts/check-specialists.cjs
@@ -17,7 +17,7 @@ members: 24
 - [[dialog()]] - code - scripts/check-specialists.cjs
 - [[drawer()]] - code - scripts/check-specialists.cjs
 - [[failedModel()]] - code - scripts/check-specialists.cjs
-- [[fs_5]] - code - scripts/check-specialists.cjs
+- [[fs_7]] - code - scripts/check-specialists.cjs
 - [[fullStorage()]] - code - scripts/check-specialists.cjs
 - [[heading()]] - code - scripts/check-specialists.cjs
 - [[invalidModels()]] - code - scripts/check-specialists.cjs
@@ -41,7 +41,8 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 2 edges to [[_COMMUNITY_Community 10]]
+- 1 edge to [[_COMMUNITY_Community 16]]
+- 1 edge to [[_COMMUNITY_Community 10]]
 
 ## Top bridge nodes
-- [[check-specialists.cjs]] - degree 25, connects to 1 community
+- [[check-specialists.cjs]] - degree 25, connects to 2 communities

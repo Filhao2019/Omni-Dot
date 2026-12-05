@@ -8,7 +8,7 @@ export default function Projects() {
   const p = PROJECTS.find(x => x.id === id)
   const [states, setStates] = useState<Record<string, TaskState>>(() => Object.fromEntries(TASKS.map(t => [t.id, t.state])))
   if (!p) return <Page title="Projects" sub="Projects keep related work together."><Empty title="No projects yet">Your project files, tasks and results will appear here.</Empty></Page>
-  const tasks = p.id === 'donut' ? TASKS.filter(t => t.id === 't1' || t.parent === 't1') : p.id === 'bio' ? TASKS.filter(t => t.id === 't7') : TASKS.filter(t => ['t6', 't8'].includes(t.id))
+  const tasks = TASKS
   const set = (tid: string, s: TaskState) => setStates(m => ({ ...m, [tid]: s }))
 
   return (
@@ -55,7 +55,7 @@ export default function Projects() {
               {p.artifacts.map((f, i) => (
                 <li key={f} className="flex items-center gap-3 rounded-2xl px-3 py-2.5 hover:bg-side">
                   <FileText size={18} className="text-magenta" />
-                  <span className="flex-1 text-sm"><span className="font-medium">{f}</span><span className="block text-[12px] text-faint">v{3 - i} · {['Quill', 'Scout', 'Patch'][i % 3]} · sources linked</span></span>
+                  <span className="flex-1 text-sm"><span className="font-medium">{f}</span><span className="block text-[12px] text-faint">Result {i + 1}</span></span>
                   <IconBtn label={`Download ${f}`}><Download size={16} /></IconBtn>
                 </li>
               ))}

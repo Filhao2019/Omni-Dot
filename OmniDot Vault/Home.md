@@ -22,6 +22,9 @@ One app that joins the ideas behind **Grok Bot** (a team of specialist bots) and
 - [[2026-12-05 Session 8]] — Windows x64 release v1.0.5.
 - [[2026-12-05 Session 9]] — In-app updater: launch checks, New Update banner, Settings → Updates, automatic install on exit.
 - [[2026-12-05 Session 10]] — macOS and Linux builds, CI release pipeline for all platforms, v1.0.6 released.
+- [[2026-12-05 Session 11]] — Invited `felipehere` as a repo collaborator; `main` now needs the owner's approval to merge PRs.
+- [[2026-12-05 Session 12]] — Reviewed PR #6 (AI providers): six bugs fixed, code trimmed, UI matched to the app; fixes pushed to the PR.
+- [[2026-12-05 Session 13]] — v1.1.0: chat per Dot, saved personalization, token cuts, Roblox sample data removed, eight bugs fixed.
 
 ## Links
 - Repo: https://github.com/Filhao2019/Omni-Dot

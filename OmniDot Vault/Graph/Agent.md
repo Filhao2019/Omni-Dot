@@ -2,7 +2,7 @@
 source_file: "src/data.ts"
 type: "code"
 community: "Community 3"
-location: "L11"
+location: "L12"
 tags:
   - graphify/code
   - graphify/EXTRACTED
@@ -14,7 +14,6 @@ tags:
 ## Connections
 - [[Activity.tsx]] - `imports` [EXTRACTED]
 - [[Approvals.tsx]] - `imports` [EXTRACTED]
-- [[Chat.tsx]] - `imports` [EXTRACTED]
 - [[Home.tsx]] - `imports` [EXTRACTED]
 - [[Projects.tsx]] - `imports` [EXTRACTED]
 - [[Routines.tsx]] - `imports` [EXTRACTED]

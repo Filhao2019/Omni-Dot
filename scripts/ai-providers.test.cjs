@@ -10,6 +10,7 @@ const {
   findProviderForModel,
   maskKey,
   normalizeBaseUrl,
+  trimMessages,
   createCredentialStore,
   callProviderApi,
   verifyProviderApi,
@@ -166,4 +167,48 @@ test('verifyProviderApi times out instead of hanging', async () => {
   } finally {
     AbortSignal.timeout = realTimeout
   }
+})
+
+test('trimMessages starts with the user, joins repeated roles and keeps the newest turns in budget', () => {
+  const out = trimMessages([
+    { role: 'assistant', content: 'Hi, I am Omni.' },
+    { role: 'user', content: 'first' },
+    { role: 'user', content: 'again' },
+    { role: 'assistant', content: 'ok' },
+    { role: 'system', content: 'ignored' },
+  ])
+  assert.deepEqual(out, [{ role: 'user', content: 'first\n\nagain' }, { role: 'assistant', content: 'ok' }])
+
+  const long = Array.from({ length: 60 }, (_, i) => ({ role: i % 2 ? 'assistant' : 'user', content: `${i} ${'x'.repeat(2000)}` }))
+  const kept = trimMessages(long)
+  assert.ok(kept.length <= 24 && kept.length > 0)
+  assert.equal(kept[0].role, 'user')
+  assert.equal(kept.at(-1).content, long.at(-1).content)
+  assert.ok(kept.reduce((n, m) => n + m.content.length, 0) <= 32_000)
+
+  const huge = 'y'.repeat(50_000)
+  assert.deepEqual(trimMessages([{ role: 'user', content: huge }]), [{ role: 'user', content: huge }])
+})
+
+test('Anthropic requests cache the conversation, send effort and enough max_tokens, and report usage', async () => {
+  let body, headers
+  const fakeFetch = async (_url, init) => {
+    body = JSON.parse(init.body); headers = init.headers
+    return { ok: true, status: 200, text: async () => JSON.stringify({ model: 'claude-haiku-5-5', stop_reason: 'end_turn', content: [{ type: 'thinking', thinking: '' }, { type: 'text', text: 'Hi' }], usage: { input_tokens: 10, cache_read_input_tokens: 90, output_tokens: 5 } }) }
+  }
+  const out = await callProviderApi({ providerId: 'anthropic', apiKey: 'k', apiModel: 'claude-haiku-5-5', effort: 'low', messages: [{ role: 'user', content: 'Hi' }], fetchImpl: fakeFetch })
+  assert.deepEqual(body.cache_control, { type: 'ephemeral' })
+  assert.deepEqual(body.output_config, { effort: 'low' })
+  assert.ok(body.max_tokens >= 16000)
+  assert.equal(body.fallbacks, undefined)
+  assert.deepEqual(out.usage, { input: 100, output: 5 })
+
+  await callProviderApi({ providerId: 'anthropic', apiKey: 'k', apiModel: 'claude-opus-5-5', fallback: true, messages: [{ role: 'user', content: 'Hi' }], fetchImpl: fakeFetch })
+  assert.equal(body.fallbacks, 'default')
+  assert.equal(headers['anthropic-beta'], 'server-side-fallback-2026-07-01')
+  await callProviderApi({ providerId: 'anthropic', apiKey: 'k', baseUrl: 'https://proxy.example', apiModel: 'claude-opus-5-5', fallback: true, messages: [{ role: 'user', content: 'Hi' }], fetchImpl: fakeFetch })
+  assert.equal(body.fallbacks, undefined)
+
+  const refused = async () => ({ ok: true, status: 200, text: async () => JSON.stringify({ stop_reason: 'refusal', content: [] }) })
+  await assert.rejects(callProviderApi({ providerId: 'anthropic', apiKey: 'k', messages: [{ role: 'user', content: 'Hi' }], fetchImpl: refused }), /declined/)
 })

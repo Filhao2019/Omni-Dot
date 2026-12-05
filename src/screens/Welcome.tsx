@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { ArrowLeft, Cloud, Laptop, ShieldCheck, Brain } from 'lucide-react'
-import { HUES, type Hue, type Shape } from '../data'
+import { HUES, SHAPES, type Hue, type Shape } from '../data'
 import { useApp, go } from '../store'
 import { Btn, Dot, Logo } from '../ui'
 
@@ -11,13 +11,11 @@ const FLOAT: { shape: Shape; hue: Hue; size: number; pos: string; delay: string 
   { shape: 'clover', hue: 'cobalt', size: 96, pos: 'right-[6%] bottom-[12%]', delay: '-1s' },
   { shape: 'capsule', hue: 'magenta', size: 90, pos: 'left-1/2 -bottom-6 -translate-x-1/2', delay: '-3s' },
 ]
-const SHAPES: Shape[] = ['orb', 'squircle', 'flower', 'pebble', 'clover', 'capsule']
 
 export default function Welcome() {
-  const { assistantName, setAssistantName, setDraft, completeOnboarding } = useApp()
+  const { assistantName, setAssistantName, setDraft, completeOnboarding, bots, setLook } = useApp()
   const [step, setStep] = useState(0)
-  const [shape, setShape] = useState<Shape>('orb')
-  const [hue, setHue] = useState<Hue>('cobalt')
+  const { shape, hue } = bots[0]
   const [goal, setGoal] = useState('')
   const finish = () => {
     if (!completeOnboarding()) return
@@ -48,8 +46,8 @@ export default function Welcome() {
           <h1 className="mt-8 text-3xl font-bold tracking-tight">Meet your Dot</h1>
           <p className="mt-2 text-muted">Give it a name and a look. You can change both later.</p>
           <input value={assistantName} onChange={e => setAssistantName(e.target.value.slice(0, 24))} aria-label="Dot name" className="mt-6 w-full h-12 rounded-2xl border border-line bg-white px-4 text-center text-lg font-semibold outline-none focus:border-cobalt" />
-          <div className="mt-4 flex justify-center gap-1.5 flex-wrap">{SHAPES.map(s => <button key={s} aria-label={s} aria-pressed={shape === s} onClick={() => setShape(s)} className={`rounded-2xl p-1.5 cursor-pointer ${shape === s ? 'bg-white ring-2 ring-black' : 'hover:bg-white'}`}><Dot shape={s} hue={hue} size={32} blink={false} /></button>)}</div>
-          <div className="mt-3 flex justify-center gap-2">{(Object.keys(HUES) as Hue[]).filter(h => h !== 'ink').map(h => <button key={h} aria-label={h} aria-pressed={hue === h} onClick={() => setHue(h)} className={`size-8 rounded-full cursor-pointer ring-offset-2 ring-offset-[#F8F8F9] ${hue === h ? 'ring-2 ring-black' : ''}`} style={{ background: HUES[h] }} />)}</div>
+          <div className="mt-4 flex justify-center gap-1.5 flex-wrap">{SHAPES.map(s => <button key={s} aria-label={s} aria-pressed={shape === s} onClick={() => setLook({ shape: s })} className={`rounded-2xl p-1.5 cursor-pointer ${shape === s ? 'bg-white ring-2 ring-black' : 'hover:bg-white'}`}><Dot shape={s} hue={hue} size={32} blink={false} /></button>)}</div>
+          <div className="mt-3 flex justify-center gap-2">{(Object.keys(HUES) as Hue[]).filter(h => h !== 'ink').map(h => <button key={h} aria-label={h} aria-pressed={hue === h} onClick={() => setLook({ hue: h })} className={`size-8 rounded-full cursor-pointer ring-offset-2 ring-offset-[#F8F8F9] ${hue === h ? 'ring-2 ring-black' : ''}`} style={{ background: HUES[h] }} />)}</div>
           <Btn variant="primary" className="mt-8 w-full h-12" disabled={!assistantName.trim()} onClick={() => setStep(2)}>Continue</Btn>
         </>}
 
@@ -57,7 +55,7 @@ export default function Welcome() {
           <h1 className="text-3xl font-bold tracking-tight">Where {assistantName} works</h1>
           <ul className="mt-8 space-y-3 text-left">
             {[
-              [Cloud, 'In a private cloud computer', 'Keeps working when your device is off. You can watch or take over.'],
+              [Cloud, 'Uses the AI you connect', 'Add an API key in Models, or run a local model with Ollama.'],
               [ShieldCheck, 'Asks before big moves', 'Sending, buying, posting or deleting always needs your OK.'],
               [Brain, 'Remembers what helps', 'You can see, edit or delete every memory.'],
               [Laptop, 'Not on this computer', 'Local access stays off until you turn it on.'],
@@ -73,7 +71,7 @@ export default function Welcome() {
           <Dot shape={shape} hue={hue} size={64} />
           <h1 className="mt-6 text-3xl font-bold tracking-tight">What’s first?</h1>
           <p className="mt-2 text-muted">Give {assistantName} a goal. Connecting apps is optional.</p>
-          <textarea value={goal} onChange={e => setGoal(e.target.value)} rows={3} aria-label="First goal" placeholder="Help me plan updates for my Roblox game" className="mt-6 w-full rounded-2xl border border-line bg-white p-4 outline-none focus:border-cobalt resize-none" />
+          <textarea value={goal} onChange={e => setGoal(e.target.value)} rows={3} aria-label="First goal" placeholder="Help me plan my week" className="mt-6 w-full rounded-2xl border border-line bg-white p-4 outline-none focus:border-cobalt resize-none" />
           <div className="mt-3 flex flex-wrap justify-center gap-2">{['Plan my exam week', 'Brief me every morning', 'Watch a price for me'].map(s => <button key={s} onClick={() => setGoal(s)} className="h-8 rounded-full bg-white px-3 text-[13px] border border-line hover:border-[#c9ccd3] cursor-pointer">{s}</button>)}</div>
           <Btn variant="primary" className="mt-8 w-full h-12" onClick={finish}>{goal.trim() ? 'Continue in chat' : 'Go to home'}</Btn>
         </>}

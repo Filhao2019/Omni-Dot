@@ -19,6 +19,6 @@ tags:
 - [[Next]] - `contains` [EXTRACTED]
 - [[README]] - `contains` [EXTRACTED]
 - [[Run it]] - `contains` [EXTRACTED]
-- [[Status UI preview]] - `contains` [EXTRACTED]
+- [[Status UI preview + AI provider connections]] - `contains` [EXTRACTED]
 
 #graphify/document #graphify/EXTRACTED #community/Community_5

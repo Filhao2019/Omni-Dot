@@ -35,9 +35,11 @@ const PROVIDERS = [
     webHostMatches: ['claude.ai'],
     sessionCookieNames: ['sessionKey', '__Secure-next-auth.session-token'],
     models: [
-      { id: 'opus', name: 'Claude Opus 5.5', apiModel: 'claude-opus-5-5' },
-      { id: 'sonnet', name: 'Claude Sonnet 5.5', apiModel: 'claude-sonnet-5-5' },
-      { id: 'haiku', name: 'Claude Haiku 5.5', apiModel: 'claude-haiku-5-5' },
+      // effort sets how much the model thinks (thinking is billed as output). Opus keeps its default
+      // (medium) for heavy jobs; medium suits writing and research on Sonnet; light jobs need little.
+      { id: 'opus', name: 'Claude Opus 5.5', apiModel: 'claude-opus-5-5', fallback: true },
+      { id: 'sonnet', name: 'Claude Sonnet 5.5', apiModel: 'claude-sonnet-5-5', effort: 'medium', fallback: true },
+      { id: 'haiku', name: 'Claude Haiku 5.5', apiModel: 'claude-haiku-5-5', effort: 'low' },
     ],
   },
   {
@@ -123,7 +125,11 @@ const PROVIDERS = [
 ]
 
 const VERIFY_TIMEOUT_MS = 15_000
-const CHAT_TIMEOUT_MS = 120_000
+const CHAT_TIMEOUT_MS = 300_000
+// History sent with each message: the newest turns up to these limits. Older turns cost tokens on
+// every reply but rarely change the answer.
+const HISTORY_MAX_MESSAGES = 24
+const HISTORY_MAX_CHARS = 32_000
 
 const PROVIDER_BY_ID = Object.fromEntries(PROVIDERS.map(p => [p.id, p]))
 
@@ -171,10 +177,14 @@ function createCredentialStore(filePath, safeStorage) {
   }
 
   function readRaw() {
+    let text
+    try { text = fs.readFileSync(filePath, 'utf8') } catch { return { version: 1, providers: {} } }
     try {
-      const data = JSON.parse(fs.readFileSync(filePath, 'utf8'))
+      const data = JSON.parse(text)
       if (data && typeof data === 'object' && !Array.isArray(data)) return data
     } catch {}
+    // Damaged file: keep a copy before the next save replaces it.
+    try { fs.copyFileSync(filePath, `${filePath}.damaged`) } catch {}
     return { version: 1, providers: {} }
   }
 
@@ -342,11 +352,26 @@ function createCredentialStore(filePath, safeStorage) {
 
 function trimMessages(messages) {
   if (!Array.isArray(messages)) return []
-  return messages
-    .filter(m => m && (m.role === 'user' || m.role === 'assistant') && typeof m.content === 'string' && m.content.trim())
-    .slice(-40)
-    .map(m => ({ role: m.role, content: m.content.trim() }))
+  const clean = []
+  for (const m of messages) {
+    if (!m || (m.role !== 'user' && m.role !== 'assistant') || typeof m.content !== 'string' || !m.content.trim()) continue
+    const last = clean[clean.length - 1]
+    // A failed send leaves two user turns in a row; Gemini rejects that, so join them.
+    if (last?.role === m.role) last.content += `\n\n${m.content.trim()}`
+    else clean.push({ role: m.role, content: m.content.trim() })
+  }
+  // Newest first until a limit is reached; the latest message is always sent whole.
+  let start = clean.length, chars = 0
+  while (start > 0 && clean.length - start < HISTORY_MAX_MESSAGES
+    && (start === clean.length || chars + clean[start - 1].content.length <= HISTORY_MAX_CHARS)) {
+    chars += clean[--start].content.length
+  }
+  const kept = clean.slice(start)
+  while (kept[0]?.role === 'assistant') kept.shift() // every API wants the user to speak first
+  return kept
 }
+
+const tokens = (input, output) => ({ input: Number(input) || 0, output: Number(output) || 0 })
 
 function extractApiError(status, bodyText) {
   let msg = ''
@@ -365,7 +390,7 @@ function extractApiError(status, bodyText) {
  * Send a chat completion request directly to the provider's official API.
  * Accepts an optional `fetchImpl` for unit testing.
  */
-async function callProviderApi({ providerId, apiKey, baseUrl, apiModel, systemPrompt, messages, signal, fetchImpl = fetch }) {
+async function callProviderApi({ providerId, apiKey, baseUrl, apiModel, effort, fallback, systemPrompt, messages, signal, fetchImpl = fetch }) {
   const provider = PROVIDER_BY_ID[providerId]
   if (!provider) throw new Error(`Unknown provider: ${providerId}`)
   const urlBase = normalizeBaseUrl(baseUrl, provider.defaultBaseUrl)
@@ -375,16 +400,24 @@ async function callProviderApi({ providerId, apiKey, baseUrl, apiModel, systemPr
 
   if (providerId === 'anthropic') {
     if (!apiKey) throw new Error('Anthropic API key is missing.')
+    // Server-side refusal fallback is a first-party beta: skip it for custom base URLs (proxies).
+    const useFallback = fallback && urlBase === provider.defaultBaseUrl
     const res = await fetchImpl(`${urlBase}/v1/messages`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
         'x-api-key': apiKey,
         'anthropic-version': '2023-06-01',
+        ...(useFallback ? { 'anthropic-beta': 'server-side-fallback-2026-07-01' } : {}),
       },
       body: JSON.stringify({
         model,
-        max_tokens: 2048,
+        // Thinking counts toward max_tokens, so a small cap cuts replies off. Only generated tokens are billed.
+        max_tokens: 16000,
+        // Caches the conversation so far: the next message re-reads it at a tenth of the input price.
+        cache_control: { type: 'ephemeral' },
+        ...(effort ? { output_config: { effort } } : {}),
+        ...(useFallback ? { fallbacks: 'default' } : {}),
         ...(systemPrompt ? { system: systemPrompt } : {}),
         messages: cleanMsgs,
       }),
@@ -393,9 +426,12 @@ async function callProviderApi({ providerId, apiKey, baseUrl, apiModel, systemPr
     const text = await res.text()
     if (!res.ok) throw new Error(extractApiError(res.status, text))
     const data = JSON.parse(text)
+    const u = data.usage || {}
+    const usage = tokens((u.input_tokens || 0) + (u.cache_creation_input_tokens || 0) + (u.cache_read_input_tokens || 0), u.output_tokens)
+    if (data.stop_reason === 'refusal') throw new Error('Claude declined this request.')
     const reply = (data.content || []).filter(b => b.type === 'text').map(b => b.text).join('\n').trim()
-    if (!reply) throw new Error('Anthropic returned an empty response.')
-    return { reply, model: data.model || model, usage: data.usage || null }
+    if (!reply) throw new Error(data.stop_reason === 'max_tokens' ? 'Claude ran out of room before answering. Try a narrower question.' : 'Anthropic returned an empty response.')
+    return { reply: data.stop_reason === 'max_tokens' ? `${reply}\n\n(Reply cut off at the length limit.)` : reply, model: data.model || model, usage }
   }
 
   if (providerId === 'openai' || providerId === 'xai' || providerId === 'deepseek') {
@@ -421,7 +457,7 @@ async function callProviderApi({ providerId, apiKey, baseUrl, apiModel, systemPr
     const data = JSON.parse(text)
     const reply = data?.choices?.[0]?.message?.content?.trim()
     if (!reply) throw new Error(`${provider.name} returned an empty response.`)
-    return { reply, model: data.model || model, usage: data.usage || null }
+    return { reply, model: data.model || model, usage: tokens(data.usage?.prompt_tokens, data.usage?.completion_tokens) }
   }
 
   if (providerId === 'google') {
@@ -447,7 +483,8 @@ async function callProviderApi({ providerId, apiKey, baseUrl, apiModel, systemPr
     const data = JSON.parse(text)
     const reply = (data?.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('').trim()
     if (!reply) throw new Error('Google Gemini returned an empty response.')
-    return { reply, model, usage: data.usageMetadata || null }
+    const m = data.usageMetadata || {}
+    return { reply, model, usage: tokens(m.promptTokenCount, (m.candidatesTokenCount || 0) + (m.thoughtsTokenCount || 0)) }
   }
 
   if (providerId === 'local') {
@@ -469,7 +506,7 @@ async function callProviderApi({ providerId, apiKey, baseUrl, apiModel, systemPr
     const data = JSON.parse(text)
     const reply = data?.message?.content?.trim()
     if (!reply) throw new Error('Ollama returned an empty response.')
-    return { reply, model: data.model || model, usage: null }
+    return { reply, model: data.model || model, usage: tokens(data.prompt_eval_count, data.eval_count) }
   }
 
   throw new Error(`Unsupported provider: ${providerId}`)
@@ -686,12 +723,15 @@ function setupAiProviders(win) {
     const controller = new AbortController()
     inflight.add(controller)
     try {
-      const apiModel = entry.modelOverride || model.apiModel
+      // An override replaces a provider's only model. Anthropic has one per job size, so it never applies there.
+      const apiModel = (provider.models.length === 1 && entry.modelOverride) || model.apiModel
       const result = await callProviderApi({
         providerId: provider.id,
         apiKey,
         baseUrl: entry.baseUrl || provider.defaultBaseUrl,
         apiModel,
+        effort: model.effort,
+        fallback: model.fallback,
         systemPrompt,
         messages,
         signal: AbortSignal.any([controller.signal, AbortSignal.timeout(CHAT_TIMEOUT_MS)]),
@@ -701,10 +741,11 @@ function setupAiProviders(win) {
         store.recordTestResult(provider.id, true)
         broadcast()
       }
-      return { ok: true, reply: result.reply, model: result.model, providerId: provider.id, providerName: provider.name }
+      return { ok: true, reply: result.reply, model: result.model, usage: result.usage, providerId: provider.id, providerName: provider.name }
     } catch (err) {
       if (controller.signal.aborted) throw new Error('Request stopped.')
       if (err?.name === 'TimeoutError') throw new Error(`${provider.name} did not reply within ${CHAT_TIMEOUT_MS / 60_000} minutes.`)
+      if (err?.name === 'TypeError' && err.message === 'fetch failed') throw new Error(`Could not reach ${provider.name}. Check your internet connection${provider.id === 'local' ? ' and that Ollama is running' : ''}.`)
       throw err
     } finally {
       inflight.delete(controller)
@@ -736,6 +777,7 @@ module.exports = {
   findProviderForModel,
   maskKey,
   normalizeBaseUrl,
+  trimMessages,
   createCredentialStore,
   callProviderApi,
   verifyProviderApi,

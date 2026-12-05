@@ -1,17 +1,17 @@
 ---
-source_file: "scripts/check-desktop.cjs"
+source_file: "electron/ai-providers.cjs"
 type: "code"
-community: "Community 10"
-location: "L5"
+community: "Community 14"
+location: "L21"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_10
+  - community/Community_14
 ---
 
 # path
 
 ## Connections
-- [[check-desktop.cjs]] - `contains` [EXTRACTED]
+- [[ai-providers.cjs]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_10
+#graphify/code #graphify/EXTRACTED #community/Community_14

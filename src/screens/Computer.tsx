@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Hand, ArrowLeft, ArrowRight, RotateCw, Lock, Circle, Square, Laptop, Server, Trash2, EyeOff, Check } from 'lucide-react'
 import { AgentDot, Btn, Chip, Page, Section, Toggle } from '../ui'
 
-const STEPS = ['Open roblox.com/create', 'Search “clicker rebirth”', 'Open top 5 results', 'Read rebirth descriptions', 'Save notes to project']
+const STEPS = ['Open a website', 'Search for a product', 'Open the top 3 results', 'Compare prices', 'Save notes to project']
 
 export default function Computer() {
   const [takeover, setTakeover] = useState(false)
@@ -25,13 +25,13 @@ export default function Computer() {
 
       <div className={`rounded-[28px] border-2 overflow-hidden transition-colors ${takeover ? 'border-tangerine' : recording ? 'border-cherry' : 'border-line'}`}>
         <div role="status" className={`flex items-center gap-2 px-4 py-2.5 text-sm ${takeover ? 'bg-tangerine text-white' : recording ? 'bg-cherry text-white' : 'bg-side'}`}>
-          {takeover ? <><Hand size={15} /> You’re in control. Scout is paused. Passwords and codes you type never reach the model or logs.</>
+          {takeover ? <><Hand size={15} /> You’re in control. Your Dots are paused. Passwords and codes you type never reach the model or logs.</>
             : recording ? <><span className="size-2 rounded-full bg-white animate-pulse-ring" /> Recording your steps in this browser only. Sign-ins are skipped.</>
-              : <><AgentDot id="scout" size={20} /> <b className="font-semibold">Scout</b> <span className="text-muted">is reading clicker game pages · step 4 of 7</span><span className="ml-auto"><Chip tone="info"><span className="size-1.5 rounded-full bg-cobalt animate-pulse" />Live</Chip></span></>}
+              : <><AgentDot id="omni" size={20} /> <span className="text-muted">No Dot is using the browser right now.</span><span className="ml-auto"><Chip>Preview</Chip></span></>}
         </div>
         <div className="flex items-center gap-2 px-3 py-2 bg-[#eef0f4] border-b border-line">
           <ArrowLeft size={15} className="text-faint" /><ArrowRight size={15} className="text-faint" /><RotateCw size={14} className="text-faint" />
-          <div className="flex-1 flex items-center gap-2 h-8 rounded-full bg-white px-3 text-[13px] text-muted"><Lock size={12} /> create.roblox.com/discover?q=clicker+rebirth</div>
+          <div className="flex-1 flex items-center gap-2 h-8 rounded-full bg-white px-3 text-[13px] text-muted"><Lock size={12} /> about:blank</div>
         </div>
         <div className="relative aspect-[16/9] bg-white p-5 md:p-8 grid grid-cols-[1fr_2.2fr] gap-6" aria-label="Live view of the cloud browser (preview)">
           <div className="space-y-3">{[80, 60, 72, 50, 66].map((w, i) => <div key={i} className="h-3 rounded-full bg-bubble" style={{ width: `${w}%` }} />)}
@@ -45,8 +45,7 @@ export default function Computer() {
               ))}
             </div>
           </div>
-          {!takeover && <span className="absolute left-[54%] top-[46%] rounded-full bg-lemon px-2.5 py-1 text-[12px] font-semibold shadow">Scout · reading</span>}
-        </div>
+                  </div>
       </div>
 
       <div className="mt-10 grid gap-x-10 lg:grid-cols-2">

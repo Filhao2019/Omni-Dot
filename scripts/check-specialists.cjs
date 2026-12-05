@@ -159,7 +159,6 @@ async function invalidModels(p) {
   await p.reload()
   const defaultModel = 'Claude Opus 5.5'
   assert.equal(await p.getByLabel('Omni model').inputValue(), defaultModel)
-  assert.equal(await p.getByLabel('Default model').inputValue(), defaultModel)
   assert.equal((await status(p)).bots[0].model, defaultModel)
   assert.equal(await p.evaluate(() => localStorage.getItem('omnidot.omniModel')), 'missing model')
 }
@@ -169,16 +168,16 @@ async function failedModel(p) {
     location.hash = desktop ? '/chat/omni' : '/models'
     const set = Storage.prototype.setItem
     Storage.prototype.setItem = function (k, v) {
-      if (k === 'omnidot.chatModel') throw new DOMException('Full', 'QuotaExceededError')
+      if (k === 'omnidot.omniModel') throw new DOMException('Full', 'QuotaExceededError')
       set.call(this, k, v)
     }
   }, desktop)
   if (desktop) {
     await button(p, 'Claude Opus 5.5').click()
     await p.getByRole('button', { name: /GPT \(latest\)/ }).click()
-  } else await p.getByLabel('Default model').selectOption('GPT (latest)')
+  } else await p.getByLabel('Omni model').selectOption('GPT (latest)')
   await p.getByRole('alert').waitFor()
-  assert.equal(await p.evaluate(() => localStorage.getItem('omnidot.chatModel')), null)
+  assert.equal(await p.evaluate(() => localStorage.getItem('omnidot.omniModel')), null)
 }
 async function legacyModel(p) {
   await p.evaluate(async () => {

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ArrowUp, ShieldCheck, MessageCircleQuestion, Clock, FileText, Download, Wallet } from 'lucide-react'
+import { ArrowUp, ShieldCheck, MessageCircleQuestion, Clock, FileText, Download, Gauge } from 'lucide-react'
 import { GOALS, TASKS, ROUTINES, PROJECTS, agent } from '../data'
 import { useApp, go } from '../store'
 import { AgentDot, AgentStack, Btn, Dot, Progress, Section, StateBadge } from '../ui'
@@ -10,7 +10,7 @@ function greeting() {
 }
 
 export default function Home() {
-  const { approvals, assistantName, paused, setDraft } = useApp()
+  const { approvals, assistantName, paused, setDraft, bots, usage } = useApp()
   const [goal, setGoal] = useState('')
   const running = TASKS.filter(t => t.state === 'running')
   const needsInput = TASKS.filter(t => t.state === 'input')
@@ -20,7 +20,7 @@ export default function Home() {
       <div className="mx-auto max-w-5xl px-5 md:px-10 pt-10 pb-28 md:pb-12">
         <section className="flex flex-col md:flex-row md:items-center gap-6 mb-10">
           <div className="relative w-[88px] h-[88px] shrink-0">
-            <span className="absolute inset-0 animate-float"><Dot shape="orb" hue="cobalt" size={88} label={assistantName} /></span>
+            <span className="absolute inset-0 animate-float"><Dot shape={bots[0].shape} hue={bots[0].hue} size={88} label={assistantName} /></span>
             <span className="absolute -right-3 -bottom-1 animate-float [animation-delay:-2s]"><Dot shape="flower" hue="lemon" size={34} /></span>
             <span className="absolute -left-4 -top-1 animate-float [animation-delay:-4s]"><Dot shape="pebble" hue="tangerine" size={26} /></span>
           </div>
@@ -84,7 +84,7 @@ export default function Home() {
                   </a></li>
                 ))}
                 {needsInput.map(t => (
-                  <li key={t.id}><a href="#/chat/study" className="flex items-center gap-3 rounded-2xl bg-lemon/14 px-4 py-3 hover:bg-lemon/22">
+                  <li key={t.id}><a href={`#/chat/${t.owner}`} className="flex items-center gap-3 rounded-2xl bg-lemon/14 px-4 py-3 hover:bg-lemon/22">
                     <MessageCircleQuestion size={18} className="text-[#a07500] shrink-0" /><span className="flex-1 text-[14px]"><b className="font-semibold">Question:</b> {t.title}</span>
                   </a></li>
                 ))}
@@ -102,6 +102,7 @@ export default function Home() {
             </Section>
 
             <Section title="Recent results">
+              {!PROJECTS.some(p => p.artifacts.length) && <p className="text-sm text-muted">No results yet.</p>}
               <ul className="space-y-1">
                 {PROJECTS.flatMap(p => p.artifacts.slice(0, 1).map(f => (
                   <li key={f} className="flex items-center gap-3 rounded-xl px-2 py-2 hover:bg-side">
@@ -112,11 +113,10 @@ export default function Home() {
               </ul>
             </Section>
 
-            <Section title="Spending today">
+            <Section title="Tokens today">
               <div className="rounded-3xl border border-line p-5">
-                <div className="flex items-baseline gap-2"><Wallet size={16} className="text-muted self-center" /><span className="text-2xl font-bold tracking-tight">$0.00</span><span className="text-muted text-sm">of $4.00 daily limit</span></div>
-                <div className="mt-3"><Progress value={0} hue="mint" /></div>
-                <p className="mt-2 text-[12px] text-faint">Estimated from model usage. Set limits in Settings.</p>
+                <div className="flex items-baseline gap-2"><Gauge size={16} className="text-muted self-center" /><span className="text-2xl font-bold tracking-tight">{(usage.input + usage.output).toLocaleString()}</span><span className="text-muted text-sm">tokens</span></div>
+                <p className="mt-2 text-[12px] text-faint">{usage.input.toLocaleString()} sent · {usage.output.toLocaleString()} received, counted from provider replies on this device.</p>
               </div>
             </Section>
           </div>

@@ -50,6 +50,7 @@ export type ChatReply = {
   model: string
   providerId: ProviderId
   providerName: string
+  usage: { input: number; output: number } | null
 }
 
 type DesktopAiApi = {

@@ -37,6 +37,7 @@ tags:
 - [[StopAllDialog()]] - `calls` [EXTRACTED]
 - [[Team()]] - `calls` [EXTRACTED]
 - [[Team.tsx]] - `imports` [EXTRACTED]
+- [[VoiceBar()]] - `calls` [EXTRACTED]
 - [[agent()]] - `calls` [EXTRACTED]
 - [[ui.tsx]] - `contains` [EXTRACTED]
 

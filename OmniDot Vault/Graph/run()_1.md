@@ -2,7 +2,7 @@
 source_file: "scripts/check-specialists.cjs"
 type: "code"
 community: "Community 7"
-location: "L242"
+location: "L241"
 tags:
   - graphify/code
   - graphify/INFERRED

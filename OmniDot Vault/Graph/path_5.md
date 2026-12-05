@@ -1,17 +1,17 @@
 ---
-source_file: "scripts/smoke-packaged.cjs"
+source_file: "scripts/check-desktop.cjs"
 type: "code"
-community: "Community 10"
-location: "L6"
+community: "Community 16"
+location: "L5"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_10
+  - community/Community_16
 ---
 
 # path
 
 ## Connections
-- [[smoke-packaged.cjs]] - `contains` [EXTRACTED]
+- [[check-desktop.cjs]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_10
+#graphify/code #graphify/EXTRACTED #community/Community_16

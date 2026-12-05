@@ -1,11 +1,9 @@
 import { useState } from 'react'
-import { HUES, type Hue, type Shape } from '../data'
-import { useApp } from '../store'
+import { HUES, SHAPES, type Hue } from '../data'
+import { useApp, TONES, LANGUAGES } from '../store'
 import { Btn, Dot, Page, Section, Toggle } from '../ui'
 import { updates, useUpdates, updateLine, UpdateActions, DownloadProgress } from '../Updates'
 
-const SHAPES: Shape[] = ['orb', 'squircle', 'flower', 'pebble', 'clover', 'capsule']
-const TONES = ['Warm', 'Direct', 'Playful', 'Formal']
 
 function Row({ label, hint, children }: { label: string; hint?: string; children: React.ReactNode }) {
   return (
@@ -19,10 +17,8 @@ const box = 'divide-y divide-line rounded-3xl border border-line'
 const select = 'h-9 rounded-full bg-bubble px-3 text-sm outline-none cursor-pointer'
 
 export default function Settings() {
-  const { assistantName, setAssistantName } = useApp()
-  const [shape, setShape] = useState<Shape>('orb')
-  const [hue, setHue] = useState<Hue>('cobalt')
-  const [tone, setTone] = useState('Warm')
+  const { assistantName, setAssistantName, bots, setLook, tone, setTone, language, setLanguage } = useApp()
+  const { shape, hue } = bots[0]
   const [t, setT] = useState({ proactive: true, quiet: true, voice: false, local: false, retention: true })
   const flip = (k: keyof typeof t) => (v: boolean) => setT(s => ({ ...s, [k]: v }))
   const u = useUpdates()
@@ -36,10 +32,10 @@ export default function Settings() {
             <label className="block"><span className="text-[13px] text-muted">Name</span>
               <input value={assistantName} onChange={e => setAssistantName(e.target.value.slice(0, 24))} className="mt-1 w-full h-10 rounded-xl border border-line px-3 outline-none focus:border-cobalt" /></label>
             <fieldset><legend className="text-[13px] text-muted mb-1.5">Shape</legend>
-              <div className="flex flex-wrap gap-2">{SHAPES.map(s => <button key={s} aria-label={s} aria-pressed={shape === s} onClick={() => setShape(s)} className={`rounded-2xl p-1.5 cursor-pointer ${shape === s ? 'bg-bubble ring-2 ring-black' : 'hover:bg-side'}`}><Dot shape={s} hue={hue} size={34} blink={false} /></button>)}</div>
+              <div className="flex flex-wrap gap-2">{SHAPES.map(s => <button key={s} aria-label={s} aria-pressed={shape === s} onClick={() => setLook({ shape: s })} className={`rounded-2xl p-1.5 cursor-pointer ${shape === s ? 'bg-bubble ring-2 ring-black' : 'hover:bg-side'}`}><Dot shape={s} hue={hue} size={34} blink={false} /></button>)}</div>
             </fieldset>
             <fieldset><legend className="text-[13px] text-muted mb-1.5">Color</legend>
-              <div className="flex flex-wrap gap-2">{(Object.keys(HUES) as Hue[]).map(h => <button key={h} aria-label={h} aria-pressed={hue === h} onClick={() => setHue(h)} className={`size-8 rounded-full cursor-pointer ring-offset-2 ${hue === h ? 'ring-2 ring-black' : ''}`} style={{ background: HUES[h] }} />)}</div>
+              <div className="flex flex-wrap gap-2">{(Object.keys(HUES) as Hue[]).map(h => <button key={h} aria-label={h} aria-pressed={hue === h} onClick={() => setLook({ hue: h })} className={`size-8 rounded-full cursor-pointer ring-offset-2 ${hue === h ? 'ring-2 ring-black' : ''}`} style={{ background: HUES[h] }} />)}</div>
             </fieldset>
           </div>
         </div>
@@ -47,8 +43,8 @@ export default function Settings() {
 
       <Section title="Personality">
         <div className={box}>
-          <Row label="Tone"><div className="flex gap-1.5 flex-wrap justify-end">{TONES.map(x => <button key={x} aria-pressed={tone === x} onClick={() => setTone(x)} className={`h-8 rounded-full px-3 text-[13px] font-medium cursor-pointer ${tone === x ? 'bg-black text-white' : 'bg-bubble'}`}>{x}</button>)}</div></Row>
-          <Row label="Language"><select className={select} aria-label="Language"><option>English</option><option>Português</option><option>Español</option><option>Français</option></select></Row>
+          <Row label="Tone" hint="Used in every reply"><div className="flex gap-1.5 flex-wrap justify-end">{TONES.map(x => <button key={x} aria-pressed={tone === x} onClick={() => setTone(x)} className={`h-8 rounded-full px-3 text-[13px] font-medium cursor-pointer ${tone === x ? 'bg-black text-white' : 'bg-bubble'}`}>{x}</button>)}</div></Row>
+          <Row label="Language" hint="Dots reply in this language"><select className={select} aria-label="Language" value={language} onChange={e => setLanguage(e.target.value)}>{LANGUAGES.map(l => <option key={l}>{l}</option>)}</select></Row>
           <Row label="Progress updates" hint="How often your Dot checks in during long tasks"><select className={select} aria-label="Progress updates"><option>Only when done</option><option>Every milestone</option><option>Hourly digest</option></select></Row>
         </div>
       </Section>

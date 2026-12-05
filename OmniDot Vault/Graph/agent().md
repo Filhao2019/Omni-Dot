@@ -2,7 +2,7 @@
 source_file: "src/data.ts"
 type: "code"
 community: "Community 3"
-location: "L120"
+location: "L123"
 tags:
   - graphify/code
   - graphify/EXTRACTED
@@ -17,8 +17,6 @@ tags:
 - [[AgentDot()]] - `calls` [EXTRACTED]
 - [[Approvals()]] - `calls` [EXTRACTED]
 - [[Approvals.tsx]] - `imports` [EXTRACTED]
-- [[Chat()]] - `calls` [EXTRACTED]
-- [[Chat.tsx]] - `imports` [EXTRACTED]
 - [[Home()]] - `calls` [EXTRACTED]
 - [[Home.tsx]] - `imports` [EXTRACTED]
 - [[Projects()]] - `calls` [EXTRACTED]

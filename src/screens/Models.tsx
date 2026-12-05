@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import {
-  Check, CircleAlert, ExternalLink, Globe, KeyRound, RefreshCw, ShieldCheck, Sparkles, Trash2, Unplug,
+  Check, CircleAlert, ExternalLink, Globe, KeyRound, RefreshCw, ShieldCheck, Trash2, Unplug,
 } from 'lucide-react'
 import { HUES, MODELS, type Hue, type ProviderId } from '../data'
 import { formatIpcError, type ProviderPublicState } from '../ai'
@@ -13,16 +13,15 @@ const PROVIDER_HUE: Record<ProviderId, Hue> = {
 }
 
 export default function Models() {
-  const { model, setModel, bots, setBotModel, ai } = useApp()
+  const { bots, setBotModel, ai } = useApp()
   const [error, setError] = useState('')
   const [notice, setNotice] = useState('')
   const [configuring, setConfiguring] = useState<{ provider: ProviderPublicState; mode: 'api_key' | 'local' } | null>(null)
   const [busyId, setBusyId] = useState<string | null>(null)
 
-  const selectModel = async (value: string, id?: string) => {
+  const selectModel = async (value: string, id: string) => {
     try {
-      if (id) await setBotModel(id, value)
-      else setModel(value)
+      await setBotModel(id, value)
       setError('')
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Could not save your model preference.')
@@ -47,7 +46,7 @@ export default function Models() {
   return (
     <Page
       title="Models"
-      sub="Connect AI providers with an API key or your subscription account, and choose which model chat and each Dot uses."
+      sub="Connect AI providers with an API key or your subscription account, and choose the model each Dot uses. Its chat uses the same model."
     >
       {!ai.state.desktop && (
         <div role="status" className="mb-8 rounded-3xl border border-line bg-cobalt/6 p-5 text-sm text-muted">
@@ -108,7 +107,7 @@ export default function Models() {
                       {isLocal ? `Endpoint ${p.baseUrl}` : `API key ${p.keyPreview}`}
                     </Chip>
                   )}
-                  {p.modelOverride && <Chip>Model: {p.modelOverride}</Chip>}
+                  {p.modelOverride && p.models.length === 1 && <Chip>Model: {p.modelOverride}</Chip>}
                 </div>
 
                 {p.lastError && <p className="mt-3 text-[13px] text-cherry">{p.lastError}</p>}
@@ -242,20 +241,6 @@ export default function Models() {
 
       <Section title="Who uses what">
         <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          <li className="flex items-center gap-3 rounded-3xl bg-cobalt/6 px-4 py-3">
-            <Sparkles size={20} className="text-cobalt" />
-            <div className="flex-1">
-              <p className="font-medium text-sm">Default for chat</p>
-              <select
-                value={model}
-                onChange={e => selectModel(e.target.value)}
-                aria-label="Default model"
-                className="mt-0.5 w-full bg-transparent text-[13px] text-muted outline-none cursor-pointer"
-              >
-                {MODELS.map(m => <option key={m.id}>{m.name}</option>)}
-              </select>
-            </div>
-          </li>
           {bots.map(a => (
             <li key={a.id} className="flex items-center gap-3 rounded-3xl bg-side px-4 py-3">
               <AgentDot id={a.id} size={30} blink={false} />
@@ -285,7 +270,7 @@ export default function Models() {
               <li key={m.id} className="flex items-center justify-between gap-4 px-4 py-3">
                 <div>
                   <span className="font-medium">{m.name}</span>
-                  <span className="ml-2 text-xs text-faint font-mono">{p?.modelOverride || m.apiModel}</span>
+                  <span className="ml-2 text-xs text-faint font-mono">{(p?.models.length === 1 && p.modelOverride) || m.apiModel}</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <span className="text-sm text-muted">{m.provider}</span>
@@ -417,7 +402,7 @@ function ProviderKeyDialog({
           />
         </label>
 
-        <label className="block mt-4">
+        {provider.models.length === 1 && <label className="block mt-4">
           <span className="text-[13px] text-muted">Model ID override (optional)</span>
           <input
             type="text"
@@ -426,7 +411,7 @@ function ProviderKeyDialog({
             placeholder={provider.defaultModel}
             className={`${input} font-mono`}
           />
-        </label>
+        </label>}
 
         <label className="mt-4 flex items-center gap-2 text-sm text-muted cursor-pointer">
           <input

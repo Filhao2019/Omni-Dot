@@ -9,7 +9,7 @@ tags:
   - community/Community_5
 ---
 
-# Status: UI preview
+# Status: UI preview + AI provider connections
 
 ## Connections
 - [[Omni-Dot]] - `contains` [EXTRACTED]

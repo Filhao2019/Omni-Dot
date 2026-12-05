@@ -80,3 +80,22 @@
 - **Self-update can't work on unsigned macOS, .deb or .rpm.** Squirrel.Mac rejects apps without a Developer ID; electron-updater's Deb/Rpm updaters would ask for a root password at quit to install an unsigned package. **Fix:** those installs get manual mode (check + open the release page). **Guard:** `manualHint` cases in `scripts/release.test.cjs`; CI prints `TeamIdentifier=not set` for unsigned macOS builds.
 - **Release file names.** GitHub turns spaces in uploaded names into dots, but `latest.yml` uses dashes, so the default `OmniDot Setup <v>.exe` only matched after a manual rename. **Fix:** `nsis.artifactName` = `${productName}-Setup-${version}.${ext}`. **Guard:** `scripts/release-assets.cjs` checks every feed points at an uploaded file before publishing.
 - **Smoke checks could pass on the wrong app.** A copy left running on port 7457 would answer the next check. **Fix:** `scripts/smoke-packaged.cjs` refuses a busy port and stops the whole process group (the AppImage runtime starts the app as a child).
+
+## 2026-12-05 · PR #6 review (Session 12)
+- **Wrong Claude model IDs.** The catalog showed Claude 5.5 but sent `claude-*-4-5` to the API. **Fix:** `claude-opus-5-5`, `claude-sonnet-5-5`, `claude-haiku-5-5` in `electron/ai-providers.cjs` and `src/data.ts`. **Guard:** change both catalogs together.
+- **Readable keys without a keychain.** With no `safeStorage`, keys were saved as base64. **Fix:** saving refuses. **Guard:** test "credential store refuses to save an API key without OS encryption".
+- **Gemini key in the URL.** `?key=` ends up in proxy and server logs. **Fix:** `x-goog-api-key` header. **Guard:** the provider test asserts the key is not in the URL.
+- **Hangs.** No timeout on key checks or chats, and the Save dialog can't close while saving. **Fix:** 15 s for checks, 2 min for chats (`AbortSignal.timeout`). **Guard:** test "verifyProviderApi times out instead of hanging".
+- **Reply in the wrong thread.** Chat keeps one component across threads, so a late reply landed in the next thread. **Fix:** a reply checks the thread it was sent from.
+- **"Connected" with only a subscription.** A web sign-in can't power chat in OmniDot. **Fix:** the card shows "Web session" and says chat needs an API key.
+
+## 2026-12-05 · v1.1.0 audit (Session 13)
+- **Roblox setup text on fresh installs.** Welcome's goal placeholder read "Help me plan updates for my Roblox game", and sample memories, projects, connections (GitHub `donut-studio`), approvals history and the Cloud computer view described the owner's Donut Clicker game. *Cause:* personal preview data shipped as app data. *Fix:* neutral placeholder; empty memories/projects/history; connections catalog all off. *Guard:* grep `src` for personal names before a release.
+- **Dot look, tone and language were never saved.** Welcome and Settings kept them in screen state. *Fix:* saved preferences; Omni's shape and hue come from them, tone and language go into every system prompt.
+- **One model override replaced all three Claude models.** *Cause:* the override applied to every model of a provider. *Fix:* only for single-model providers; the field is hidden for Anthropic.
+- **Claude replies could come back empty.** `max_tokens: 2048` with always-on thinking on Opus 5.5. *Fix:* 16,000 (billed only when used), clear messages for `max_tokens` and `refusal` stop reasons.
+- **Chat sent the greeting as the first assistant turn**, and a failed send left two user turns in a row (Gemini rejects that). *Fix:* the greeting is not part of history; `trimMessages` drops leading assistant turns and joins same-role turns.
+- **Chat history vanished on navigation, and chat ignored each bot's model.** *Fix:* one saved chat per Dot using its own model.
+- **A damaged `ai-providers.json` was overwritten on the next save.** *Fix:* a copy is kept as `ai-providers.json.damaged`.
+- **Network failures showed "fetch failed".** *Fix:* "Could not reach <provider>" message.
+- *Guards:* `scripts/ai-providers.test.cjs` (history budget, Anthropic request shape, refusal); `scripts/check-specialists.cjs` updated for the per-Dot model.

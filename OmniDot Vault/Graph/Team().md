@@ -22,6 +22,7 @@ tags:
 - [[Page()]] - `calls` [EXTRACTED]
 - [[Section()]] - `calls` [EXTRACTED]
 - [[Team.tsx]] - `contains` [EXTRACTED]
+- [[go()]] - `calls` [EXTRACTED]
 - [[useApp()]] - `calls` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_3

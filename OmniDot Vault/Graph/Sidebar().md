@@ -21,6 +21,7 @@ tags:
 - [[Shell.tsx]] - `contains` [EXTRACTED]
 - [[UserMenu()]] - `calls` [EXTRACTED]
 - [[go()]] - `calls` [EXTRACTED]
+- [[threadsFor()]] - `calls` [EXTRACTED]
 - [[useApp()]] - `calls` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_13

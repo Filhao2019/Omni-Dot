@@ -11,6 +11,8 @@ tags:
 # ref_node_fs
 
 ## Connections
+- [[ai-providers.cjs]] - `imports_from` [EXTRACTED]
+- [[ai-providers.test.cjs]] - `imports_from` [EXTRACTED]
 - [[check-desktop.cjs]] - `imports_from` [EXTRACTED]
 - [[check-specialists.cjs]] - `imports_from` [EXTRACTED]
 - [[release-assets.cjs]] - `imports_from` [EXTRACTED]
