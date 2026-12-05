@@ -3,6 +3,7 @@ const { app, BrowserWindow, shell } = require('electron')
 const path = require('node:path')
 const http = require('node:http')
 const { randomUUID } = require('node:crypto')
+const { setupUpdates } = require('./updater.cjs')
 
 // Local MCP server so any AI (Claude Code, Claude Desktop, Cursor...) can connect to OmniDot. Only this computer can reach it.
 const PORT = 7457
@@ -87,10 +88,11 @@ function createWindow() {
     icon: path.join(__dirname, 'icon.png'),
     backgroundColor: '#F3F4F6',
     autoHideMenuBar: true,
-    webPreferences: { contextIsolation: true, sandbox: true },
+    webPreferences: { contextIsolation: true, sandbox: true, preload: path.join(__dirname, 'preload.cjs') },
   })
   win.loadFile(path.join(__dirname, '..', 'dist', 'index.html'))
   startMcpServer(win)
+  setupUpdates(win)
 
   // External links open in the user's browser; the app window never leaves the app.
   const openOutside = url => { if (/^https?:/.test(url)) shell.openExternal(url) }

@@ -15,6 +15,7 @@ import Approvals from './screens/Approvals'
 import Models from './screens/Models'
 import Settings from './screens/Settings'
 import Welcome from './screens/Welcome'
+import { UpdateBanner } from './Updates'
 
 const SCREENS: Record<string, (p: { route: string[] }) => React.ReactNode> = {
   home: Home, chat: Chat, projects: Projects, team: Team, activity: ActivityScreen, computer: Computer,
@@ -46,10 +47,11 @@ export default function App() {
 
   return (
     <AppCtx.Provider value={state}>
-      {route[0] === 'welcome' ? <>{notice}<Welcome /></> : <>
+      {route[0] === 'welcome' ? <>{notice}<UpdateBanner /><Welcome /></> : <>
         <a href="#main" onClick={e => { e.preventDefault(); document.getElementById('main')?.focus() }} className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:bg-white focus:px-3 focus:py-2 focus:rounded-lg">Skip to content</a>
         <div className="flex h-full flex-col">
           {notice}
+          <UpdateBanner />
           <PausedBanner />
           <div className="flex min-h-0 flex-1">
             <aside className="hidden md:flex w-[284px] shrink-0 border-r border-line"><Sidebar route={route} /></aside>

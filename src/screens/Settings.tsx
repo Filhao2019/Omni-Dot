@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { HUES, type Hue, type Shape } from '../data'
 import { useApp } from '../store'
-import { Dot, Page, Section, Toggle } from '../ui'
+import { Btn, Dot, Page, Section, Toggle } from '../ui'
+import { updates, useUpdates, updateLine, UpdateActions, DownloadProgress } from '../Updates'
 
 const SHAPES: Shape[] = ['orb', 'squircle', 'flower', 'pebble', 'clover', 'capsule']
 const TONES = ['Warm', 'Direct', 'Playful', 'Formal']
@@ -24,6 +25,7 @@ export default function Settings() {
   const [tone, setTone] = useState('Warm')
   const [t, setT] = useState({ proactive: true, quiet: true, voice: false, local: false, retention: true })
   const flip = (k: keyof typeof t) => (v: boolean) => setT(s => ({ ...s, [k]: v }))
+  const u = useUpdates()
 
   return (
     <Page title="Settings" sub="How your Dot looks, talks, and what it’s allowed to do on its own.">
@@ -59,6 +61,31 @@ export default function Settings() {
           <Row label="Helpers at once" hint="Most specialist Dots that can work in parallel"><select className={select} aria-label="Helpers at once" defaultValue="3"><option>1</option><option>2</option><option>3</option><option>5</option></select></Row>
           <Row label="Notify me right away for" hint="Everything else is batched"><select className={select} aria-label="Notify right away"><option>Approvals and failures</option><option>Everything</option><option>Approvals only</option></select></Row>
         </div>
+      </Section>
+
+      <Section title="Updates">
+        {!updates || u?.status === 'unsupported' ? (
+          <p className={`${box} px-5 py-4 text-sm text-muted`}>App updates are available in the installed desktop app.{u && ` This copy is version ${u.current}.`}</p>
+        ) : u && (
+          <div className={box}>
+            <Row label="Installed version"><span className="text-sm font-medium">{u.current}</span></Row>
+            <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 px-5 py-4">
+              <div className="min-w-0 flex-1 basis-56">
+                <p className="font-medium text-[15px]">Check for updates</p>
+                <p className="text-[13px] text-muted" aria-live="polite">{updateLine(u)}</p>
+                {u.status === 'downloading' && <DownloadProgress s={u} />}
+              </div>
+              <div className="flex flex-wrap gap-2">
+                <UpdateActions s={u} />
+                {/* Repeated clicks reuse the running check in the main process. */}
+                <Btn size="sm" variant="outline" aria-disabled={u.status === 'checking'} onClick={() => updates!.check()}>{u.status === 'checking' ? 'Checking…' : 'Check for updates'}</Btn>
+              </div>
+            </div>
+            <Row label="Update automatically" hint="Checks every few hours, downloads new versions in the background and installs them when you close OmniDot. Off: OmniDot still checks when it opens and waits for you.">
+              <Toggle on={u.auto} onChange={v => updates!.setAuto(v)} label="Update automatically" /></Row>
+            {u.error && !u.status.endsWith('-failed') && <p role="alert" className="px-5 py-3 text-sm">{u.error}</p>}
+          </div>
+        )}
       </Section>
 
       <Section title="Privacy and devices">
