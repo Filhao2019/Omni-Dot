@@ -14,13 +14,13 @@ const FLOAT: { shape: Shape; hue: Hue; size: number; pos: string; delay: string 
 const SHAPES: Shape[] = ['orb', 'squircle', 'flower', 'pebble', 'clover', 'capsule']
 
 export default function Welcome() {
-  const { assistantName, setAssistantName, setDraft } = useApp()
+  const { assistantName, setAssistantName, setDraft, completeOnboarding } = useApp()
   const [step, setStep] = useState(0)
   const [shape, setShape] = useState<Shape>('orb')
   const [hue, setHue] = useState<Hue>('cobalt')
   const [goal, setGoal] = useState('')
   const finish = () => {
-    localStorage.setItem('omnidot.onboarded', '1')
+    if (!completeOnboarding()) return
     if (goal.trim()) setDraft(goal.trim())
     go(goal.trim() ? 'chat/omni' : 'home')
   }

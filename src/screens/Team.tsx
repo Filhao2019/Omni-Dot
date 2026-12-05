@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Plus, Pencil, Trash2 } from 'lucide-react'
-import { JOB_SIZES, MODELS, type Shape, type Hue, type JobSize } from '../data'
+import { JOB_SIZES, MODELS, type Agent, type Shape, type Hue, type JobSize } from '../data'
 import { useApp, type NewBot } from '../store'
 import { AgentDot, Btn, Chip, Dot, Empty, Page, Section } from '../ui'
 
@@ -13,8 +13,12 @@ const TEMPLATES: { name: string; role: string; shape: Shape; hue: Hue; desc: str
 
 export default function Team() {
   const { bots, addBot, editBot, removeBot, setBotPaused } = useApp()
-  const [draft, setDraft] = useState<(NewBot & { id?: string }) | null>(null)
+  const [draft, setDraft] = useState<(NewBot & { original?: Agent }) | null>(null)
   const [error, setError] = useState('')
+  const [lastDeletedId, setLastDeletedId] = useState('')
+  useEffect(() => {
+    if (lastDeletedId) document.getElementById('create-bot')?.focus()
+  }, [lastDeletedId])
   const [lead, ...specialists] = bots
   const blank: NewBot = { name: '', job: '', size: 'light' }
 
@@ -55,16 +59,16 @@ export default function Team() {
                 <div className="mt-4 pt-3 border-t border-line flex flex-wrap items-center gap-1">
                   <Btn size="sm" variant="outline" onClick={() => {
                     const size = (Object.keys(JOB_SIZES) as JobSize[]).find(k => a.role === `${JOB_SIZES[k].label} job`) ?? 'light'
-                    setDraft({ id: a.id, name: a.name, job: a.blurb, size, model: a.model })
+                    setDraft({ original: a, name: a.name, job: a.blurb, size, model: a.model })
                   }}><Pencil size={14} /> Edit</Btn>
-                  <Btn size="sm" variant="ghost" onClick={() => {
-                    try { setBotPaused(a.id, s !== 'paused'); setError('') }
+                  <Btn size="sm" variant="ghost" onClick={async () => {
+                    try { await setBotPaused(a.id, s !== 'paused'); setError('') }
                     catch (err) { setError(err instanceof Error ? err.message : 'Could not change the bot status.') }
                   }}>{s === 'paused' ? 'Resume' : 'Pause'}</Btn>
                   <Btn size="sm" variant="ghost" className="ml-auto" onClick={async () => {
                     try {
                       setError('')
-                      if (await removeBot(a.id)) document.getElementById('create-bot')?.focus()
+                      if (await removeBot(a.id)) setLastDeletedId(a.id)
                     } catch (err) { setError(String(err instanceof Error ? err.message : err)) }
                   }}><Trash2 size={14} /> Delete</Btn>
                 </div>
@@ -86,30 +90,36 @@ export default function Team() {
           ))}
         </div>
       </Section>
-      {draft && <BotEditor draft={draft} editing={!!draft.id} onClose={() => setDraft(null)} onSave={b => {
-        if (draft.id) editBot(draft.id, b)
-        else addBot(b)
+      {draft && <BotEditor draft={draft} editing={!!draft.original} onClose={() => setDraft(null)} onSave={async b => {
+        if (draft.original) await editBot(draft.original, b)
+        else await addBot(b)
       }} />}
     </Page>
   )
 }
 
-function BotEditor({ draft, editing, onClose, onSave }: { draft: NewBot; editing: boolean; onClose: () => void; onSave: (b: NewBot) => void }) {
+function BotEditor({ draft, editing, onClose, onSave }: { draft: NewBot; editing: boolean; onClose: () => void; onSave: (b: NewBot) => Promise<void> }) {
   const [b, setB] = useState(draft)
+  const [saving, setSaving] = useState(false)
   const ref = useRef<HTMLDialogElement>(null)
   const [error, setError] = useState('')
   useEffect(() => { ref.current?.showModal() }, [])
   const model = b.model ?? JOB_SIZES[b.size].model
   const input = 'mt-1 w-full h-10 rounded-xl border border-line px-3 outline-none focus:border-cobalt'
   return (
-    <dialog ref={ref} onClose={onClose} aria-labelledby="create-title"
+    <dialog ref={ref} onClose={onClose} onCancel={e => { if (saving) e.preventDefault() }} aria-labelledby="create-title"
       className="m-auto w-[min(520px,calc(100%-32px))] rounded-3xl p-0 backdrop:bg-black/30 backdrop:backdrop-blur-[2px] shadow-2xl">
-      <form className="p-6" onSubmit={e => {
+      <form className="p-6" onSubmit={async e => {
         e.preventDefault()
+        if (saving) return
+        setSaving(true)
         try {
-          onSave({ ...b, name: b.name.trim(), job: b.job.trim(), model })
+          await onSave({ ...b, name: b.name.trim(), job: b.job.trim(), model })
           ref.current?.close()
-        } catch (err) { setError(err instanceof Error ? err.message : 'Could not save this bot.') }
+        } catch (err) {
+          setError(err instanceof Error ? err.message : 'Could not save this bot.')
+          setSaving(false)
+        }
       }}>
         <h2 id="create-title" className="text-lg font-bold">{editing ? 'Edit bot' : 'Create a bot'}</h2>
         <p className="text-sm text-muted">Job size suggests a model. You can choose another below.</p>
@@ -131,12 +141,13 @@ function BotEditor({ draft, editing, onClose, onSave }: { draft: NewBot; editing
         </fieldset>
         <label className="block mt-4"><span className="text-[13px] text-muted">Model</span>
           <select value={model} onChange={e => setB({ ...b, model: e.target.value })} className={`${input} bg-white cursor-pointer`}>
+            {!MODELS.some(m => m.name === model) && <option value={model} disabled>{model} (saved, outside catalog)</option>}
             {MODELS.map(m => <option key={m.id} value={m.name}>{m.name}{m.name === JOB_SIZES[b.size].model ? ' (suggested)' : ''}</option>)}
           </select></label>
         {error && <p role="alert" className="mt-3 text-sm">{error}</p>}
         <div className="mt-6 flex justify-end gap-2">
-          <Btn type="button" variant="ghost" onClick={() => ref.current?.close()}>Cancel</Btn>
-          <Btn type="submit" variant="primary" disabled={!b.name.trim() || !b.job.trim()}>{editing ? 'Save changes' : 'Create bot'}</Btn>
+          <Btn type="button" variant="ghost" disabled={saving} onClick={() => ref.current?.close()}>Cancel</Btn>
+          <Btn type="submit" variant="primary" disabled={saving || !b.name.trim() || !b.job.trim()}>{editing ? 'Save changes' : 'Create bot'}</Btn>
         </div>
       </form>
     </dialog>

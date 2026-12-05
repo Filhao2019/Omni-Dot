@@ -21,12 +21,26 @@ export const JOB_SIZES: Record<JobSize, { label: string; examples: string; model
   heavy: { label: 'Heavy', examples: 'Coding, planning, long multi-step work', model: 'Claude Opus 5.5' },
 }
 
-// A fresh install has only the main assistant, and nothing is running. Bots the user creates are saved locally.
-export const AGENTS: Agent[] = [
-  { id: 'omni', name: 'Omni', role: 'Coordinator', shape: 'orb', hue: 'cobalt', model: localStorage.getItem('omnidot.omniModel') ?? JOB_SIZES.heavy.model, tools: ['Plan', 'Delegate', 'Memory', 'Approvals'], budget: '$4.00 / day', status: 'idle', blurb: 'Your main Dot. Owns goals, splits work, and brings results back to you.' },
-  ...(JSON.parse(localStorage.getItem('omnidot.bots') ?? '[]') as Agent[]),
-]
-export const agent = (id: string) => AGENTS.find(a => a.id === id) ?? AGENTS[0]
+function readProfiles() {
+  const raw = localStorage.getItem('omnidot.bots')
+  try {
+    const profiles: unknown = JSON.parse(raw ?? '[]')
+    const ids = new Set(['omni'])
+    if (!Array.isArray(profiles) || !profiles.every(a => {
+      if (!a || !['id', 'name', 'role', 'model', 'budget', 'blurb'].every(k => typeof a[k] === 'string')
+        || !a.id || ids.has(a.id) || !Object.hasOwn(HUES, a.hue)
+        || !['orb', 'squircle', 'flower', 'pebble', 'clover', 'capsule'].includes(a.shape)
+        || !['working', 'idle', 'paused'].includes(a.status)
+        || !Array.isArray(a.tools) || !a.tools.every((tool: unknown) => typeof tool === 'string')) return false
+      ids.add(a.id)
+      return true
+    })) throw new Error()
+    return { raw, profiles: profiles as Agent[], error: '' }
+  } catch {
+    return { raw, profiles: [], error: 'Saved specialist profiles could not be loaded. Changes are blocked to preserve the original data. Restore a valid copy and reload.' }
+  }
+}
+export const savedProfiles = readProfiles()
 
 export type Thread = { id: string; title: string; agentId: string; group: string; time: string; preview: string; unread?: boolean }
 
@@ -92,6 +106,18 @@ export const MODELS: Model[] = [
   { id: 'deepseek', name: 'DeepSeek (latest)', provider: 'DeepSeek' },
   { id: 'llama', name: 'Llama via Ollama', provider: 'Local' },
 ]
+
+export function savedModel(key: string) {
+  const name = localStorage.getItem(key)
+  return MODELS.find(m => m.name === name)?.name ?? JOB_SIZES.heavy.model
+}
+
+// A fresh install has only the main assistant, and nothing is running. Bots the user creates are saved locally.
+export const AGENTS: Agent[] = [
+  { id: 'omni', name: 'Omni', role: 'Coordinator', shape: 'orb', hue: 'cobalt', model: savedModel('omnidot.omniModel'), tools: ['Plan', 'Delegate', 'Memory', 'Approvals'], budget: '$4.00 / day', status: 'idle', blurb: 'Your main Dot. Owns goals, splits work, and brings results back to you.' },
+  ...savedProfiles.profiles,
+]
+export const agent = (id: string) => AGENTS.find(a => a.id === id) ?? AGENTS[0]
 
 export const PROJECTS = [
   { id: 'donut', name: 'Donut Clicker', hue: 'tangerine' as Hue, files: 42, tasks: 5, artifacts: ['Improvement plan v3.md', 'Mechanics research.md', 'Rebirth patch.diff'], access: ['GitHub: donut-studio/donut-clicker (read)', 'Files: /Roblox/DonutClicker (read)'] },

@@ -2,6 +2,7 @@
 const { app, BrowserWindow, shell } = require('electron')
 const path = require('node:path')
 const http = require('node:http')
+const { randomUUID } = require('node:crypto')
 
 // Local MCP server so any AI (Claude Code, Claude Desktop, Cursor...) can connect to OmniDot. Only this computer can reach it.
 const PORT = 7457
@@ -53,13 +54,20 @@ function startMcpServer(win) {
       if (msg.method === 'tools/list') return reply({ tools: TOOLS })
       if (msg.method === 'tools/call') {
         const { name, arguments: args = {} } = msg.params ?? {}
+        const token = name === 'delete_bot' ? randomUUID() : null
+        const cancel = () => {
+          if (!win.isDestroyed()) win.webContents.executeJavaScript(`window.omnidot?.cancelDeletion(${JSON.stringify(token)})`).catch(() => {})
+        }
+        if (token) res.once('close', cancel)
         try {
           // Errors are caught in the page: Electron hides the message of an error thrown from executeJavaScript.
-          const out = await win.webContents.executeJavaScript(`(async () => { try { return { ok: await window.omnidot.call(${JSON.stringify(name)}, ${JSON.stringify(args)}) } } catch (e) { return { error: String(e.message ?? e) } } })()`)
+          const out = await win.webContents.executeJavaScript(`(async () => { try { return { ok: await window.omnidot.call(${JSON.stringify(name)}, ${JSON.stringify(args)}, ${JSON.stringify(token)}) } } catch (e) { return { error: String(e.message ?? e) } } })()`)
           if (out.error) return reply({ content: [{ type: 'text', text: out.error }], isError: true })
           return reply({ content: [{ type: 'text', text: JSON.stringify(out.ok, null, 2) }] })
         } catch (e) {
           return reply({ content: [{ type: 'text', text: String(e.message ?? e) }], isError: true })
+        } finally {
+          if (token) res.off('close', cancel)
         }
       }
       send(res, 200, { jsonrpc: '2.0', id: msg.id, error: { code: -32601, message: `Unknown method ${msg.method}` } })

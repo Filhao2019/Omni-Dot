@@ -161,9 +161,9 @@ export function DeleteBotDialog({ id }: { id: string }) {
   const ref = useRef<HTMLDialogElement>(null)
   const [error, setError] = useState('')
   useEffect(() => { ref.current?.showModal() }, [])
-  const confirm = () => {
+  const confirm = async () => {
     try {
-      finishDeletion(true)
+      await finishDeletion(true)
       ref.current?.close()
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Could not delete this bot.')

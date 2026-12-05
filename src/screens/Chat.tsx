@@ -98,7 +98,7 @@ function ModelPicker() {
           <li className="px-2.5 py-1.5 text-[12px] text-muted">Chat model preference · UI preview</li>
           {MODELS.map(m => (
             <li key={m.id} role="option" aria-selected={model === m.name}>
-              <button onClick={() => { setModel(m.name); setOpen(false) }}
+              <button onClick={() => { if (setModel(m.name)) setOpen(false) }}
                 className="flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-left text-sm hover:bg-black/5 disabled:text-faint disabled:hover:bg-transparent cursor-pointer disabled:cursor-default">
                 <span><span className="font-medium">{m.name}</span> <span className="text-faint">· {m.provider}</span></span>
                 {model === m.name && <Check size={15} />}

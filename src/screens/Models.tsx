@@ -7,9 +7,9 @@ import { AgentDot, Page, Section } from '../ui'
 export default function Models() {
   const { model, setModel, bots, setBotModel } = useApp()
   const [error, setError] = useState('')
-  const selectModel = (value: string, id?: string) => {
+  const selectModel = async (value: string, id?: string) => {
     try {
-      if (id) setBotModel(id, value)
+      if (id) await setBotModel(id, value)
       else setModel(value)
       setError('')
     } catch (err) { setError(err instanceof Error ? err.message : 'Could not save your model preference.') }
@@ -32,6 +32,7 @@ export default function Models() {
               <AgentDot id={a.id} size={30} blink={false} />
               <div className="flex-1 min-w-0"><p className="font-medium text-sm">{a.name} <span className="text-faint font-normal">· {a.role}</span></p>
                 <select value={a.model} onChange={e => selectModel(e.target.value, a.id)} aria-label={`${a.name} model`} className="mt-0.5 w-full bg-transparent text-[13px] text-muted outline-none cursor-pointer">
+                  {!MODELS.some(m => m.name === a.model) && <option value={a.model} disabled>{a.model} (saved, outside catalog)</option>}
                   {MODELS.map(m => <option key={m.id}>{m.name}</option>)}
                 </select>
               </div>
