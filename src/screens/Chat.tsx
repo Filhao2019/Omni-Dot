@@ -17,11 +17,10 @@ function seed(threadId: string, name: string): Msg[] {
 export default function Chat({ route }: { route: string[] }) {
   const thread = THREADS.find(t => t.id === route[1]) ?? THREADS[0]
   const a = agent(thread.agentId)
-  const { setVoice, assistantName, paused } = useApp()
+  const { setVoice, assistantName, paused, draft, setDraft } = useApp()
   const title = thread.id === 'omni' ? assistantName : thread.title
   const [panel, setPanel] = useState(true)
   const [msgs, setMsgs] = useState<Msg[]>(() => seed(thread.id, assistantName))
-  const [draft, setDraft] = useState('')
   const [typing, setTyping] = useState(false)
   const end = useRef<HTMLDivElement>(null)
 
@@ -37,7 +36,7 @@ export default function Chat({ route }: { route: string[] }) {
     setTyping(true)
     setTimeout(() => {
       setTyping(false)
-      setMsgs(m => [...m, { id: Date.now() + 1, from: 'bot', body: 'Preview mode: no model is connected yet, so this is a placeholder reply. Add a key in Models to talk for real.' }])
+      setMsgs(m => [...m, { id: Date.now() + 1, from: 'bot', body: 'This is a preview reply. Model connections and task execution are planned for a future version.' }])
     }, 1100)
   }
 
@@ -96,13 +95,13 @@ function ModelPicker() {
       </button>
       {open && (
         <ul role="listbox" aria-label="Model" className="absolute right-0 top-10 z-20 w-64 rounded-2xl border border-line bg-white p-1.5 shadow-[0_12px_40px_rgb(0_0_0/.14)]">
-          <li className="px-2.5 py-1.5 text-[12px] text-faint">Auto picks the best connected model per task</li>
+          <li className="px-2.5 py-1.5 text-[12px] text-muted">Chat model preference · UI preview</li>
           {MODELS.map(m => (
             <li key={m.id} role="option" aria-selected={model === m.name}>
-              <button disabled={m.status === 'key'} onClick={() => { setModel(m.name); setOpen(false) }}
+              <button onClick={() => { setModel(m.name); setOpen(false) }}
                 className="flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-left text-sm hover:bg-black/5 disabled:text-faint disabled:hover:bg-transparent cursor-pointer disabled:cursor-default">
                 <span><span className="font-medium">{m.name}</span> <span className="text-faint">· {m.provider}</span></span>
-                {model === m.name ? <Check size={15} /> : m.status === 'key' && <span className="text-[11px]">Add key</span>}
+                {model === m.name && <Check size={15} />}
               </button>
             </li>
           ))}

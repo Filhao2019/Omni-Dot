@@ -2,7 +2,7 @@
 Bring your own AI subscriptions and switch between any LLM on the fly. OmniDot (WIP) blends Grok-inspired features with ChatGPT-style "dots" in one clean, unified workspace.
 
 ## Status: UI preview
-Every screen is built, using preview data from `src/data.ts`. **Nothing connects to a model or a real service yet**: chat replies are a labelled placeholder, and buttons like Connect or Approve only change local state.
+Chat returns a labeled preview reply. Goals entered on Home or Welcome open as editable chat drafts. Model choices and specialist profiles are saved locally. Agent team supports creating, editing, pausing, resuming and deleting specialists. Other screens still contain sample data.
 
 Screens: Welcome, Home, Chat (with model picker, task cards, handoffs, memory notes, voice bar), Projects, Agent team, Activity, Cloud computer (takeover and teach-by-showing), Routines, Memory, Connections, Approvals, Models, Settings, and a Stop-all control. Phones get a bottom tab bar.
 
@@ -18,7 +18,7 @@ While the desktop app is open, it runs an MCP server on this computer at `http:/
 - Claude Code: `claude mcp add --transport http omnidot http://127.0.0.1:7457/mcp`
 - Any MCP client: add a server named `omnidot`, type `http`, with that URL.
 
-Tools: `get_status`, `create_bot` (size `light`/`medium`/`heavy` picks Haiku/Sonnet/Opus), `set_bot_model`, `stop_all`. The same prompt to copy is on the Connections screen.
+Tools include `get_status`, `create_bot` (size `light`/`medium`/`heavy` picks Haiku/Sonnet/Opus), `set_bot_model`, `delete_bot` and `stop_all`. Pass a specialist’s `bot_id` from `get_status` to `delete_bot`. The call waits for confirmation in OmniDot and reports cancellation. Omni is protected. The Connections screen includes the setup prompt.
 
 ## Run it
 ```bash

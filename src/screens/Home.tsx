@@ -10,7 +10,7 @@ function greeting() {
 }
 
 export default function Home() {
-  const { approvals, assistantName, paused } = useApp()
+  const { approvals, assistantName, paused, setDraft } = useApp()
   const [goal, setGoal] = useState('')
   const running = TASKS.filter(t => t.state === 'running')
   const needsInput = TASKS.filter(t => t.state === 'input')
@@ -33,10 +33,10 @@ export default function Home() {
           </div>
         </section>
 
-        <form onSubmit={e => { e.preventDefault(); if (goal.trim()) go('chat/omni') }}
+        <form onSubmit={e => { e.preventDefault(); if (goal.trim()) { setDraft(goal.trim()); go('chat/omni') } }}
           className="mb-12 flex items-center gap-2 rounded-[28px] border border-line bg-white p-2 pl-5 shadow-[0_6px_24px_rgb(0_0_0/.06)] focus-within:border-[#c9ccd3]">
           <input value={goal} onChange={e => setGoal(e.target.value)} aria-label="New goal" placeholder={`Give ${assistantName} a goal, like “plan my exam week”`} className="flex-1 bg-transparent text-[16px] outline-none placeholder:text-faint h-10" />
-          <Btn variant="primary" type="submit" className="size-10 !px-0" aria-label="Start goal"><ArrowUp size={18} /></Btn>
+          <Btn variant="primary" type="submit" className="size-10 !px-0" aria-label="Continue in chat"><ArrowUp size={18} /></Btn>
         </form>
 
         <div className="grid gap-x-10 lg:grid-cols-[1.35fr_1fr]">

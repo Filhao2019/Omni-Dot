@@ -12,6 +12,8 @@ const TOOLS = [
       name: { type: 'string', maxLength: 40 }, job: { type: 'string', maxLength: 200, description: 'What the bot does, in one sentence' },
       size: { type: 'string', enum: ['light', 'medium', 'heavy'] }, model: { type: 'string', description: 'Optional. A model name from get_status' } } } },
   { name: 'set_bot_model', description: 'Change the model a bot uses.', inputSchema: { type: 'object', required: ['bot_id', 'model'], properties: { bot_id: { type: 'string' }, model: { type: 'string' } } } },
+  { name: 'delete_bot', description: 'Request deletion of a specialist by ID. The user confirms in OmniDot. Omni is protected.',
+    inputSchema: { type: 'object', required: ['bot_id'], properties: { bot_id: { type: 'string', minLength: 1, maxLength: 80 } } } },
   { name: 'stop_all', description: 'Stop all work in OmniDot. The user resumes it from the app.', inputSchema: { type: 'object', properties: {} } },
 ]
 const GUIDE = `OmniDot: connect your AI
@@ -34,7 +36,7 @@ function startMcpServer(win) {
   const send = (res, code, body, type = 'application/json') => { res.writeHead(code, { 'Content-Type': type }); res.end(typeof body === 'string' ? body : JSON.stringify(body)) }
   const server = http.createServer((req, res) => {
     // Block web pages from reaching the server (DNS rebinding, cross-site requests).
-    if (![`127.0.0.1:${PORT}`, `localhost:${PORT}`].includes(req.headers.host) || req.headers.origin) return send(res, 403, { error: 'forbidden' })
+    if (![`127.0.0.1:${PORT}`, `localhost:${PORT}`].includes(req.headers.host) || req.headers.origin !== undefined) return send(res, 403, { error: 'forbidden' })
     if (req.method === 'GET' && (req.url === '/' || req.url === '/llms.txt')) return send(res, 200, GUIDE, 'text/plain; charset=utf-8')
     if (req.url !== '/mcp') return send(res, 404, { error: 'not found' })
     if (req.method !== 'POST') return send(res, 405, { error: 'POST only' })
@@ -43,6 +45,7 @@ function startMcpServer(win) {
     req.on('end', async () => {
       let msg
       try { msg = JSON.parse(raw) } catch { return send(res, 400, { jsonrpc: '2.0', id: null, error: { code: -32700, message: 'Parse error' } }) }
+      if (!msg || typeof msg !== 'object' || Array.isArray(msg)) return send(res, 400, { jsonrpc: '2.0', id: null, error: { code: -32600, message: 'Invalid request' } })
       if (msg.id === undefined) return send(res, 202, '')  // notification
       const reply = result => send(res, 200, { jsonrpc: '2.0', id: msg.id, result })
       if (msg.method === 'initialize') return reply({ protocolVersion: msg.params?.protocolVersion ?? '2025-06-18', capabilities: { tools: {} }, serverInfo: { name: 'omnidot', version: app.getVersion() }, instructions: GUIDE })
@@ -52,7 +55,7 @@ function startMcpServer(win) {
         const { name, arguments: args = {} } = msg.params ?? {}
         try {
           // Errors are caught in the page: Electron hides the message of an error thrown from executeJavaScript.
-          const out = await win.webContents.executeJavaScript(`(() => { try { return { ok: window.omnidot.call(${JSON.stringify(name)}, ${JSON.stringify(args)}) } } catch (e) { return { error: String(e.message ?? e) } } })()`)
+          const out = await win.webContents.executeJavaScript(`(async () => { try { return { ok: await window.omnidot.call(${JSON.stringify(name)}, ${JSON.stringify(args)}) } } catch (e) { return { error: String(e.message ?? e) } } })()`)
           if (out.error) return reply({ content: [{ type: 'text', text: out.error }], isError: true })
           return reply({ content: [{ type: 'text', text: JSON.stringify(out.ok, null, 2) }] })
         } catch (e) {

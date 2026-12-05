@@ -155,6 +155,35 @@ export function MobileBar({ route, openMenu }: { route: string[]; openMenu: () =
   )
 }
 
+export function DeleteBotDialog({ id }: { id: string }) {
+  const { bots, finishDeletion } = useApp()
+  const bot = bots.find(a => a.id === id)!
+  const ref = useRef<HTMLDialogElement>(null)
+  const [error, setError] = useState('')
+  useEffect(() => { ref.current?.showModal() }, [])
+  const confirm = () => {
+    try {
+      finishDeletion(true)
+      ref.current?.close()
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Could not delete this bot.')
+    }
+  }
+  return (
+    <dialog ref={ref} onClose={() => finishDeletion(false)} aria-labelledby="delete-title" aria-describedby="delete-detail"
+      className="m-auto w-[min(420px,calc(100%-32px))] rounded-3xl p-6 backdrop:bg-black/30 shadow-2xl">
+      <AgentDot id={id} size={44} blink={false} />
+      <h2 id="delete-title" className="mt-3 text-xl font-bold break-words">Delete {bot.name}?</h2>
+      <p id="delete-detail" className="mt-1 text-sm text-muted">This removes the specialist and its saved settings. This can’t be undone.</p>
+      {error && <p role="alert" className="mt-3 text-sm">{error}</p>}
+      <div className="mt-6 flex justify-end gap-2">
+        <Btn autoFocus onClick={() => ref.current?.close()}>Cancel</Btn>
+        <Btn variant="primary" onClick={confirm}>Delete bot</Btn>
+      </div>
+    </dialog>
+  )
+}
+
 export function StopAllDialog() {
   const { stopAllOpen, setStopAllOpen, setPaused } = useApp()
   const ref = useRef<HTMLDialogElement>(null)

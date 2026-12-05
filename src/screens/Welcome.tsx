@@ -14,12 +14,16 @@ const FLOAT: { shape: Shape; hue: Hue; size: number; pos: string; delay: string 
 const SHAPES: Shape[] = ['orb', 'squircle', 'flower', 'pebble', 'clover', 'capsule']
 
 export default function Welcome() {
-  const { assistantName, setAssistantName } = useApp()
+  const { assistantName, setAssistantName, setDraft } = useApp()
   const [step, setStep] = useState(0)
   const [shape, setShape] = useState<Shape>('orb')
   const [hue, setHue] = useState<Hue>('cobalt')
   const [goal, setGoal] = useState('')
-  const finish = () => { localStorage.setItem('omnidot.onboarded', '1'); go(goal.trim() ? 'chat/omni' : 'home') }
+  const finish = () => {
+    localStorage.setItem('omnidot.onboarded', '1')
+    if (goal.trim()) setDraft(goal.trim())
+    go(goal.trim() ? 'chat/omni' : 'home')
+  }
 
   return (
     <div className="relative min-h-full overflow-hidden bg-[#F8F8F9] flex items-center justify-center px-6 py-16">
@@ -71,7 +75,7 @@ export default function Welcome() {
           <p className="mt-2 text-muted">Give {assistantName} a goal. Connecting apps is optional.</p>
           <textarea value={goal} onChange={e => setGoal(e.target.value)} rows={3} aria-label="First goal" placeholder="Help me plan updates for my Roblox game" className="mt-6 w-full rounded-2xl border border-line bg-white p-4 outline-none focus:border-cobalt resize-none" />
           <div className="mt-3 flex flex-wrap justify-center gap-2">{['Plan my exam week', 'Brief me every morning', 'Watch a price for me'].map(s => <button key={s} onClick={() => setGoal(s)} className="h-8 rounded-full bg-white px-3 text-[13px] border border-line hover:border-[#c9ccd3] cursor-pointer">{s}</button>)}</div>
-          <Btn variant="primary" className="mt-8 w-full h-12" onClick={finish}>{goal.trim() ? `Start with ${assistantName}` : 'Go to home'}</Btn>
+          <Btn variant="primary" className="mt-8 w-full h-12" onClick={finish}>{goal.trim() ? 'Continue in chat' : 'Go to home'}</Btn>
         </>}
       </div>
     </div>
