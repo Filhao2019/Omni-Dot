@@ -1,12 +1,12 @@
 ---
 source_file: "src/screens/Routines.tsx"
 type: "code"
-community: "Community 4"
+community: "Community 3"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_4
+  - community/Community_3
 ---
 
 # Routines.tsx
@@ -32,4 +32,4 @@ tags:
 - [[useApp()]] - `imports` [EXTRACTED]
 - [[when()]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_4
+#graphify/code #graphify/EXTRACTED #community/Community_3

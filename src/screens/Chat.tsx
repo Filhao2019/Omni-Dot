@@ -23,7 +23,7 @@ export default function Chat({ route }: { route: string[] }) {
   const threadRef = useRef(thread.id)
   threadRef.current = thread.id
 
-  useEffect(() => { setMsgs(load(thread.id)); setTyping(false) }, [thread.id])
+  useEffect(() => { setMsgs(load(thread.id)); setTyping(false); setRan({}) }, [thread.id])
   // A scheduled bot wrote to this chat.
   useEffect(() => {
     const f = (e: Event) => { if ((e as CustomEvent).detail === threadRef.current) setMsgs(load(threadRef.current)) }
@@ -39,14 +39,15 @@ export default function Chat({ route }: { route: string[] }) {
     else add(load(threadId))
   }
 
-  const send = async () => {
-    const text = draft.trim()
+  // `input` is a command's output going back to the bot; otherwise the draft is sent.
+  const send = async (input?: string) => {
+    const text = (input ?? draft).trim()
     if (!text || typing) return
     const sentIn = thread.id
     const history = toParams([...msgs, { id: 0, from: 'me', text }]
       .filter((m): m is Msg & SavedMsg => m.from !== 'system' && Boolean(m.text)))
     append(sentIn, { from: 'me', text })
-    setDraft('')
+    if (input === undefined) setDraft('')
     if (paused) return append(sentIn, { from: 'system', body: 'Work is stopped. Resume to get a reply.' })
 
     if (!ai.state.desktop) {
@@ -93,6 +94,42 @@ export default function Chat({ route }: { route: string[] }) {
     }
   }
 
+  // Runs a command from a bot's ```run block after the user pressed Run, then hands the output back to the bot.
+  const [ran, setRan] = useState<Partial<Record<string, 'running' | 'done'>>>({})
+  const run = async (key: string, command: string) => {
+    if (paused) return append(thread.id, { from: 'system', body: 'Work is stopped. Resume to run commands.' })
+    setRan(r => ({ ...r, [key]: 'running' }))
+    try {
+      const res = await ai.runCommand(command)
+      setRan(r => ({ ...r, [key]: 'done' }))
+      if (res.stopped) return append(thread.id, { from: 'system', body: 'Command stopped.' })
+      const status = res.timedOut ? 'Stopped after 2 minutes' : `Exit code ${res.code ?? 'none'}`
+      await send(`Command output:\n\`\`\`\n$ ${command}\n${res.output || '(no output)'}\n\`\`\`\n${status}`)
+    } catch (err) {
+      setRan(r => ({ ...r, [key]: undefined }))
+      append(thread.id, { from: 'system', body: formatIpcError(err, 'The command could not run.') })
+    }
+  }
+  const botBody = (m: Msg) => {
+    if (m.body || !m.text || !ai.state.desktop) return m.body ?? m.text
+    const parts = m.text.split(/```run[^\S\n]*\n([\s\S]*?)\n?```/)
+    if (parts.length === 1) return m.text
+    return parts.map((p, i) => {
+      if (i % 2 === 0) return p.trim() && <span key={i}>{p.trim()}</span>
+      const key = `${m.id}:${i}`
+      // Saved chats keep the output message, so a reload still shows the command as run.
+      const state = ran[key] ?? (msgs.slice(msgs.indexOf(m) + 1).some(n => n.from === 'me' && n.text?.startsWith(`Command output:\n\`\`\`\n$ ${p}\n`)) ? 'done' : undefined)
+      return (
+        <div key={i} className="my-2 rounded-2xl border border-line bg-white p-3 space-y-2">
+          <pre className="font-mono text-[13px] whitespace-pre-wrap break-all">{p}</pre>
+          <Btn size="sm" variant={state ? 'outline' : 'primary'} disabled={Boolean(state) || typing} onClick={() => { void run(key, p) }}>
+            {state === 'running' ? 'Running…' : state === 'done' ? 'Ran' : 'Run'}
+          </Btn>
+        </div>
+      )
+    })
+  }
+
   const clear = () => { setMsgs([]); localStorage.removeItem(chatKey(thread.id)) }
   const intro = a.id === 'omni'
     ? `Hi, I’m ${title}. Tell me a goal, or create bots in Team and pick a model for each one.`
@@ -122,7 +159,7 @@ export default function Chat({ route }: { route: string[] }) {
                 ? <div key={m.id} className="flex justify-end"><div className="max-w-[85%] rounded-[22px] bg-black px-4 py-2.5 text-white text-[15px] leading-relaxed whitespace-pre-wrap">{m.body ?? m.text}</div></div>
                 : (
                   <div key={m.id} className="flex flex-col items-start">
-                    <div className="max-w-[88%] rounded-[22px] bg-bubble px-4 py-2.5 text-[15px] leading-relaxed whitespace-pre-wrap">{m.body ?? m.text}</div>
+                    <div className="max-w-[88%] rounded-[22px] bg-bubble px-4 py-2.5 text-[15px] leading-relaxed whitespace-pre-wrap">{botBody(m)}</div>
                     {m.meta && <span className="mt-1 px-2 text-[11px] text-faint">{m.meta}</span>}
                   </div>
                 ))}

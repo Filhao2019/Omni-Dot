@@ -1,17 +1,17 @@
 ---
-source_file: "scripts/release.test.cjs"
+source_file: ".github/workflows/release.yml"
 type: "code"
-community: "Community 15"
-location: "L6"
+community: "Community 20"
+location: "L120"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_15
+  - community/Community_20
 ---
 
 # path
 
 ## Connections
-- [[release.test.cjs]] - `contains` [EXTRACTED]
+- [[with]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_15
+#graphify/code #graphify/EXTRACTED #community/Community_20

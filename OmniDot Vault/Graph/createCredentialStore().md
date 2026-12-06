@@ -1,12 +1,12 @@
 ---
 source_file: "electron/ai-providers.cjs"
 type: "code"
-community: "Community 14"
+community: "Community 10"
 location: "L180"
 tags:
   - graphify/code
   - graphify/INFERRED
-  - community/Community_14
+  - community/Community_10
 ---
 
 # createCredentialStore()
@@ -28,4 +28,4 @@ tags:
 - [[updateEntry()]] - `contains` [EXTRACTED]
 - [[writeRaw()]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/INFERRED #community/Community_14
+#graphify/code #graphify/INFERRED #community/Community_10

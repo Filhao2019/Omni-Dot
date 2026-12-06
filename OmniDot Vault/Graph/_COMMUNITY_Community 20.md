@@ -13,7 +13,7 @@ members: 8
 - [[merge-multiple]] - code - .github/workflows/release.yml
 - [[name_5]] - code - .github/workflows/release.yml
 - [[node-version]] - code - .github/workflows/release.yml
-- [[path_8]] - code - .github/workflows/release.yml
+- [[path_6]] - code - .github/workflows/release.yml
 - [[retention-days]] - code - .github/workflows/release.yml
 - [[with]] - code - .github/workflows/release.yml
 

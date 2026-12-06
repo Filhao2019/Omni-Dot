@@ -1,12 +1,12 @@
 ---
 source_file: "scripts/check-desktop.cjs"
 type: "code"
-community: "Community 15"
+community: "Community 16"
 location: "L2"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_15
+  - community/Community_16
 ---
 
 # assert
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[check-desktop.cjs]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_15
+#graphify/code #graphify/EXTRACTED #community/Community_16

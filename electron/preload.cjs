@@ -23,6 +23,7 @@ contextBridge.exposeInMainWorld('omnidotAI', {
   openSubscription: payload => ipcRenderer.invoke('ai:openSubscription', payload),
   disconnectSubscription: payload => ipcRenderer.invoke('ai:disconnectSubscription', payload),
   chat: payload => ipcRenderer.invoke('ai:chat', payload),
+  runCommand: payload => ipcRenderer.invoke('ai:runCommand', payload),
   abortAll: () => ipcRenderer.invoke('ai:abortAll'),
   onChange: cb => {
     const h = (_e, s) => cb(s)

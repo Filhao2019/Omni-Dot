@@ -2,7 +2,7 @@
 source_file: "src/ai.ts"
 type: "code"
 community: "Community 4"
-location: "L122"
+location: "L123"
 tags:
   - graphify/code
   - graphify/EXTRACTED

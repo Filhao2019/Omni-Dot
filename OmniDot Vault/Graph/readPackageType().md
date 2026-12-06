@@ -1,12 +1,12 @@
 ---
 source_file: "electron/updater.cjs"
 type: "code"
-community: "Community 15"
+community: "Community 13"
 location: "L32"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_15
+  - community/Community_13
 ---
 
 # readPackageType()
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[updater.cjs]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_15
+#graphify/code #graphify/EXTRACTED #community/Community_13

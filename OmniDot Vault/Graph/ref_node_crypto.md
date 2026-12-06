@@ -1,11 +1,11 @@
 ---
 source_file: ""
 type: "concept"
-community: "Community 15"
+community: "Community 17"
 tags:
   - graphify/concept
   - graphify/EXTRACTED
-  - community/Community_15
+  - community/Community_17
 ---
 
 # ref_node_crypto
@@ -13,4 +13,4 @@ tags:
 ## Connections
 - [[main.cjs]] - `imports_from` [EXTRACTED]
 
-#graphify/concept #graphify/EXTRACTED #community/Community_15
+#graphify/concept #graphify/EXTRACTED #community/Community_17

@@ -58,6 +58,7 @@ tags:
 - [[savedPref()]] - `imports` [EXTRACTED]
 - [[savedProfiles]] - `imports` [EXTRACTED]
 - [[systemPromptFor()]] - `contains` [EXTRACTED]
+- [[terminalPrompt()]] - `contains` [EXTRACTED]
 - [[toParams()]] - `contains` [EXTRACTED]
 - [[today()]] - `contains` [EXTRACTED]
 - [[useAiProviders()]] - `imports` [EXTRACTED]

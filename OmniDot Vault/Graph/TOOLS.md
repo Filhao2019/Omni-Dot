@@ -1,12 +1,12 @@
 ---
 source_file: "electron/main.cjs"
 type: "code"
-community: "Community 15"
+community: "Community 17"
 location: "L11"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_15
+  - community/Community_17
 ---
 
 # TOOLS
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[main.cjs]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_15
+#graphify/code #graphify/EXTRACTED #community/Community_17
