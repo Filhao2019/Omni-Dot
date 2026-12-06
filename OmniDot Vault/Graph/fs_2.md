@@ -1,8 +1,8 @@
 ---
-source_file: "scripts/release-assets.cjs"
+source_file: "electron/updater.cjs"
 type: "code"
 community: "Community 15"
-location: "L3"
+location: "L7"
 tags:
   - graphify/code
   - graphify/EXTRACTED
@@ -12,6 +12,6 @@ tags:
 # fs
 
 ## Connections
-- [[release-assets.cjs]] - `contains` [EXTRACTED]
+- [[updater.cjs]] - `contains` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_15

@@ -1,11 +1,11 @@
 ---
 type: community
-members: 74
+members: 80
 ---
 
 # Community 4
 
-**Members:** 74 nodes
+**Members:** 80 nodes
 
 ## Members
 - [[AGENTS]] - code - src/data.ts
@@ -30,6 +30,7 @@ members: 74
 - [[Goal]] - code - src/data.ts
 - [[JOB_SIZES]] - code - src/data.ts
 - [[JobSize]] - code - src/data.ts
+- [[LANGUAGES]] - code - src/store.ts
 - [[MEMORIES]] - code - src/data.ts
 - [[MODELS]] - code - src/data.ts
 - [[Memory]] - code - src/data.ts
@@ -44,23 +45,27 @@ members: 74
 - [[ProviderModelInfo]] - code - src/ai.ts
 - [[ProviderPublicState]] - code - src/ai.ts
 - [[Routine]] - code - src/data.ts
+- [[Routines()]] - code - src/screens/Routines.tsx
+- [[Routines.tsx]] - code - src/screens/Routines.tsx
 - [[SHAPES]] - code - src/data.ts
 - [[STATE_LABEL]] - code - src/data.ts
 - [[SavedMsg]] - code - src/store.ts
+- [[TONES]] - code - src/store.ts
 - [[Task]] - code - src/data.ts
 - [[Thread]] - code - src/data.ts
 - [[Usage]] - code - src/store.ts
 - [[ai.ts]] - code - src/ai.ts
 - [[appendChat()]] - code - src/store.ts
-- [[canChat()]] - code - src/ai.ts
 - [[chatKey()]] - code - src/store.ts
 - [[data.ts]] - code - src/data.ts
+- [[dateOf()]] - code - src/screens/Routines.tsx
 - [[fallbackProvider()]] - code - src/ai.ts
 - [[formatIpcError()]] - code - src/ai.ts
 - [[isDesktopAiAvailable]] - code - src/ai.ts
 - [[isModelReadyForChat()]] - code - src/ai.ts
 - [[load()]] - code - src/screens/Chat.tsx
 - [[nextRun()]] - code - src/data.ts
+- [[pad()]] - code - src/screens/Routines.tsx
 - [[providerForModel()]] - code - src/ai.ts
 - [[readChat()]] - code - src/store.ts
 - [[readProfiles()]] - code - src/data.ts
@@ -75,6 +80,7 @@ members: 74
 - [[systemPromptFor()]] - code - src/store.ts
 - [[terminalPrompt()]] - code - src/store.ts
 - [[threadsFor()]] - code - src/data.ts
+- [[timeOf()]] - code - src/screens/Routines.tsx
 - [[toParams()]] - code - src/store.ts
 - [[today()]] - code - src/store.ts
 - [[useAiProviders()]] - code - src/ai.ts
@@ -91,7 +97,7 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 98 edges to [[_COMMUNITY_Community 3]]
+- 108 edges to [[_COMMUNITY_Community 3]]
 - 7 edges to [[_COMMUNITY_Community 11]]
 
 ## Top bridge nodes

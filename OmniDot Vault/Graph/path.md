@@ -1,17 +1,17 @@
 ---
-source_file: "electron/updater.cjs"
+source_file: "electron/ai-providers.cjs"
 type: "code"
-community: "Community 13"
-location: "L8"
+community: "Community 14"
+location: "L24"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_13
+  - community/Community_14
 ---
 
 # path
 
 ## Connections
-- [[updater.cjs]] - `contains` [EXTRACTED]
+- [[ai-providers.cjs]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_13
+#graphify/code #graphify/EXTRACTED #community/Community_14

@@ -1,8 +1,8 @@
 ---
-source_file: "scripts/release.test.cjs"
+source_file: "scripts/check-desktop.cjs"
 type: "code"
 community: "Community 15"
-location: "L4"
+location: "L3"
 tags:
   - graphify/code
   - graphify/EXTRACTED
@@ -12,6 +12,6 @@ tags:
 # fs
 
 ## Connections
-- [[release.test.cjs]] - `contains` [EXTRACTED]
+- [[check-desktop.cjs]] - `contains` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_15

@@ -108,3 +108,6 @@
 ## 2026-12-05 · Settings did not save (Session 15)
 - **Most Settings went back to their defaults after a restart.** *Cause:* the five toggles (Suggest next steps, Quiet hours, Voice, Use this computer, Delete browser data) lived in a `useState` of the Settings screen, and four dropdowns were uncontrolled (`defaultValue` or none), so nothing was written. Only name, look, tone and language were real preferences. *Fix:* `SavedToggle`/`SavedSelect` write `omnidot.setting.<key>` and read it back with `savedPref`. *Guard:* browser check flipped every row, reloaded, all kept.
 - **Routines were preview data.** "New routine" did nothing and routines lived in a screen `useState`. *Fix:* saved routines with a runner (see [[Architecture]]).
+
+## 2026-12-06 · Bot settings opened the main Dot (Session 17)
+- **The settings button in a specialist's chat (e.g. ExamBot) opened the main Dot's settings.** *Cause:* the Details panel button called `go('settings')` without the bot id, and Settings always edits `bots[0]`. *Fix:* specialists go to `#/team/<id>`, which opens that bot's Edit bot dialog; the main Dot still goes to Settings. *Guard:* browser check (seeded bot → chat → Dot settings → Edit bot shows that bot). No UI test framework yet.

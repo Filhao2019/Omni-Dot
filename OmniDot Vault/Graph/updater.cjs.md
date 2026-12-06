@@ -1,12 +1,12 @@
 ---
 source_file: "electron/updater.cjs"
 type: "code"
-community: "Community 13"
+community: "Community 15"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_13
+  - community/Community_15
 ---
 
 # updater.cjs
@@ -14,11 +14,11 @@ tags:
 ## Connections
 - [[electron]] - `imports_from` [EXTRACTED]
 - [[explain()]] - `contains` [EXTRACTED]
-- [[fs]] - `contains` [EXTRACTED]
+- [[fs_2]] - `contains` [EXTRACTED]
 - [[macHasDeveloperId()]] - `contains` [EXTRACTED]
 - [[main.cjs]] - `imports_from` [EXTRACTED]
 - [[manualHint()]] - `indirect_call` [INFERRED]
-- [[path]] - `contains` [EXTRACTED]
+- [[path_3]] - `contains` [EXTRACTED]
 - [[prefsFile()]] - `contains` [EXTRACTED]
 - [[readAuto()]] - `contains` [EXTRACTED]
 - [[readPackageType()]] - `contains` [EXTRACTED]
@@ -30,4 +30,4 @@ tags:
 - [[{ app, ipcMain, shell }]] - `contains` [EXTRACTED]
 - [[{ spawnSync }]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_13
+#graphify/code #graphify/EXTRACTED #community/Community_15

@@ -28,6 +28,7 @@ One app that joins the ideas behind **Grok Bot** (a team of specialist bots) and
 - [[2026-12-05 Session 14]] — v1.1.5: chat on a Claude or ChatGPT plan through Claude Code / Codex (idea from FolioNotebook).
 - [[2026-12-05 Session 15]] — v1.2.0: Settings now save; schedule a bot by date, hour and minute, once or weekly.
 - [[2026-12-06 Session 16]] — v1.3.0: bots can run terminal commands: they suggest one, you press Run, the output goes back to them.
+- [[2026-12-06 Session 17]] — v1.3.1: a bot's settings button opened the main Dot's settings; it now opens that bot's Edit bot dialog.
 
 ## Links
 - Repo: https://github.com/Filhao2019/Omni-Dot

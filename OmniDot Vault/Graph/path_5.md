@@ -1,17 +1,17 @@
 ---
-source_file: "electron/main.cjs"
+source_file: "scripts/release-assets.cjs"
 type: "code"
-community: "Community 17"
-location: "L3"
+community: "Community 15"
+location: "L4"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_17
+  - community/Community_15
 ---
 
 # path
 
 ## Connections
-- [[main.cjs]] - `contains` [EXTRACTED]
+- [[release-assets.cjs]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_17
+#graphify/code #graphify/EXTRACTED #community/Community_15

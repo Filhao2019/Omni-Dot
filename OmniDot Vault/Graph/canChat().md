@@ -1,12 +1,12 @@
 ---
 source_file: "src/ai.ts"
 type: "code"
-community: "Community 4"
+community: "Community 3"
 location: "L123"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_4
+  - community/Community_3
 ---
 
 # canChat()
@@ -21,4 +21,4 @@ tags:
 - [[ai.ts]] - `contains` [EXTRACTED]
 - [[isModelReadyForChat()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_4
+#graphify/code #graphify/EXTRACTED #community/Community_3

@@ -11,7 +11,7 @@ Source: research doc in project root. ✅ = UI built. Fresh installs start empty
 | First goal (§6.1–6.2) | Dots | Welcome, Home, Chat | Editable draft carried into chat. Send produces a preview reply. |
 | Multiple specialists + coordinator | Grok Bot | Agent team | ✅ UI. Fresh install: Omni only, idle |
 | Create bot, model picked by job size (light = Haiku, medium = Sonnet, heavy = Opus), override | OmniDot | Agent team, Models | ✅ saved locally (`omnidot.bots`) |
-| Manage specialist profiles and pause state (§6.2–6.3, §9) | Both | Agent team | Create, edit, pause, resume and confirmed deletion persist locally. Conflicting edits retain the saved profile. Canceling in the app or disconnecting a desktop deletion client keeps the bot while confirmation is pending. |
+| Manage specialist profiles and pause state (§6.2–6.3, §9) | Both | Agent team, Chat | The settings button in a bot's chat opens its Edit bot dialog (`#/team/<id>`, Session 17, v1.3.1). Create, edit, pause, resume and confirmed deletion persist locally. Conflicting edits retain the saved profile. Canceling in the app or disconnecting a desktop deletion client keeps the bot while confirmation is pending. |
 | Connect your AI: local MCP server, copy-paste prompt | OmniDot | Connections, README | ✅ desktop app only |
 | Bot collaboration / handoffs with scoped context | Grok Bot | Chat, Agent team | ✅ UI |
 | Team Bots, shared workspace, private boundary | Grok Bot | Planned | Shared workspaces require membership and access controls. |
