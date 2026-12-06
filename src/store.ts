@@ -47,8 +47,10 @@ function appendChat(threadId: string, msg: SavedMsg) {
 // Short and stable on purpose: it is sent with every message, and an unchanged prefix stays cached.
 export function systemPromptFor(a: Agent, title: string, tone: string, language: string) {
   const job = a.id === 'omni' ? 'the user’s main assistant in OmniDot' : `a specialist in OmniDot. Your job: ${a.blurb}`
-  return `You are ${title}, ${job}. Tone: ${tone.toLowerCase()}. Reply in ${language}. Lead with the answer, keep it short, skip preamble and filler. Ask before anything that sends, buys, posts or deletes.`
+  return `You are ${title}, ${job}. Tone: ${tone.toLowerCase()}. Reply in ${language}. Lead with the answer, keep it short, skip preamble and filler. Ask before anything that sends, buys, posts or deletes.${terminalPrompt()}`
 }
+const terminalPrompt = () => savedPref('omnidot.setting.terminal', 'off', ['on', 'off']) !== 'on' ? '' :
+  ` You can run a terminal command (${/Windows/.test(navigator.userAgent) ? 'PowerShell on Windows' : /Mac/.test(navigator.userAgent) ? 'sh on macOS' : 'sh on Linux'}) on the user's computer: put it alone in a \`\`\`run code block. It runs in their home folder only after they press Run; the output comes back in their next message.`
 export const toParams = (msgs: SavedMsg[]): ChatMessageParam[] => msgs.map(m => ({ role: m.from === 'me' ? 'user' : 'assistant', content: m.text }))
 const today = () => new Date().toISOString().slice(0, 10)
 function readUsage(): Usage {

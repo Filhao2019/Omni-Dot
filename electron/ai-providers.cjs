@@ -538,6 +538,33 @@ function runCli(bin, args, { input = '', signal, cwd } = {}) {
   })
 }
 
+// A command the user approved in chat (Run button). Home folder, PowerShell on Windows, sh elsewhere; long output keeps its start and end.
+const RUN_TIMEOUT_MS = 120_000
+const RUN_OUTPUT_MAX = 8000
+function runShell(command, { signal, cwd = os.homedir() } = {}) {
+  const [bin, args] = process.platform === 'win32'
+    ? ['powershell.exe', ['-NoProfile', '-NonInteractive', '-Command', command]]
+    : ['/bin/sh', ['-c', command]]
+  return new Promise(resolve => {
+    let out = '', done = false
+    const finish = (code, extra = '') => {
+      if (done) return
+      done = true
+      out += extra
+      const output = out.length > RUN_OUTPUT_MAX ? `${out.slice(0, RUN_OUTPUT_MAX / 2)}\n… output cut …\n${out.slice(-RUN_OUTPUT_MAX / 2)}` : out
+      resolve({ code, output: output.trim(), stopped: Boolean(signal?.aborted) })
+    }
+    let proc
+    try { proc = spawn(bin, args, { cwd, signal, env: CLI_ENV, windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'] }) }
+    catch (e) { return finish(null, String(e?.message || e)) }
+    const add = c => { out += c; if (out.length > 4_000_000) proc.kill() }
+    proc.stdout.on('data', add)
+    proc.stderr.on('data', add)
+    proc.on('error', e => { if (e?.name !== 'AbortError') finish(null, `\n${e.message}`) })
+    proc.on('close', code => finish(code))
+  })
+}
+
 const cliMissing = provider => new Error(`${provider.cli.name} is not installed on this computer. Install it from ${provider.cli.installUrl}, sign in, then try again.`)
 
 async function cliSignedIn(provider, run = runCli) {
@@ -892,6 +919,20 @@ function setupAiProviders(win) {
     }
   })
 
+  // Stop all kills a running command through the same inflight set as chats.
+  handle('runCommand', async payload => {
+    const command = typeof payload?.command === 'string' ? payload.command.trim() : ''
+    if (!command || command.length > 4000) throw new Error('The command is empty or too long.')
+    const controller = new AbortController()
+    inflight.add(controller)
+    try {
+      const res = await runShell(command, { signal: AbortSignal.any([controller.signal, AbortSignal.timeout(RUN_TIMEOUT_MS)]) })
+      return { ...res, stopped: controller.signal.aborted, timedOut: res.stopped && !controller.signal.aborted }
+    } finally {
+      inflight.delete(controller)
+    }
+  })
+
   handle('abortAll', () => {
     for (const c of inflight) {
       try { c.abort() } catch {}
@@ -924,5 +965,6 @@ module.exports = {
   callProviderCli,
   cliSignedIn,
   verifyProviderApi,
+  runShell,
   setupAiProviders,
 }

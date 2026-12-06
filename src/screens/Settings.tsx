@@ -103,6 +103,7 @@ export default function Settings() {
         <div className={box}>
           <Row label="Voice conversations" hint="Shows a notice whenever audio is being transcribed"><SavedToggle k="voice" fallback={false} label="Voice conversations" /></Row>
           <Row label="Use this computer" hint="Off by default. You pick folders and apps first"><SavedToggle k="local" fallback={false} label="Use this computer" /></Row>
+          <Row label="Terminal commands" hint="Desktop app. Bots can suggest commands; each one runs only after you press Run"><SavedToggle k="terminal" fallback={false} label="Terminal commands" /></Row>
           <Row label="Delete cloud browser data after each session"><SavedToggle k="retention" fallback label="Delete browser data" /></Row>
         </div>
       </Section>

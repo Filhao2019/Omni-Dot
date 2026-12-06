@@ -1,12 +1,12 @@
 ---
 source_file: "electron/ai-providers.cjs"
 type: "code"
-community: "Community 14"
+community: "Community 10"
 location: "L216"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_14
+  - community/Community_10
 ---
 
 # getEntry()
@@ -17,4 +17,4 @@ tags:
 - [[readRaw()]] - `calls` [EXTRACTED]
 - [[saveApiKey()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_14
+#graphify/code #graphify/EXTRACTED #community/Community_10

@@ -2,7 +2,7 @@
 source_file: "src/store.ts"
 type: "code"
 community: "Community 4"
-location: "L54"
+location: "L56"
 tags:
   - graphify/code
   - graphify/EXTRACTED

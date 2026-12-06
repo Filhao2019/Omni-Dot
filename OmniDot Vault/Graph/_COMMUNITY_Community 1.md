@@ -66,13 +66,15 @@ SORT file.name ASC
 
 ## Connections to other communities
 - 5 edges to [[_COMMUNITY_Community 3]]
-- 4 edges to [[_COMMUNITY_Community 15]]
+- 2 edges to [[_COMMUNITY_Community 13]]
 - 1 edge to [[_COMMUNITY_Community 14]]
+- 1 edge to [[_COMMUNITY_Community 15]]
 - 1 edge to [[_COMMUNITY_Community 2]]
+- 1 edge to [[_COMMUNITY_Community 17]]
 
 ## Top bridge nodes
 - [[package.json]] - degree 26, connects to 3 communities
-- [[electron]] - degree 6, connects to 2 communities
+- [[electron]] - degree 6, connects to 3 communities
 - [[electron-updater]] - degree 3, connects to 1 community
 - [[react-dom]] - degree 3, connects to 1 community
 - [[lucide-react@1.87.0]] - degree 2, connects to 1 community

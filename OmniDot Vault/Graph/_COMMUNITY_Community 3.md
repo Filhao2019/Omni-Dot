@@ -1,11 +1,11 @@
 ---
 type: community
-members: 76
+members: 81
 ---
 
 # Community 3
 
-**Members:** 76 nodes
+**Members:** 81 nodes
 
 ## Members
 - [[Activity()]] - code - src/screens/Activity.tsx
@@ -33,7 +33,6 @@ members: 76
 - [[Empty()]] - code - src/ui.tsx
 - [[FILTERS]] - code - src/screens/Activity.tsx
 - [[FLOAT]] - code - src/screens/Welcome.tsx
-- [[GOALS]] - code - src/data.ts
 - [[HUES]] - code - src/data.ts
 - [[Home()]] - code - src/screens/Home.tsx
 - [[Home.tsx]] - code - src/screens/Home.tsx
@@ -55,11 +54,14 @@ members: 76
 - [[Projects.tsx]] - code - src/screens/Projects.tsx
 - [[ProviderKeyDialog()]] - code - src/screens/Models.tsx
 - [[RULES]] - code - src/screens/Approvals.tsx
+- [[Routines()]] - code - src/screens/Routines.tsx
+- [[Routines.tsx]] - code - src/screens/Routines.tsx
 - [[SCOPES]] - code - src/screens/Memory.tsx
 - [[SCREENS]] - code - src/App.tsx
 - [[STATE_STYLE]] - code - src/ui.tsx
 - [[STEPS_2]] - code - src/screens/Computer.tsx
 - [[Section()]] - code - src/ui.tsx
+- [[Shape]] - code - src/data.ts
 - [[Shell.tsx]] - code - src/Shell.tsx
 - [[Sidebar()]] - code - src/Shell.tsx
 - [[StateBadge()]] - code - src/ui.tsx
@@ -75,12 +77,15 @@ members: 76
 - [[Welcome()]] - code - src/screens/Welcome.tsx
 - [[Welcome.tsx]] - code - src/screens/Welcome.tsx
 - [[agent()]] - code - src/data.ts
+- [[dateOf()]] - code - src/screens/Routines.tsx
 - [[go()]] - code - src/store.ts
 - [[greeting()]] - code - src/screens/Home.tsx
 - [[lucide-react]] - concept - package.json
 - [[main.tsx]] - code - src/main.tsx
+- [[pad()]] - code - src/screens/Routines.tsx
 - [[react]] - concept - package.json
 - [[src_index]] - concept
+- [[timeOf()]] - code - src/screens/Routines.tsx
 - [[ui.tsx]] - code - src/ui.tsx
 - [[useApp()]] - code - src/store.ts
 - [[useRoute()]] - code - src/store.ts
@@ -93,7 +98,7 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 109 edges to [[_COMMUNITY_Community 4]]
+- 98 edges to [[_COMMUNITY_Community 4]]
 - 28 edges to [[_COMMUNITY_Community 11]]
 - 5 edges to [[_COMMUNITY_Community 1]]
 - 1 edge to [[_COMMUNITY_Community 5]]

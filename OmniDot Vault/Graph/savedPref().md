@@ -16,6 +16,7 @@ tags:
 - [[data.ts]] - `contains` [EXTRACTED]
 - [[savedModel()]] - `calls` [EXTRACTED]
 - [[store.ts]] - `imports` [EXTRACTED]
+- [[terminalPrompt()]] - `calls` [EXTRACTED]
 - [[useAppState()]] - `calls` [EXTRACTED]
 - [[useSetting()]] - `calls` [EXTRACTED]
 

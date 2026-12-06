@@ -16,6 +16,7 @@ const {
   callProviderCli,
   cliSignedIn,
   verifyProviderApi,
+  runShell,
 } = require('../electron/ai-providers.cjs')
 
 test('provider catalog includes expected providers and excludes Mistral', () => {
@@ -259,4 +260,17 @@ test('plan chat runs Claude Code and Codex with no tools, parses replies, and ex
   assert.equal(await cliSignedIn(anthropic, fake('{"loggedIn":false}')), false)
   assert.equal(await cliSignedIn(openai, async () => ({ code: 0, out: '', err: 'Logged in using ChatGPT' })), true)
   assert.equal(await cliSignedIn(openai, async () => ({ code: 1, out: '', err: 'Not logged in' })), false)
+})
+
+test('runShell returns output and exit code, and stops on abort', async () => {
+  const ok = await runShell('echo hello')
+  assert.equal(ok.code, 0)
+  assert.match(ok.output, /hello/)
+  assert.equal(ok.stopped, false)
+  const fail = await runShell('exit 3')
+  assert.equal(fail.code, 3)
+  const c = new AbortController()
+  const slow = runShell(process.platform === 'win32' ? 'Start-Sleep 30' : 'sleep 30', { signal: c.signal })
+  setTimeout(() => c.abort(), 300)
+  assert.equal((await slow).stopped, true)
 })

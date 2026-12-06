@@ -2,7 +2,7 @@
 source_file: "electron/ai-providers.cjs"
 type: "code"
 community: "Community 14"
-location: "L745"
+location: "L772"
 tags:
   - graphify/code
   - graphify/EXTRACTED

@@ -83,6 +83,7 @@ type DesktopAiApi = {
     systemPrompt?: string
     messages: ChatMessageParam[]
   }): Promise<ChatReply>
+  runCommand(payload: { command: string }): Promise<{ code: number | null; output: string; stopped: boolean; timedOut: boolean }>
   abortAll(): Promise<{ aborted: boolean }>
   onChange(cb: (s: Omit<AiProvidersState, 'desktop'>) => void): () => void
 }
@@ -168,6 +169,10 @@ export function useAiProviders() {
     openSubscription: (providerId: ProviderId) => call(api => api.openSubscription({ providerId })),
     disconnectSubscription: (providerId: ProviderId) => call(api => api.disconnectSubscription({ providerId })),
     sendChat: (payload: Parameters<DesktopAiApi['chat']>[0]) => call(api => api.chat(payload)),
+    runCommand: (command: string) => {
+      if (!desktopAi) throw new Error('Terminal commands need the OmniDot desktop app.')
+      return desktopAi.runCommand({ command })
+    },
     abortAll: async () => { await desktopAi?.abortAll().catch(() => {}) },
   }
 }

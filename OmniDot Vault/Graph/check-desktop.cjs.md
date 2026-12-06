@@ -1,12 +1,12 @@
 ---
 source_file: "scripts/check-desktop.cjs"
 type: "code"
-community: "Community 15"
+community: "Community 16"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_15
+  - community/Community_16
 ---
 
 # check-desktop.cjs
@@ -14,7 +14,7 @@ tags:
 ## Connections
 - [[assert_1]] - `contains` [EXTRACTED]
 - [[call()]] - `contains` [EXTRACTED]
-- [[fs_3]] - `contains` [EXTRACTED]
+- [[fs_4]] - `contains` [EXTRACTED]
 - [[os_3]] - `contains` [EXTRACTED]
 - [[path_4]] - `contains` [EXTRACTED]
 - [[ref_node_assert]] - `imports_from` [EXTRACTED]
@@ -26,4 +26,4 @@ tags:
 - [[{ _electron electron }]] - `contains` [EXTRACTED]
 - [[{ spawn, execFileSync }]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_15
+#graphify/code #graphify/EXTRACTED #community/Community_16

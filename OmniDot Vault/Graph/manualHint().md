@@ -1,12 +1,12 @@
 ---
 source_file: "electron/updater.cjs"
 type: "code"
-community: "Community 15"
+community: "Community 13"
 location: "L22"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_15
+  - community/Community_13
 ---
 
 # manualHint()
@@ -16,4 +16,4 @@ tags:
 - [[setupUpdates()]] - `calls` [EXTRACTED]
 - [[updater.cjs]] - `indirect_call` [INFERRED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_15
+#graphify/code #graphify/EXTRACTED #community/Community_13
