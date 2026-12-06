@@ -1,12 +1,12 @@
 ---
 source_file: "electron/main.cjs"
 type: "code"
-community: "Community 17"
+community: "Community 15"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_17
+  - community/Community_15
 ---
 
 # main.cjs
@@ -17,7 +17,7 @@ tags:
 - [[createWindow()]] - `indirect_call` [INFERRED]
 - [[electron]] - `imports_from` [EXTRACTED]
 - [[http]] - `contains` [EXTRACTED]
-- [[path_5]] - `contains` [EXTRACTED]
+- [[path_2]] - `contains` [EXTRACTED]
 - [[ref_node_crypto]] - `imports_from` [EXTRACTED]
 - [[ref_node_http]] - `imports_from` [EXTRACTED]
 - [[ref_node_path]] - `imports_from` [EXTRACTED]
@@ -28,4 +28,4 @@ tags:
 - [[{ app, BrowserWindow, shell }]] - `contains` [EXTRACTED]
 - [[{ randomUUID }]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_17
+#graphify/code #graphify/EXTRACTED #community/Community_15

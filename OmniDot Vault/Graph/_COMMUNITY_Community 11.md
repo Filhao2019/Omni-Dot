@@ -1,22 +1,20 @@
 ---
 type: community
-members: 18
+members: 16
 ---
 
 # Community 11
 
-**Members:** 18 nodes
+**Members:** 16 nodes
 
 ## Members
 - [[DownloadProgress()]] - code - src/Updates.tsx
-- [[LANGUAGES]] - code - src/store.ts
 - [[OFFER]] - code - src/Updates.tsx
 - [[Row()]] - code - src/screens/Settings.tsx
 - [[SavedSelect()]] - code - src/screens/Settings.tsx
 - [[SavedToggle()]] - code - src/screens/Settings.tsx
 - [[Settings()]] - code - src/screens/Settings.tsx
 - [[Settings.tsx]] - code - src/screens/Settings.tsx
-- [[TONES]] - code - src/store.ts
 - [[UpdateActions()]] - code - src/Updates.tsx
 - [[UpdateBanner()]] - code - src/Updates.tsx
 - [[UpdateState]] - code - src/Updates.tsx

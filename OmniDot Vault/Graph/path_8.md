@@ -1,17 +1,17 @@
 ---
-source_file: "scripts/ai-providers.test.cjs"
+source_file: ".github/workflows/release.yml"
 type: "code"
-community: "Community 27"
-location: "L7"
+community: "Community 20"
+location: "L120"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_27
+  - community/Community_20
 ---
 
 # path
 
 ## Connections
-- [[ai-providers.test.cjs]] - `contains` [EXTRACTED]
+- [[with]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_27
+#graphify/code #graphify/EXTRACTED #community/Community_20

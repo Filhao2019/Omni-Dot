@@ -11,9 +11,19 @@ const TEMPLATES: { name: string; role: string; shape: Shape; hue: Hue; desc: str
   { name: 'Shopper', role: 'Price watcher', shape: 'flower', hue: 'tangerine', desc: 'Tracks prices. Never buys without your OK.', size: 'light' },
 ]
 
-export default function Team() {
+const editDraft = (a: Agent) => {
+  const size = (Object.keys(JOB_SIZES) as JobSize[]).find(k => a.role === `${JOB_SIZES[k].label} job`) ?? 'light'
+  return { original: a, name: a.name, job: a.blurb, size, model: a.model }
+}
+
+export default function Team({ route }: { route: string[] }) {
   const { bots, addBot, editBot, removeBot, setBotPaused } = useApp()
   const [draft, setDraft] = useState<(NewBot & { original?: Agent }) | null>(null)
+  // #/team/<id> (the chat's settings button) opens that bot's editor.
+  useEffect(() => {
+    const a = bots.find(b => b.id === route[1] && b.id !== 'omni')
+    if (a) setDraft(editDraft(a))
+  }, [route[1]])
   const [error, setError] = useState('')
   const [lastDeletedId, setLastDeletedId] = useState('')
   useEffect(() => {
@@ -58,10 +68,7 @@ export default function Team() {
                 <p className="mt-3 text-[13px] text-muted">{a.model} · {a.budget}</p>
                 <div className="mt-4 pt-3 border-t border-line flex flex-wrap items-center gap-1">
                   <Btn size="sm" variant="primary" onClick={() => go(`chat/${a.id}`)}><MessageCircle size={14} /> Chat</Btn>
-                  <Btn size="sm" variant="outline" onClick={() => {
-                    const size = (Object.keys(JOB_SIZES) as JobSize[]).find(k => a.role === `${JOB_SIZES[k].label} job`) ?? 'light'
-                    setDraft({ original: a, name: a.name, job: a.blurb, size, model: a.model })
-                  }}><Pencil size={14} /> Edit</Btn>
+                  <Btn size="sm" variant="outline" onClick={() => setDraft(editDraft(a))}><Pencil size={14} /> Edit</Btn>
                   <Btn size="sm" variant="ghost" onClick={async () => {
                     try { await setBotPaused(a.id, s !== 'paused'); setError('') }
                     catch (err) { setError(err instanceof Error ? err.message : 'Could not change the bot status.') }

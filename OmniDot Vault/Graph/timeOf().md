@@ -1,12 +1,12 @@
 ---
 source_file: "src/screens/Routines.tsx"
 type: "code"
-community: "Community 3"
+community: "Community 4"
 location: "L9"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_3
+  - community/Community_4
 ---
 
 # timeOf()
@@ -16,4 +16,4 @@ tags:
 - [[Routines.tsx]] - `contains` [EXTRACTED]
 - [[pad()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_3
+#graphify/code #graphify/EXTRACTED #community/Community_4

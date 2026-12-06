@@ -1,11 +1,11 @@
 ---
 type: community
-members: 81
+members: 78
 ---
 
 # Community 3
 
-**Members:** 81 nodes
+**Members:** 78 nodes
 
 ## Members
 - [[Activity()]] - code - src/screens/Activity.tsx
@@ -54,8 +54,6 @@ members: 81
 - [[Projects.tsx]] - code - src/screens/Projects.tsx
 - [[ProviderKeyDialog()]] - code - src/screens/Models.tsx
 - [[RULES]] - code - src/screens/Approvals.tsx
-- [[Routines()]] - code - src/screens/Routines.tsx
-- [[Routines.tsx]] - code - src/screens/Routines.tsx
 - [[SCOPES]] - code - src/screens/Memory.tsx
 - [[SCREENS]] - code - src/App.tsx
 - [[STATE_STYLE]] - code - src/ui.tsx
@@ -77,15 +75,14 @@ members: 81
 - [[Welcome()]] - code - src/screens/Welcome.tsx
 - [[Welcome.tsx]] - code - src/screens/Welcome.tsx
 - [[agent()]] - code - src/data.ts
-- [[dateOf()]] - code - src/screens/Routines.tsx
+- [[canChat()]] - code - src/ai.ts
+- [[editDraft()]] - code - src/screens/Team.tsx
 - [[go()]] - code - src/store.ts
 - [[greeting()]] - code - src/screens/Home.tsx
 - [[lucide-react]] - concept - package.json
 - [[main.tsx]] - code - src/main.tsx
-- [[pad()]] - code - src/screens/Routines.tsx
 - [[react]] - concept - package.json
 - [[src_index]] - concept
-- [[timeOf()]] - code - src/screens/Routines.tsx
 - [[ui.tsx]] - code - src/ui.tsx
 - [[useApp()]] - code - src/store.ts
 - [[useRoute()]] - code - src/store.ts
@@ -98,7 +95,7 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 98 edges to [[_COMMUNITY_Community 4]]
+- 108 edges to [[_COMMUNITY_Community 4]]
 - 28 edges to [[_COMMUNITY_Community 11]]
 - 5 edges to [[_COMMUNITY_Community 1]]
 - 1 edge to [[_COMMUNITY_Community 5]]

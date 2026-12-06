@@ -1,12 +1,12 @@
 ---
 source_file: "scripts/smoke-packaged.cjs"
 type: "code"
-community: "Community 25"
+community: "Community 15"
 location: "L3"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_25
+  - community/Community_15
 ---
 
 # { spawn }
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[smoke-packaged.cjs]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_25
+#graphify/code #graphify/EXTRACTED #community/Community_15

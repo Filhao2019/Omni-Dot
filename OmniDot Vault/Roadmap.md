@@ -15,6 +15,7 @@ Follows research §11.
 - **v1.1.5 (Session 14).** Chat on a Claude or ChatGPT plan with no API key, through Claude Code or Codex on the computer.
 - **v1.2.0 (Session 15).** Settings save; Routines schedule a bot (date, hour, minute, weekly repeat) that runs while the app is open.
 - **v1.3.0 (Session 16).** Bots can run terminal commands after the user presses Run (Settings → Terminal commands, desktop app).
+- **v1.3.1 (Session 17).** Fix: the settings button in a bot's chat opens that bot's Edit bot dialog, not the main Dot's Settings.
 - **Phase 1, MVP:** real chat with one model provider (streaming), projects and tasks saved in a database, downloadable Markdown results, stop controls that really stop work. Tasks keep running after the browser closes.
 - **Phase 2, background:** job queue, restart recovery, schedules, notifications, budget limits, editable memory, exact-action approvals enforced in code.
 - **Phase 3, specialists:** research / code / review agents, scoped handoffs, activity tree.

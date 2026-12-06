@@ -232,7 +232,7 @@ function ContextPanel({ agentId, name }: { agentId: string; name: string }) {
   const routines = all.filter(r => r.agentId === agentId || agentId === 'omni').slice(0, 2)
   return (
     <aside aria-label="Details" className="hidden lg:flex w-[300px] xl:w-[320px] shrink-0 flex-col border-l border-line bg-panel">
-      <div className="flex items-center justify-between h-14 shrink-0 border-b border-line px-5"><h2 className="font-semibold text-[15px]">Details</h2><IconBtn label="Dot settings" onClick={() => go('settings')}><Settings size={17} /></IconBtn></div>
+      <div className="flex items-center justify-between h-14 shrink-0 border-b border-line px-5"><h2 className="font-semibold text-[15px]">Details</h2><IconBtn label="Dot settings" onClick={() => go(agentId === 'omni' ? 'settings' : `team/${agentId}`)}><Settings size={17} /></IconBtn></div>
       <div className="flex flex-col gap-6 p-5 overflow-y-auto scroll-thin">
       <a href="#/computer" className="group block">
         <div className="aspect-[16/10] rounded-2xl border border-line bg-white overflow-hidden relative">
