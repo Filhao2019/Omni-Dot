@@ -26,7 +26,7 @@ Source: research doc in project root. ✅ = UI built. Fresh installs start empty
 | Connected apps, scopes, health, disconnect | Both | Connections | ✅ UI |
 | Slack / Teams / Meetings channels | Grok Bot | Connections | ✅ UI |
 | MCP tools (output untrusted) | Spec | Connections | ✅ UI |
-| Terminal commands: bot suggests, user presses Run, output goes back | OmniDot | Chat, Settings | ✅ Desktop app (Session 16), off by default. Every provider. Not from Routines |
+| Terminal commands: bot suggests, user presses Run, output goes back | OmniDot | Chat, Settings | ✅ Desktop app (Session 16, v1.3.0), off by default. Every provider. Not from Routines |
 | Optional local computer (off by default) | Dots | Cloud computer, Connections, Settings | ✅ UI |
 | Settings toggles and dropdowns saved | OmniDot | Settings | ✅ Saved on the device (Session 15); most are still not enforced (quiet hours, limits, notifications) |
 | Approvals: exact preview, action hash, expiry | Both | Approvals, Home | ✅ UI |

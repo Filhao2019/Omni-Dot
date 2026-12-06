@@ -27,10 +27,10 @@ One app that joins the ideas behind **Grok Bot** (a team of specialist bots) and
 - [[2026-12-05 Session 13]] — v1.1.0: chat per Dot, saved personalization, token cuts, Roblox sample data removed, eight bugs fixed.
 - [[2026-12-05 Session 14]] — v1.1.5: chat on a Claude or ChatGPT plan through Claude Code / Codex (idea from FolioNotebook).
 - [[2026-12-05 Session 15]] — v1.2.0: Settings now save; schedule a bot by date, hour and minute, once or weekly.
-- [[2026-12-06 Session 16]] — Bots can run terminal commands: they suggest one, you press Run, the output goes back to them.
+- [[2026-12-06 Session 16]] — v1.3.0: bots can run terminal commands: they suggest one, you press Run, the output goes back to them.
 
 ## Links
 - Repo: https://github.com/Filhao2019/Omni-Dot
 - Figma: https://www.figma.com/design/2Po6CdkkowoLi7hJcsSd8U
-- Research: `GrokBot and ChatGPT Dot Features Research` (project root)
+- Research: `Dots_Grok_Bot_Research_Blueprint.md` (project root)
 - UI references: `Image References/` (local only, never committed: copyrighted)
